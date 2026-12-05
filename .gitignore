@@ -2,7 +2,7 @@
 .godot/
 /android/
 
-# Editor / OS temp files (Godot editor, Windows)
+# Editor / OS temp files (Godot editor, Windows, terrain_3d native-lib copies)
 *.tmp
 *.TMP
-~$*
+~*
