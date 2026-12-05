@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://uyc1dprapw5c"]
+[gd_scene format=3 uid="uid://uyc1dprapw5c"]
 
-[ext_resource type="Script" uid="uid://dgkbr2i6l2gur" path="res://target_dummy/combat_component.gd" id="1_hd8vg"]
+[ext_resource type="Script" uid="uid://c8xgwswycn1f2" path="res://target_dummy/combat_component.gd" id="1_hd8vg"]
 
-[node name="CombatComponent" type="Node3D"]
+[node name="CombatComponent" type="Node3D" unique_id=815152190]
 script = ExtResource("1_hd8vg")
 
-[node name="Status" type="Label3D" parent="."]
+[node name="Status" type="Label3D" parent="." unique_id=450753351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
 billboard = 2
 no_depth_test = true

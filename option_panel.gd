@@ -2,7 +2,7 @@ extends PanelContainer
 
 @onready var fov_slider: HSlider = $MarginContainer/VBox/Menu/FoVSlider
 @onready var mouse_slider: HSlider = $MarginContainer/VBox/Menu/MouseSlider
-@onready var joystick_slider: HSlider = $MarginContainer/VBox/Menu/JioystickSlider
+@onready var joystick_slider: HSlider = $MarginContainer/VBox/Menu/JoystickSlider
 @onready var fov_label: Label = $MarginContainer/VBox/Menu/FoV
 @onready var mouse_label: Label = $MarginContainer/VBox/Menu/MouseSens
 @onready var joystick_label: Label = $MarginContainer/VBox/Menu/JoystickSens

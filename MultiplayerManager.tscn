@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dp52somki7sg2"]
 
-[ext_resource type="Script" uid="uid://bxnv3upr2nfbq" path="res://MultiplayerManager.gd" id="1_lpxfq"]
+[ext_resource type="Script" uid="uid://bxnv3upr2nfbq" path="res://multiplayer_manager.gd" id="1_lpxfq"]
 
 [node name="MultiplayerManager" type="Node" unique_id=663868935]
 script = ExtResource("1_lpxfq")

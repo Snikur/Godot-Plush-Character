@@ -17,7 +17,7 @@ func _ready() -> void:
 func can_enter() -> bool:
 	var shape_cast: ShapeCast3D = ShapeCast3D.new()
 	self.add_child(shape_cast)
-	shape_cast.add_exception(parent)
+	shape_cast.add_collision_exception_with(parent)
 	shape_cast.shape = SphereShape3D.new()
 	shape_cast.collide_with_areas = false
 	shape_cast.collide_with_bodies = true

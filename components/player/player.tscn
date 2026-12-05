@@ -1,33 +1,35 @@
-[gd_scene load_steps=43 format=3 uid="uid://bgkmxyw21pc1m"]
+[gd_scene format=3 uid="uid://bgkmxyw21pc1m"]
 
-[ext_resource type="Script" uid="uid://dbwu4f74fmipy" path="res://components/player/player.gd" id="1_ms4x1"]
+[ext_resource type="Script" uid="uid://80i102454tns" path="res://components/player/player.gd" id="1_ms4x1"]
 [ext_resource type="Texture2D" uid="uid://c2tyuas1i0r3q" path="res://assets/textures/bottles/1.png" id="2_0yeev"]
-[ext_resource type="Script" uid="uid://hf7sco0y1lxl" path="res://components/player/climbing.gd" id="2_bbc06"]
-[ext_resource type="Script" uid="uid://cccjq5dn71kuy" path="res://addons/godot_state_charts/state_chart.gd" id="2_c1ftv"]
-[ext_resource type="Script" uid="uid://ctjynf2vprkn" path="res://components/player/fishing.gd" id="2_r84ta"]
-[ext_resource type="Script" uid="uid://fhbedr1871oa" path="res://components/player/buffs.gd" id="2_yyepl"]
+[ext_resource type="Script" uid="uid://dwp0so60yug46" path="res://components/player/player_animator.gd" id="2_animator"]
+[ext_resource type="Script" uid="uid://b2p7wh1dgvbql" path="res://components/player/climbing.gd" id="2_bbc06"]
+[ext_resource type="Script" uid="uid://52ul3kamnun5" path="res://addons/godot_state_charts/state_chart.gd" id="2_c1ftv"]
+[ext_resource type="Script" uid="uid://djffou6p4lh5h" path="res://components/player/fishing.gd" id="2_r84ta"]
+[ext_resource type="Script" uid="uid://xqqktg40ipwh" path="res://components/player/buffs.gd" id="2_yyepl"]
 [ext_resource type="Texture2D" uid="uid://u3203rujva66" path="res://assets/textures/bottles/2.png" id="3_8htp3"]
 [ext_resource type="Texture2D" uid="uid://dkc6wtqem4kej" path="res://components/inventory/user_interface/hover_white.png" id="3_ab2uj"]
 [ext_resource type="PackedScene" uid="uid://c0b71d2b1hdp6" path="res://components/orbit_control/orbit_view.tscn" id="3_hcr6r"]
 [ext_resource type="Texture2D" uid="uid://b1l0vw5piiapr" path="res://spellManager/actionBar/blank_spell.png" id="3_nrhex"]
-[ext_resource type="Script" uid="uid://iu2wfv3uilq3" path="res://components/player/ground.gd" id="3_t572a"]
-[ext_resource type="Script" uid="uid://blspuxypbqqh5" path="res://addons/godot_state_charts/compound_state.gd" id="3_w7ieo"]
+[ext_resource type="Script" uid="uid://ciprfvtsqrpai" path="res://components/player/player_sync.gd" id="3_sync"]
+[ext_resource type="Script" uid="uid://c80ycrjshggmx" path="res://components/player/ground.gd" id="3_t572a"]
+[ext_resource type="Script" uid="uid://bcsroqll2mqvw" path="res://addons/godot_state_charts/compound_state.gd" id="3_w7ieo"]
 [ext_resource type="Material" uid="uid://fkuklawrv3wp" path="res://components/player/vfx/dust_mat.tres" id="4_j7qt1"]
-[ext_resource type="Script" uid="uid://cyipt2k4imbig" path="res://addons/godot_state_charts/atomic_state.gd" id="4_kvrxs"]
-[ext_resource type="Script" uid="uid://dlsw1tqyxwhw1" path="res://addons/godot_state_charts/transition.gd" id="5_4c8au"]
+[ext_resource type="Script" uid="uid://3gsvhg6ty4h" path="res://addons/godot_state_charts/atomic_state.gd" id="4_kvrxs"]
+[ext_resource type="Script" uid="uid://2b8lx8b8kmdk" path="res://addons/godot_state_charts/transition.gd" id="5_4c8au"]
 [ext_resource type="Texture2D" uid="uid://d0ewvjdkls8cq" path="res://assets/textures/bottles/3.png" id="5_4fitj"]
 [ext_resource type="AudioStream" uid="uid://b7q12qmsksbc7" path="res://assets/sounds/footstep_concrete_000.ogg" id="5_8ixl8"]
-[ext_resource type="Script" uid="uid://crdcokl26pmau" path="res://components/player/water.gd" id="5_8s7e8"]
+[ext_resource type="Script" uid="uid://c8g45fv7ld03w" path="res://components/player/water.gd" id="5_8s7e8"]
 [ext_resource type="Texture2D" uid="uid://cvfmsnrnyugkp" path="res://assets/textures/bottles/5.png" id="5_75qdn"]
-[ext_resource type="Script" uid="uid://b6x261egx0axm" path="res://components/player/knockback.gd" id="5_c3oes"]
-[ext_resource type="Script" uid="uid://b2486vqw83uhw" path="res://components/player/player_combat.gd" id="5_l04yq"]
+[ext_resource type="Script" uid="uid://ccxwgs2lrnk57" path="res://components/player/knockback.gd" id="5_c3oes"]
+[ext_resource type="Script" uid="uid://fd0h7dbmsb1" path="res://components/player/player_combat.gd" id="5_l04yq"]
 [ext_resource type="AudioStream" uid="uid://c6unhc5lontfn" path="res://assets/sounds/footstep_concrete_001.ogg" id="6_nlp36"]
 [ext_resource type="AudioStream" uid="uid://byg4lkp3ws8kt" path="res://assets/sounds/footstep_concrete_002.ogg" id="7_4283i"]
-[ext_resource type="Script" uid="uid://tsdqo8kk0ex3" path="res://components/player/attack_component.gd" id="9_ghftm"]
+[ext_resource type="Script" uid="uid://d1ofiy0m8t1hq" path="res://components/player/attack_component.gd" id="9_ghftm"]
 [ext_resource type="PackedScene" uid="uid://cj0qhdy1mlbrh" path="res://dude_visual.tscn" id="11_y57ib"]
 [ext_resource type="PackedScene" uid="uid://uyc1dprapw5c" path="res://combat_component.tscn" id="12_0nnhf"]
 [ext_resource type="PackedScene" uid="uid://cbaabmsqd66rd" path="res://spellManager/spell_manager.tscn" id="17_1hwc1"]
-[ext_resource type="Script" uid="uid://jtde3ehye38e" path="res://components/inventory/inventory.gd" id="20_f3y5p"]
+[ext_resource type="Script" uid="uid://dbj07hbvpmje2" path="res://components/inventory/inventory.gd" id="20_f3y5p"]
 [ext_resource type="PackedScene" uid="uid://5k8nejr5fwfd" path="res://components/inventory/slot_scene.tscn" id="21_5ihsq"]
 [ext_resource type="Resource" uid="uid://grek6cbc1fe6" path="res://components/inventory/items/healing_potion.tres" id="22_e5sja"]
 
@@ -83,16 +85,22 @@ stream_0/stream = ExtResource("5_8ixl8")
 stream_1/stream = ExtResource("6_nlp36")
 stream_2/stream = ExtResource("7_4283i")
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=1560101495]
 floor_constant_speed = true
 script = ExtResource("1_ms4x1")
 
-[node name="Buffs" type="Node3D" parent="."]
+[node name="Animator" type="Node" parent="." unique_id=89081674]
+script = ExtResource("2_animator")
+
+[node name="Sync" type="Node" parent="." unique_id=850311274]
+script = ExtResource("3_sync")
+
+[node name="Buffs" type="Node3D" parent="." unique_id=1389302938]
 script = ExtResource("2_yyepl")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Buffs"]
+[node name="CanvasLayer" type="CanvasLayer" parent="Buffs" unique_id=978876804]
 
-[node name="PanelContainer" type="PanelContainer" parent="Buffs/CanvasLayer"]
+[node name="PanelContainer" type="PanelContainer" parent="Buffs/CanvasLayer" unique_id=2127100814]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -105,24 +113,24 @@ offset_bottom = -128.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Buffs/CanvasLayer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="Buffs/CanvasLayer/PanelContainer" unique_id=1902853467]
 layout_mode = 2
 
-[node name="Stack" type="VBoxContainer" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer"]
+[node name="Stack" type="VBoxContainer" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer" unique_id=793600331]
 layout_mode = 2
 
-[node name="Buffs" type="HBoxContainer" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack"]
+[node name="Buffs" type="HBoxContainer" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack" unique_id=1612188732]
 layout_mode = 2
 alignment = 2
 
-[node name="Slot" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs"]
+[node name="Slot" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs" unique_id=165172334]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("2_0yeev")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot"]
+[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot" unique_id=313985556]
 modulate = Color(0.196078, 0.588235, 1, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -134,7 +142,7 @@ texture = ExtResource("3_ab2uj")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot"]
+[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot" unique_id=716323804]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -148,14 +156,14 @@ nine_patch_stretch = true
 texture_progress = ExtResource("3_nrhex")
 tint_progress = Color(0.0784314, 0.0784314, 0.0784314, 0.85098)
 
-[node name="Slot2" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs"]
+[node name="Slot2" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs" unique_id=1328022067]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("5_75qdn")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot2"]
+[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot2" unique_id=729673918]
 modulate = Color(0, 0.588235, 0, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -167,7 +175,7 @@ texture = ExtResource("3_ab2uj")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot2"]
+[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot2" unique_id=1455599026]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -181,18 +189,18 @@ nine_patch_stretch = true
 texture_progress = ExtResource("3_nrhex")
 tint_progress = Color(0.0784314, 0.0784314, 0.0784314, 0.85098)
 
-[node name="Debuffs" type="HBoxContainer" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack"]
+[node name="Debuffs" type="HBoxContainer" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack" unique_id=1341335500]
 layout_mode = 2
 alignment = 2
 
-[node name="Slot" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs"]
+[node name="Slot" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs" unique_id=894475222]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("5_4fitj")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot"]
+[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot" unique_id=1952733487]
 modulate = Color(0.784314, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -204,7 +212,7 @@ texture = ExtResource("3_ab2uj")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot"]
+[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot" unique_id=1665324993]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -218,14 +226,14 @@ nine_patch_stretch = true
 texture_progress = ExtResource("3_nrhex")
 tint_progress = Color(0.0784314, 0.0784314, 0.0784314, 0.85098)
 
-[node name="Slot2" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs"]
+[node name="Slot2" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs" unique_id=537174053]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("3_8htp3")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot2"]
+[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot2" unique_id=1469291968]
 modulate = Color(0.784314, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -237,7 +245,7 @@ texture = ExtResource("3_ab2uj")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot2"]
+[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot2" unique_id=411333546]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -251,14 +259,14 @@ nine_patch_stretch = true
 texture_progress = ExtResource("3_nrhex")
 tint_progress = Color(0.0784314, 0.0784314, 0.0784314, 0.85098)
 
-[node name="Slot3" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs"]
+[node name="Slot3" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs" unique_id=1936727130]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("3_8htp3")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot3"]
+[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot3" unique_id=1312812607]
 modulate = Color(1, 0.588235, 0, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -270,7 +278,7 @@ texture = ExtResource("3_ab2uj")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot3"]
+[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot3" unique_id=1200843074]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -284,14 +292,14 @@ nine_patch_stretch = true
 texture_progress = ExtResource("3_nrhex")
 tint_progress = Color(0.0784314, 0.0784314, 0.0784314, 0.85098)
 
-[node name="Slot4" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs"]
+[node name="Slot4" type="TextureButton" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs" unique_id=761073717]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture_normal = ExtResource("3_8htp3")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot4"]
+[node name="Border" type="TextureRect" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot4" unique_id=512957636]
 modulate = Color(0.588235, 0, 1, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -303,7 +311,7 @@ texture = ExtResource("3_ab2uj")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot4"]
+[node name="Duration" type="TextureProgressBar" parent="Buffs/CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot4" unique_id=2043674012]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -317,13 +325,13 @@ nine_patch_stretch = true
 texture_progress = ExtResource("3_nrhex")
 tint_progress = Color(0.0784314, 0.0784314, 0.0784314, 0.85098)
 
-[node name="Inventory" type="Node3D" parent="."]
+[node name="Inventory" type="Node3D" parent="." unique_id=1127820132]
 script = ExtResource("20_f3y5p")
 slot_scene = ExtResource("21_5ihsq")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Inventory"]
+[node name="CanvasLayer" type="CanvasLayer" parent="Inventory" unique_id=1560317815]
 
-[node name="PanelContainer" type="PanelContainer" parent="Inventory/CanvasLayer"]
+[node name="PanelContainer" type="PanelContainer" parent="Inventory/CanvasLayer" unique_id=1577514444]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -336,31 +344,31 @@ offset_bottom = -32.0
 grow_horizontal = 0
 grow_vertical = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="Inventory/CanvasLayer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="Inventory/CanvasLayer/PanelContainer" unique_id=143600016]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="GridContainer" type="GridContainer" parent="Inventory/CanvasLayer/PanelContainer/MarginContainer"]
+[node name="GridContainer" type="GridContainer" parent="Inventory/CanvasLayer/PanelContainer/MarginContainer" unique_id=1821815868]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 columns = 4
 
-[node name="InventorySlot" parent="Inventory/CanvasLayer/PanelContainer/MarginContainer/GridContainer" instance=ExtResource("21_5ihsq")]
+[node name="InventorySlot" parent="Inventory/CanvasLayer/PanelContainer/MarginContainer/GridContainer" unique_id=27254546 instance=ExtResource("21_5ihsq")]
 layout_mode = 2
 texture_normal = null
 texture_hover = null
 inventory_item = ExtResource("22_e5sja")
 
-[node name="CombatComponent" parent="." instance=ExtResource("12_0nnhf")]
+[node name="CombatComponent" parent="." unique_id=593766398 instance=ExtResource("12_0nnhf")]
 script = ExtResource("5_l04yq")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="CombatComponent"]
+[node name="CanvasLayer" type="CanvasLayer" parent="CombatComponent" unique_id=735880012]
 
-[node name="PanelContainer" type="PanelContainer" parent="CombatComponent/CanvasLayer"]
+[node name="PanelContainer" type="PanelContainer" parent="CombatComponent/CanvasLayer" unique_id=648129356]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -375,17 +383,17 @@ grow_vertical = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="CombatComponent/CanvasLayer/PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CombatComponent/CanvasLayer/PanelContainer" unique_id=8857612]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CombatComponent/CanvasLayer/PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CombatComponent/CanvasLayer/PanelContainer/MarginContainer" unique_id=1320201022]
 layout_mode = 2
 
-[node name="HealthBar" type="ProgressBar" parent="CombatComponent/CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="HealthBar" type="ProgressBar" parent="CombatComponent/CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=592257461]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 32)
 layout_mode = 2
@@ -393,7 +401,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_f8nyw")
 step = 1.0
 value = 66.0
 
-[node name="ManaBar" type="ProgressBar" parent="CombatComponent/CanvasLayer/PanelContainer/MarginContainer/VBoxContainer"]
+[node name="ManaBar" type="ProgressBar" parent="CombatComponent/CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=608190208]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 32)
 layout_mode = 2
@@ -401,7 +409,7 @@ theme_override_styles/background = SubResource("StyleBoxFlat_fo8yy")
 step = 1.0
 value = 33.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CombatComponent/CanvasLayer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CombatComponent/CanvasLayer" unique_id=1030949739]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -413,159 +421,159 @@ offset_right = 229.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="ExperienceBar" type="ProgressBar" parent="CombatComponent/CanvasLayer/HBoxContainer"]
+[node name="ExperienceBar" type="ProgressBar" parent="CombatComponent/CanvasLayer/HBoxContainer" unique_id=610727799]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_vertical = 1
 allow_greater = true
 
-[node name="Level" type="Label" parent="CombatComponent/CanvasLayer/HBoxContainer"]
+[node name="Level" type="Label" parent="CombatComponent/CanvasLayer/HBoxContainer" unique_id=870525339]
 layout_mode = 2
 text = "Level 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="StateChart" type="Node" parent="."]
+[node name="StateChart" type="Node" parent="." unique_id=1118984239]
 script = ExtResource("2_c1ftv")
 
-[node name="CompoundState" type="Node" parent="StateChart"]
+[node name="CompoundState" type="Node" parent="StateChart" unique_id=355950802]
 script = ExtResource("3_w7ieo")
 initial_state = NodePath("Ground")
 
-[node name="Ground" type="Node" parent="StateChart/CompoundState"]
+[node name="Ground" type="Node" parent="StateChart/CompoundState" unique_id=1593600376]
 script = ExtResource("4_kvrxs")
 
-[node name="ToWater" type="Node" parent="StateChart/CompoundState/Ground"]
+[node name="ToWater" type="Node" parent="StateChart/CompoundState/Ground" unique_id=1925724690]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Water")
 event = &"to_water"
 delay_in_seconds = "0.0"
 
-[node name="ToClimbing" type="Node" parent="StateChart/CompoundState/Ground"]
+[node name="ToClimbing" type="Node" parent="StateChart/CompoundState/Ground" unique_id=1640335284]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Climbing")
 event = &"to_climbing"
 delay_in_seconds = "0.0"
 
-[node name="ToKnockback" type="Node" parent="StateChart/CompoundState/Ground"]
+[node name="ToKnockback" type="Node" parent="StateChart/CompoundState/Ground" unique_id=1185245284]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Knockback")
 event = &"to_knockback"
 delay_in_seconds = "0.0"
 
-[node name="ToFishing" type="Node" parent="StateChart/CompoundState/Ground"]
+[node name="ToFishing" type="Node" parent="StateChart/CompoundState/Ground" unique_id=316107071]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Fishing")
 event = &"to_fishing"
 delay_in_seconds = "0.0"
 
-[node name="Water" type="Node" parent="StateChart/CompoundState"]
+[node name="Water" type="Node" parent="StateChart/CompoundState" unique_id=1303712042]
 script = ExtResource("4_kvrxs")
 
-[node name="ToGround" type="Node" parent="StateChart/CompoundState/Water"]
+[node name="ToGround" type="Node" parent="StateChart/CompoundState/Water" unique_id=761889300]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Ground")
 event = &"to_ground"
 delay_in_seconds = "0.0"
 
-[node name="ToClimbing" type="Node" parent="StateChart/CompoundState/Water"]
+[node name="ToClimbing" type="Node" parent="StateChart/CompoundState/Water" unique_id=555595025]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Climbing")
 event = &"to_climbing"
 delay_in_seconds = "0.0"
 
-[node name="ToKnockback" type="Node" parent="StateChart/CompoundState/Water"]
+[node name="ToKnockback" type="Node" parent="StateChart/CompoundState/Water" unique_id=393880109]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Knockback")
 event = &"to_knockback"
 delay_in_seconds = "0.0"
 
-[node name="Climbing" type="Node" parent="StateChart/CompoundState"]
+[node name="Climbing" type="Node" parent="StateChart/CompoundState" unique_id=1395087319]
 script = ExtResource("4_kvrxs")
 
-[node name="ToWater" type="Node" parent="StateChart/CompoundState/Climbing"]
+[node name="ToWater" type="Node" parent="StateChart/CompoundState/Climbing" unique_id=1766898028]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Water")
 event = &"to_water"
 delay_in_seconds = "0.0"
 
-[node name="ToGround" type="Node" parent="StateChart/CompoundState/Climbing"]
+[node name="ToGround" type="Node" parent="StateChart/CompoundState/Climbing" unique_id=768678216]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Ground")
 event = &"to_ground"
 delay_in_seconds = "0.0"
 
-[node name="ToKnockback" type="Node" parent="StateChart/CompoundState/Climbing"]
+[node name="ToKnockback" type="Node" parent="StateChart/CompoundState/Climbing" unique_id=824346416]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Knockback")
 event = &"to_knockback"
 delay_in_seconds = "0.0"
 
-[node name="Knockback" type="Node" parent="StateChart/CompoundState"]
+[node name="Knockback" type="Node" parent="StateChart/CompoundState" unique_id=1094088627]
 script = ExtResource("4_kvrxs")
 
-[node name="ToWater" type="Node" parent="StateChart/CompoundState/Knockback"]
+[node name="ToWater" type="Node" parent="StateChart/CompoundState/Knockback" unique_id=1426440646]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Water")
 event = &"to_water"
 delay_in_seconds = "0.0"
 
-[node name="ToGround" type="Node" parent="StateChart/CompoundState/Knockback"]
+[node name="ToGround" type="Node" parent="StateChart/CompoundState/Knockback" unique_id=520654193]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Ground")
 event = &"to_ground"
 delay_in_seconds = "0.0"
 
-[node name="ToClimbing" type="Node" parent="StateChart/CompoundState/Knockback"]
+[node name="ToClimbing" type="Node" parent="StateChart/CompoundState/Knockback" unique_id=309440976]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Climbing")
 event = &"to_climbing"
 delay_in_seconds = "0.0"
 
-[node name="Fishing" type="Node" parent="StateChart/CompoundState"]
+[node name="Fishing" type="Node" parent="StateChart/CompoundState" unique_id=753302095]
 script = ExtResource("4_kvrxs")
 
-[node name="ToGround" type="Node" parent="StateChart/CompoundState/Fishing"]
+[node name="ToGround" type="Node" parent="StateChart/CompoundState/Fishing" unique_id=906294013]
 script = ExtResource("5_4c8au")
 to = NodePath("../../Ground")
 event = &"to_ground"
 delay_in_seconds = "0.0"
 
-[node name="Fishing" type="Node3D" parent="."]
+[node name="Fishing" type="Node3D" parent="." unique_id=925886939]
 script = ExtResource("2_r84ta")
 state_path = NodePath("../StateChart/CompoundState/Fishing")
 
-[node name="Ground" type="Node3D" parent="."]
+[node name="Ground" type="Node3D" parent="." unique_id=1888624319]
 script = ExtResource("3_t572a")
 state_path = NodePath("../StateChart/CompoundState/Ground")
 
-[node name="CoyoteJump" type="Timer" parent="Ground"]
+[node name="CoyoteJump" type="Timer" parent="Ground" unique_id=1488029737]
 wait_time = 0.5
 one_shot = true
 
-[node name="Climbing" type="Node3D" parent="."]
+[node name="Climbing" type="Node3D" parent="." unique_id=868699575]
 script = ExtResource("2_bbc06")
 state_path = NodePath("../StateChart/CompoundState/Climbing")
 
-[node name="Water" type="Node3D" parent="."]
+[node name="Water" type="Node3D" parent="." unique_id=1102431171]
 script = ExtResource("5_8s7e8")
 state_path = NodePath("../StateChart/CompoundState/Water")
 
-[node name="WaterRay" type="RayCast3D" parent="Water"]
+[node name="WaterRay" type="RayCast3D" parent="Water" unique_id=46182841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 target_position = Vector3(0, -2, 0)
 collide_with_areas = true
 
-[node name="Knockback" type="Node3D" parent="."]
+[node name="Knockback" type="Node3D" parent="." unique_id=235782489]
 script = ExtResource("5_c3oes")
 state_path = NodePath("../StateChart/CompoundState/Knockback")
 
-[node name="VisualRoot" type="Node3D" parent="."]
+[node name="VisualRoot" type="Node3D" parent="." unique_id=1440553693]
 unique_name_in_owner = true
 
-[node name="Dude" parent="VisualRoot" instance=ExtResource("11_y57ib")]
+[node name="Dude" parent="VisualRoot" unique_id=2129346758 instance=ExtResource("11_y57ib")]
 
-[node name="AutoAttack" type="ShapeCast3D" parent="VisualRoot/Dude"]
+[node name="AutoAttack" type="ShapeCast3D" parent="VisualRoot/Dude" unique_id=2005958309]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("SphereShape3D_slah2")
 target_position = Vector3(0, 0, 2)
@@ -574,21 +582,21 @@ collide_with_areas = true
 script = ExtResource("9_ghftm")
 parent_node = NodePath("../../..")
 
-[node name="SpellManager" parent="VisualRoot/Dude/AutoAttack" instance=ExtResource("17_1hwc1")]
+[node name="SpellManager" parent="VisualRoot/Dude/AutoAttack" unique_id=775585107 instance=ExtResource("17_1hwc1")]
 unique_name_in_owner = true
 
-[node name="SwingTimer" type="Timer" parent="VisualRoot/Dude/AutoAttack"]
+[node name="SwingTimer" type="Timer" parent="VisualRoot/Dude/AutoAttack" unique_id=1727184127]
 one_shot = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1187030316]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_xhngq")
 
-[node name="OrbitView" parent="." instance=ExtResource("3_hcr6r")]
+[node name="OrbitView" parent="." unique_id=1265772960 instance=ExtResource("3_hcr6r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="MovementDust" type="GPUParticles3D" parent="."]
+[node name="MovementDust" type="GPUParticles3D" parent="." unique_id=50816902]
 unique_name_in_owner = true
 material_override = ExtResource("4_j7qt1")
 cast_shadow = 0
@@ -597,12 +605,12 @@ lifetime = 0.8
 process_material = SubResource("ParticleProcessMaterial_dhnoe")
 draw_pass_1 = SubResource("QuadMesh_bw4i7")
 
-[node name="FootStepAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="FootStepAudio" type="AudioStreamPlayer3D" parent="." unique_id=591393586]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_sxclc")
 max_polyphony = 3
 
-[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="."]
+[node name="ImpactAudio" type="AudioStreamPlayer3D" parent="." unique_id=299605075]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_3vpnr")
 volume_db = 5.0

@@ -7,11 +7,11 @@ extends CombatComponent
 
 func update_label() -> void:
 	super.update_label()
-	health_bar.max_value = max_health
-	health_bar.value = health
-	mana_bar.max_value = max_mana
-	mana_bar.value = mana
+	health_bar.max_value = health.max_health
+	health_bar.value = health.health
+	mana_bar.max_value = mana.max_mana
+	mana_bar.value = mana.mana
 
-	level_label.text = "Level " + str(level)
-	experience_bar.value = experience
-	experience_bar.max_value = required_experience
+	level_label.text = "Level " + str(experience.level)
+	experience_bar.value = experience.experience
+	experience_bar.max_value = experience.required_experience

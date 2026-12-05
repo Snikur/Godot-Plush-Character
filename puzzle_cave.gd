@@ -28,8 +28,8 @@ func toggle_door() -> void:
 			tween.kill()
 		tween = create_tween()
 		tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-		tween.tween_property(door, &"position:z", 1.0, 1.0).from(0.0)
-		tween.tween_property(door, &"position:x", -2.0, 1.0).from(0.0)
-		tween.parallel().tween_property(door, &"rotation:z", PI, 1.0).from(0.0)
+		tween.tween_property(door, "position:z", 1.0, 1.0).from(0.0)
+		tween.tween_property(door, "position:x", -2.0, 1.0).from(0.0)
+		tween.parallel().tween_property(door, "rotation:z", PI, 1.0).from(0.0)
 	else:
 		print("lukk sesamfrø")

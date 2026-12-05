@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://d10r68gfi4q2o"]
+[gd_scene format=3 uid="uid://d10r68gfi4q2o"]
 
 [ext_resource type="PackedScene" uid="uid://dovmh1anrkxe4" path="res://NPCS/BlackKnight/T-Pose.fbx" id="1_6ycdt"]
 [ext_resource type="Animation" uid="uid://bxdrhrjvjstjf" path="res://NPCS/BlackKnight/t-_pose.res" id="2_l5dcm"]
@@ -9,9 +9,9 @@ _data = {
 &"mixamo_com": ExtResource("2_l5dcm")
 }
 
-[node name="T-Pose" instance=ExtResource("1_6ycdt")]
+[node name="T-Pose" unique_id=1307033049 instance=ExtResource("1_6ycdt")]
 
-[node name="Skeleton" parent="." index="0"]
+[node name="Skeleton" parent="." index="0" unique_id=888079308]
 bones/0/position = Vector3(-0.0227848, 2.12165, -0.00782353)
 bones/0/rotation = Quaternion(0.0581379, 0.0530963, 0.00684346, 0.996872)
 bones/1/rotation = Quaternion(0.105619, 0.0361616, -0.031873, 0.993238)
@@ -42,9 +42,7 @@ bones/29/rotation = Quaternion(0.0291607, 0.556762, -0.826067, -0.0823313)
 bones/30/rotation = Quaternion(0.00726668, 0.545313, -0.837992, -0.0187013)
 bones/31/rotation = Quaternion(1.90122e-09, 0.999999, -0.00149371, 7.83304e-09)
 
-[node name="AnimationPlayer" parent="." index="1"]
-libraries = {
-"": SubResource("AnimationLibrary_w8vrc"),
-"mixamo_anim_library": ExtResource("3_21j7f")
-}
-autoplay = "mixamo_anim_library/running"
+[node name="AnimationPlayer" parent="." index="1" unique_id=425528063]
+libraries/ = SubResource("AnimationLibrary_w8vrc")
+libraries/mixamo_anim_library = ExtResource("3_21j7f")
+autoplay = &"mixamo_anim_library/running"

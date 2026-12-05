@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var spell: SpellResource
+@export var spell: Spell
 
 func _ready() -> void:
 	$Area3D.body_entered.connect(func(body: Node3D) -> void:

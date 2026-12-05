@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" load_steps=17 format=3 uid="uid://d4fox6j2hgxq1"]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://d4fox6j2hgxq1"]
 
 [ext_resource type="Animation" uid="uid://d2g1wt7t758bc" path="res://dude/anim/breathing_idle.res" id="1_g14sh"]
 [ext_resource type="Animation" uid="uid://7yu3jb02lf62" path="res://dude/anim/falling_idle.res" id="2_y2ct4"]
@@ -19,20 +19,20 @@
 
 [resource]
 _data = {
-"breathing_idle": ExtResource("1_g14sh"),
-"falling_idle": ExtResource("2_y2ct4"),
-"fishing_cast": ExtResource("3_6f5kf"),
-"fishing_idle": ExtResource("4_q36c0"),
-"floating": ExtResource("5_b7j4n"),
-"house_dancing": ExtResource("6_3tiej"),
-"jump": ExtResource("7_o2vwo"),
-"running": ExtResource("8_5432n"),
-"sneak_walk": ExtResource("9_gkncv"),
-"standing_1_h_cast_spell_01": ExtResource("10_v01ff"),
-"standing_2_h_magic_attack_02": ExtResource("11_i72bk"),
-"standing_react_death_backward": ExtResource("12_bu5sj"),
-"swimming": ExtResource("13_pgr10"),
-"t-_pose": ExtResource("14_5ox1d"),
-"walking": ExtResource("15_doaql"),
-"waving_gesture": ExtResource("16_maf1h")
+&"breathing_idle": ExtResource("1_g14sh"),
+&"falling_idle": ExtResource("2_y2ct4"),
+&"fishing_cast": ExtResource("3_6f5kf"),
+&"fishing_idle": ExtResource("4_q36c0"),
+&"floating": ExtResource("5_b7j4n"),
+&"house_dancing": ExtResource("6_3tiej"),
+&"jump": ExtResource("7_o2vwo"),
+&"running": ExtResource("8_5432n"),
+&"sneak_walk": ExtResource("9_gkncv"),
+&"standing_1_h_cast_spell_01": ExtResource("10_v01ff"),
+&"standing_2_h_magic_attack_02": ExtResource("11_i72bk"),
+&"standing_react_death_backward": ExtResource("12_bu5sj"),
+&"swimming": ExtResource("13_pgr10"),
+&"t-_pose": ExtResource("14_5ox1d"),
+&"walking": ExtResource("15_doaql"),
+&"waving_gesture": ExtResource("16_maf1h")
 }

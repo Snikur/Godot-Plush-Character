@@ -1,0 +1,72 @@
+[gd_resource type="Terrain3DAssets" format=3 uid="uid://q6v4n877ifc3"]
+
+[ext_resource type="Texture2D" uid="uid://d23p13yi7asw0" path="res://addons/proton_scatter/demos/assets/textures/t_grass_2.png" id="grass2_mesh_tex"]
+[ext_resource type="Texture2D" uid="uid://dmc7y5uantv50" path="res://assets/textures/grass_packed.png" id="grass_alb"]
+[ext_resource type="Texture2D" uid="uid://c08mm3p2ehvr6" path="res://addons/proton_scatter/demos/assets/textures/t_grass.png" id="grass_mesh_tex"]
+[ext_resource type="Texture2D" uid="uid://5n0l31kob34f" path="res://assets/textures/grass_packed_normal_roughness.png" id="grass_nrm"]
+[ext_resource type="Texture2D" uid="uid://crxxegs7swke2" path="res://assets/textures/ground_packed.png" id="ground_alb"]
+[ext_resource type="Texture2D" uid="uid://cmc8b2l14okvf" path="res://assets/textures/ground_packed_normal_roughness.png" id="ground_nrm"]
+[ext_resource type="Texture2D" uid="uid://c6c86hiu5qslp" path="res://assets/textures/rock_packed.png" id="rock_alb"]
+[ext_resource type="Texture2D" uid="uid://d1ok83xabuyy1" path="res://assets/textures/rock_packed_normal_roughness.png" id="rock_nrm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sssw0"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.301961, 0.552941, 0.258824, 1)
+albedo_texture = ExtResource("grass_mesh_tex")
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 960.0
+distance_fade_max_distance = 480.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_crisp"]
+generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_sssw0")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3yww"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.301961, 0.552941, 0.258824, 1)
+albedo_texture = ExtResource("grass2_mesh_tex")
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 960.0
+distance_fade_max_distance = 480.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_u8knu"]
+id = 1
+generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_g3yww")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_5s7o6"]
+name = "grass_packed"
+albedo_texture = ExtResource("grass_alb")
+normal_texture = ExtResource("grass_nrm")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_iwlya"]
+name = "ground_packed"
+id = 1
+albedo_texture = ExtResource("ground_alb")
+normal_texture = ExtResource("ground_nrm")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_eevho"]
+name = "rock_packed"
+id = 2
+albedo_texture = ExtResource("rock_alb")
+normal_texture = ExtResource("rock_nrm")
+
+[resource]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_crisp"), SubResource("Terrain3DMeshAsset_u8knu")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_5s7o6"), SubResource("Terrain3DTextureAsset_iwlya"), SubResource("Terrain3DTextureAsset_eevho")])

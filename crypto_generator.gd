@@ -1,6 +1,5 @@
 extends Node
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var crypto = Crypto.new()
 	var key = crypto.generate_rsa(4096)

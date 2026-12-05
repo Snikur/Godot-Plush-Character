@@ -1,8 +1,6 @@
-[gd_resource type="Resource" script_class="ItemOnUseChangeResource" load_steps=2 format=3 uid="uid://cv3sh71rhl85c"]
+[gd_resource type="Resource" script_class="ItemOnUseChangeResource" format=3 uid="uid://cv3sh71rhl85c"]
 
-[ext_resource type="Script" uid="uid://cvaeu31lr7ju0" path="res://components/inventory/items_on_use/change_resource_item.gd" id="1_8jsf4"]
+[ext_resource type="Script" uid="uid://c4i2j4xmjv6mb" path="res://components/inventory/items_on_use/change_resource_item.gd" id="1_8jsf4"]
 
 [resource]
 script = ExtResource("1_8jsf4")
-type = 0
-effect_range = Vector2i(70, 90)

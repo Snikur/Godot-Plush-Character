@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://sg3pog51w0uy"]
+[gd_scene format=3 uid="uid://sg3pog51w0uy"]
 
 [ext_resource type="PackedScene" uid="uid://c25fss6gkmvsy" path="res://assets/models/chest.fbx" id="1_2klyf"]
 [ext_resource type="Material" uid="uid://j1y1ewu7q77q" path="res://assets/materials/pile_of_gold.tres" id="2_3my1f"]
@@ -7,26 +7,27 @@
 material = ExtResource("2_3my1f")
 size = Vector2(1, 1)
 
-[node name="chest" instance=ExtResource("1_2klyf")]
+[node name="chest" unique_id=726640321 instance=ExtResource("1_2klyf")]
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="0"]
-transform = Transform3D(0.999923, 0.000416555, -0.0124256, -0.000138939, 0.999751, 0.0223346, 0.0124319, -0.0223312, 0.999667, -2.63413e-05, -0.00943398, -0.0179751)
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(382986352) index="0" unique_id=978211893]
 bone_name = "Cube"
 bone_idx = 6
 
-[node name="Gold" type="MeshInstance3D" parent="Armature/Skeleton3D/BoneAttachment3D" index="0"]
+[node name="Gold" type="MeshInstance3D" parent="Armature/Skeleton3D/BoneAttachment3D" index="0" unique_id=1744333706]
 transform = Transform3D(0.0288405, -2.4609e-16, 3.33067e-16, 0, -4.37115e-10, -0.0149388, -7.57926e-16, 0.01, -6.52993e-10, -2.77556e-16, -4.65661e-10, 0.01)
 mesh = SubResource("PlaneMesh_irmpb")
 skeleton = NodePath("../../../..")
 
-[node name="Cube_001" parent="Armature/Skeleton3D" index="1"]
-transform = Transform3D(0.999922, 0.000416462, -0.0124257, -0.000138852, 0.999751, 0.0223342, 0.0124319, -0.0223307, 0.999674, -2.634e-05, -0.00943395, -0.0179752)
+[node name="Cube_001" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(382986352) index="1" unique_id=668197615]
+transform = Transform3D(0.9999226, -0.00073718635, 0.012410789, -0.00013885168, -0.998841, -0.048142835, 0.012431885, 0.048137404, -0.99876374, -0.00023236687, -0.018462235, 0.00088658254)
+bone_name = "Bone_end"
 bone_idx = 2
 
-[node name="Cube_002" parent="Armature/Skeleton3D" index="2"]
-transform = Transform3D(0.999922, 0.000416462, -0.0124257, -0.000138852, 0.999751, 0.0223342, 0.0124319, -0.0223307, 0.999674, -2.634e-05, -0.00943395, -0.0179752)
+[node name="Cube_002" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(382986352) index="2" unique_id=1661624068]
+transform = Transform3D(-0.9999226, 0.0013158048, -0.01236371, 0.00013895302, -0.99314046, -0.11693257, -0.01243275, -0.1169253, 0.9930632, -0.0002184509, 0.00039301318, -2.2113323e-05)
+bone_name = "Bone.001"
 bone_idx = 3
 
-[node name="Cube" parent="Armature/Skeleton3D" index="3"]
-transform = Transform3D(0.999923, 0.000416555, -0.0124256, -0.000138939, 0.999751, 0.0223346, 0.0124319, -0.0223312, 0.999667, -2.63413e-05, -0.00943398, -0.0179751)
-bone_idx = 6
+[node name="Cube" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(382986352) index="3" unique_id=641825208]
+transform = Transform3D(-0.9999226, 0.0013158048, -0.01236371, 0.00013895302, -0.99314046, -0.11693257, -0.01243275, -0.1169253, 0.9930632, -0.0002184509, 0.00039301318, -2.2113323e-05)
+bone_idx = 3

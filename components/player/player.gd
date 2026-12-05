@@ -1,6 +1,18 @@
 class_name Player
 extends CharacterBody3D
 
+enum AnimationState {
+	IDLE,
+	WALK,
+	RUN,
+	FALL,
+	JUMP,
+	FISH
+}
+
+const JumpParticlesScene = preload("./vfx/jump_particles.tscn")
+const LandParticlesScene = preload("./vfx/land_particles.tscn")
+
 var id: int = -1
 var tween: Tween
 var data: Dictionary
@@ -18,19 +30,7 @@ var base_speed: float = 2.5
 var run_speed: float = 7.0
 var speed_modifier: float = 1.0
 
-enum AnimationState {
-	IDLE,
-	WALK,
-	RUN,
-	FALL,
-	JUMP,
-	FISH
-}
-
 var current_state: AnimationState = AnimationState.IDLE
-
-const JumpParticlesScene = preload("./vfx/jump_particles.tscn")
-const LandParticlesScene = preload("./vfx/land_particles.tscn")
 
 @onready var state_chart: StateChart = $StateChart
 @onready var ground_state: GroundState = $Ground
@@ -135,8 +135,8 @@ func server_state(new_position: Vector3, new_rotation: Vector3) -> void:
 		tween.kill()
 	tween = create_tween()
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	tween.tween_property(self, &"global_position", new_position, 0.1).from_current()
-	tween.parallel().tween_property(visual_root, &"rotation", new_rotation, 0.1).from_current()
+	tween.tween_property(self, "global_position", new_position, 0.1).from_current()
+	tween.parallel().tween_property(visual_root, "rotation", new_rotation, 0.1).from_current()
 
 func enter_climb_state(climbing: Node3D) -> void:
 	state_chart.send_event(&"to_climbing")

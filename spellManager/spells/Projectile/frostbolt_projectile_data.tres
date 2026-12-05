@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3 uid="uid://ck5uac2x2dan7" script_class="ProjectileData"]
+
+[ext_resource type="PackedScene" uid="uid://ctpp6yk5ab1aq" path="res://spellManager/spells/Projectile/vfx_frostbolt.tscn" id="1"]
+
+[resource]
+speed = 20.0
+arc_gravity = 5.0
+damage = 10.0
+pierce_count = 1
+aoe_radius = 0.0
+vfx_scene = ExtResource("1")
+is_homing = false

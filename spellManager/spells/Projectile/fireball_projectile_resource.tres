@@ -1,19 +1,17 @@
-[gd_resource type="Resource" script_class="ProjectileSpell" load_steps=5 format=3 uid="uid://om6g0kawh4l0"]
+[gd_resource type="Resource" script_class="ProjectileSpell" format=3 uid="uid://7ao4xrtv0058"]
 
-[ext_resource type="Script" uid="uid://bvmvvep12grfk" path="res://spellManager/spells/Projectile/projectile_spell.gd" id="1_f4yej"]
-[ext_resource type="PackedScene" uid="uid://4rg7r7vihcxy" path="res://spellManager/spells/Projectile/Projectile.tscn" id="2_i3881"]
-[ext_resource type="Texture2D" uid="uid://oon8vyjvp887" path="res://spellManager/spells/Projectile/flobo.png" id="3_78vdx"]
-[ext_resource type="PackedScene" uid="uid://kyxrqnijedci" path="res://spellManager/spells/Projectile/vfx_fireball.tscn" id="4_qc4yh"]
+[ext_resource type="Script" uid="uid://bpnmoqfn0vsun" path="res://spellManager/spells/Projectile/projectile_spell.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://4rg7r7vihcxy" path="res://spellManager/spells/Projectile/Projectile.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://oon8vyjvp887" path="res://spellManager/spells/Projectile/flobo.png" id="3"]
+[ext_resource type="Resource" uid="uid://d0l5lw4tp56xx" path="res://spellManager/spells/Projectile/fireball_projectile_data.tres" id="4"]
+[ext_resource type="PackedScene" uid="uid://kyxrqnijedci" path="res://spellManager/spells/Projectile/vfx_fireball.tscn" id="5"]
 
 [resource]
-script = ExtResource("1_f4yej")
-type = 0
-projectile_type = 0
-cooldown = 1.0
-maxCharges = 1
-isActivateSpell = false
+script = ExtResource("1")
+projectile_data = ExtResource("4")
 name = "Fireball"
-description = "Conjures a ball of fire and throws in in a straight line. Deals 10 damage to the first enemy hit."
-texture = ExtResource("3_78vdx")
-spell_scene = ExtResource("2_i3881")
-vfx_scene = ExtResource("4_qc4yh")
+description = "Conjures a ball of fire and throws it in a straight line. Deals 15 damage to the first enemy hit."
+texture = ExtResource("3")
+cooldown = 1.0
+spell_scene = ExtResource("2")
+vfx_scene = ExtResource("5")

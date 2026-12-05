@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://d0tq20smg4kp1"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d0tq20smg4kp1"]
 
 [ext_resource type="Shader" uid="uid://cmy4wriv21sb6" path="res://assets/bush_shader/foliage_shader.tres" id="1_lt8v4"]
 
@@ -8,8 +8,8 @@ fractal_type = 3
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ugmrc"]
 width = 2000
 height = 2000
-seamless = true
 noise = SubResource("FastNoiseLite_0m7na")
+seamless = true
 
 [resource]
 shader = ExtResource("1_lt8v4")
@@ -27,12 +27,12 @@ shader_parameter/_coverage_altitude = 10.0
 shader_parameter/_coverage_range = 100.0
 shader_parameter/_slope_coverage = 0.5
 shader_parameter/clumping_strength = 59.583
-shader_parameter/terrain_normal_basis = null
+shader_parameter/terrain_normal_basis = Basis(1, 0, 0, 0, 1, 0, 0, 0, 1)
+shader_parameter/map_heightmap = SubResource("NoiseTexture2D_ugmrc")
+shader_parameter/map_normalmap = SubResource("NoiseTexture2D_ugmrc")
 shader_parameter/instance_orient_to_normal = false
 shader_parameter/instance_orientation_influence = 1.0
 shader_parameter/__terrain_amplitude = 0.0
 shader_parameter/map_heightmap_size = Vector2(2000, 2000)
 shader_parameter/map_normalmap_size = Vector2(2000, 2000)
-shader_parameter/map_heightmap = SubResource("NoiseTexture2D_ugmrc")
-shader_parameter/map_normalmap = SubResource("NoiseTexture2D_ugmrc")
 shader_parameter/map_clumpmap = SubResource("NoiseTexture2D_ugmrc")

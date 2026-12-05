@@ -1,18 +1,19 @@
-[gd_scene load_steps=4 format=3 uid="uid://4rg7r7vihcxy"]
+[gd_scene format=3 uid="uid://4rg7r7vihcxy"]
 
-[ext_resource type="Script" uid="uid://ddh0poowy4e7l" path="res://spellManager/spells/Projectile/projectile.gd" id="1_7oxyo"]
-[ext_resource type="Script" uid="uid://dca3dn87j08n2" path="res://SyncTransform.gd" id="2_nwml7"]
+[ext_resource type="Script" uid="uid://wbc8m1th7ojc" path="res://spellManager/spells/Projectile/projectile.gd" id="1_7oxyo"]
+[ext_resource type="Script" uid="uid://cfc3snje3g3k3" path="res://sync_transform.gd" id="2_nwml7"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ikowy"]
+radius = 0.5
 
-[node name="Projectile" type="Area3D"]
+[node name="Projectile" type="Area3D" unique_id=1223407017]
 collision_layer = 2
 script = ExtResource("1_7oxyo")
 
-[node name="SyncTransform" type="Node3D" parent="."]
+[node name="SyncTransform" type="Node3D" parent="." unique_id=1530666612]
 script = ExtResource("2_nwml7")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1714540201]
 shape = SubResource("SphereShape3D_ikowy")
 
-[node name="vfx" type="Node3D" parent="."]
+[node name="vfx" type="Node3D" parent="." unique_id=1513406575]

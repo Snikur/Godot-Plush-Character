@@ -1,37 +1,30 @@
-[gd_scene load_steps=107 format=3 uid="uid://dnfnvbxqdp5l1"]
+[gd_scene format=3 uid="uid://dnfnvbxqdp5l1"]
 
 [ext_resource type="PackedScene" uid="uid://ckcqtdfka0v40" path="res://target_dummy/target_dummy.tscn" id="1_2jxg7"]
-[ext_resource type="Texture2D" uid="uid://dmc7y5uantv50" path="res://assets/textures/grass_packed.png" id="1_7wp12"]
-[ext_resource type="Texture2D" uid="uid://c08mm3p2ehvr6" path="res://addons/proton_scatter/demos/assets/textures/t_grass.png" id="1_ytmhr"]
 [ext_resource type="PackedScene" uid="uid://du2d5wxly6byu" path="res://assets/scenes/gold_coin.tscn" id="2_7iby0"]
-[ext_resource type="Texture2D" uid="uid://5n0l31kob34f" path="res://assets/textures/grass_packed_normal_roughness.png" id="2_jr820"]
-[ext_resource type="Texture2D" uid="uid://d23p13yi7asw0" path="res://addons/proton_scatter/demos/assets/textures/t_grass_2.png" id="2_qjsry"]
-[ext_resource type="Texture2D" uid="uid://crxxegs7swke2" path="res://assets/textures/ground_packed.png" id="3_3nnnk"]
 [ext_resource type="PackedScene" uid="uid://c7v0482cqqwj2" path="res://NPCS/QuestGiver/help_threepwood_quest_chain.tscn" id="3_4vpep"]
 [ext_resource type="PackedScene" uid="uid://dh8yyt6ppkk6n" path="res://puzzle_cave.tscn" id="3_pxqyh"]
 [ext_resource type="PackedScene" uid="uid://ddnfcwas38yb4" path="res://floating_island.tscn" id="4_rac6l"]
-[ext_resource type="Texture2D" uid="uid://cmc8b2l14okvf" path="res://assets/textures/ground_packed_normal_roughness.png" id="4_vrvj1"]
 [ext_resource type="PackedScene" uid="uid://cpilug0dp0p8l" path="res://well_area.tscn" id="4_y2tun"]
-[ext_resource type="Texture2D" uid="uid://c6c86hiu5qslp" path="res://assets/textures/rock_packed.png" id="5_lvt2j"]
-[ext_resource type="Texture2D" uid="uid://d1ok83xabuyy1" path="res://assets/textures/rock_packed_normal_roughness.png" id="6_3ascd"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/scatter.gd" id="7_1a8bg"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="8_4tte5"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="9_3hccy"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="10_mkeed"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="11_bek6v"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="12_r8k1m"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/project_on_terrain3d.gd" id="13_gssfn"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/scatter_item.gd" id="14_sjr4v"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/scatter_shape.gd" id="15_8vnta"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="16_0slpt"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/shapes/path_shape.gd" id="17_yowgt"]
-[ext_resource type="Script" path="res://water_area.gd" id="18_2jpbr"]
+[ext_resource type="Script" uid="uid://dd0cu1g4o6rug" path="res://addons/proton_scatter/src/scatter.gd" id="7_1a8bg"]
+[ext_resource type="Script" uid="uid://u0lqoqcy1v6g" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="8_4tte5"]
+[ext_resource type="Script" uid="uid://c5qyj5nbsvevq" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="9_3hccy"]
+[ext_resource type="Script" uid="uid://cryhy0qeyhtlb" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="10_mkeed"]
+[ext_resource type="Script" uid="uid://dpci4pc4ifhyw" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="11_bek6v"]
+[ext_resource type="Script" uid="uid://dd8mfntqflw8a" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="12_r8k1m"]
+[ext_resource type="Script" uid="uid://c64a4aikcj34e" path="res://addons/proton_scatter/src/modifiers/project_on_terrain3d.gd" id="13_gssfn"]
+[ext_resource type="Script" uid="uid://b5yhtxkmp3uo4" path="res://addons/proton_scatter/src/scatter_item.gd" id="14_sjr4v"]
+[ext_resource type="Script" uid="uid://bx4uq5b6rdjsh" path="res://addons/proton_scatter/src/scatter_shape.gd" id="15_8vnta"]
+[ext_resource type="Script" uid="uid://sam8w4w1sxnu" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="16_0slpt"]
+[ext_resource type="Script" uid="uid://66vfyt3xhn4q" path="res://addons/proton_scatter/src/shapes/path_shape.gd" id="17_yowgt"]
+[ext_resource type="Script" uid="uid://b32wsu7kwrflo" path="res://water_area.gd" id="18_2jpbr"]
 [ext_resource type="Material" uid="uid://c7mw5tryqfggw" path="res://addons/proton_scatter/demos/assets/materials/m_water.tres" id="19_whevo"]
 [ext_resource type="PackedScene" uid="uid://cy7y0irkl6w2r" path="res://spellManager/spell_pickup.tscn" id="24_6ibim"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="24_gwt6y"]
-[ext_resource type="Script" path="res://spellManager/spells/Blink/blink.gd" id="25_rqxog"]
-[ext_resource type="Script" path="res://spellManager/spells/Sprint/sprint.gd" id="26_1f42n"]
-[ext_resource type="Script" path="res://spellManager/spells/TimeTravel/time_travel.gd" id="27_p13cx"]
+[ext_resource type="Script" uid="uid://bt40exhcv20om" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="24_gwt6y"]
+[ext_resource type="Script" uid="uid://cplms8r6vam20" path="res://spellManager/spells/Blink/blink.gd" id="25_rqxog"]
+[ext_resource type="Script" uid="uid://cb1x1t8rgm08p" path="res://spellManager/spells/Sprint/sprint.gd" id="26_1f42n"]
+[ext_resource type="Script" uid="uid://ed6jkk7s5fr3" path="res://spellManager/spells/TimeTravel/time_travel.gd" id="27_p13cx"]
+[ext_resource type="Script" uid="uid://bnbcnt8oh30ue" path="res://spellManager/effects/spell_effect.gd" id="30_b8epc"]
 [ext_resource type="PackedScene" uid="uid://5mio7j2k5bci" path="res://assets/models/stone bricks/stone_brick.fbx" id="30_hj4fr"]
 [ext_resource type="PackedScene" uid="uid://bhla6p5ksim1b" path="res://assets/models/stone bricks/stone_brick_2.fbx" id="31_l0sby"]
 [ext_resource type="PackedScene" uid="uid://byw56cxh01o3w" path="res://assets/models/stone bricks/stone_brick_3.fbx" id="32_s4r4h"]
@@ -50,6 +43,7 @@
 [ext_resource type="PackedScene" uid="uid://cbqx57kr1xmpl" path="res://cave_scene.tscn" id="48_gtkqp"]
 [ext_resource type="Texture2D" uid="uid://ddprscrpsofah" path="res://demo/assets/textures/ground037_alb_ht.png" id="49_g5ann"]
 [ext_resource type="PackedScene" uid="uid://bdq3nugyp5byd" path="res://bridge_scene.tscn" id="50_qjn5i"]
+[ext_resource type="Terrain3DAssets" uid="uid://q6v4n877ifc3" path="res://terrain3d/wynnel_assets.tres" id="wynnel_assets"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_c52jt"]
 top_radius = 4.0
@@ -82,9 +76,9 @@ domain_warp_fractal_lacunarity = 1.5
 domain_warp_fractal_gain = 1.0
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qbj3k"]
-seamless = true
-color_ramp = SubResource("Gradient_pvrk3")
 noise = SubResource("FastNoiseLite_5unqi")
+color_ramp = SubResource("Gradient_pvrk3")
+seamless = true
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_luiw5"]
 _shader_parameters = {
@@ -92,170 +86,25 @@ _shader_parameters = {
 "auto_height_reduction": 0.1,
 "auto_overlay_texture": 0,
 "auto_slope": 1.0,
+&"bias_distance": 512.0,
 "blend_sharpness": 0.87,
-"height_blending": true,
+&"depth_blur": 0.0,
+&"enable_macro_variation": true,
+&"enable_projection": true,
+&"flat_terrain_normals": false,
 "macro_variation1": Color(1, 1, 1, 1),
 "macro_variation2": Color(1, 1, 1, 1),
+&"macro_variation_slope": 0.333,
+&"mipmap_bias": 1.0,
 "noise1_angle": 0.0,
 "noise1_offset": Vector2(0.5, 0.5),
 "noise1_scale": 0.04,
 "noise2_scale": 0.076,
-"noise3_scale": 0.225,
 "noise_texture": SubResource("NoiseTexture2D_qbj3k"),
-"vertex_normals_distance": 128.0
+&"projection_threshold": 0.8
 }
 world_background = 0
 auto_shader = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sssw0"]
-transparency = 4
-cull_mode = 2
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.301961, 0.552941, 0.258824, 1)
-albedo_texture = ExtResource("1_ytmhr")
-backlight_enabled = true
-backlight = Color(0.5, 0.5, 0.5, 1)
-distance_fade_mode = 1
-distance_fade_min_distance = 960.0
-distance_fade_max_distance = 480.0
-
-[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_crisp"]
-height_offset = 0.5
-density = 10.0
-material_override = SubResource("StandardMaterial3D_sssw0")
-generated_type = 1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3yww"]
-transparency = 4
-cull_mode = 2
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.301961, 0.552941, 0.258824, 1)
-albedo_texture = ExtResource("2_qjsry")
-backlight_enabled = true
-backlight = Color(0.5, 0.5, 0.5, 1)
-distance_fade_mode = 1
-distance_fade_min_distance = 960.0
-distance_fade_max_distance = 480.0
-
-[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_u8knu"]
-id = 1
-height_offset = 0.5
-density = 10.0
-material_override = SubResource("StandardMaterial3D_g3yww")
-generated_type = 1
-
-[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_5s7o6"]
-name = "grass_packed"
-albedo_texture = ExtResource("1_7wp12")
-normal_texture = ExtResource("2_jr820")
-
-[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_iwlya"]
-name = "ground_packed"
-id = 1
-albedo_texture = ExtResource("3_3nnnk")
-normal_texture = ExtResource("4_vrvj1")
-
-[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_eevho"]
-name = "rock_packed"
-id = 2
-albedo_texture = ExtResource("5_lvt2j")
-normal_texture = ExtResource("6_3ascd")
-
-[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_osash"]
-mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_crisp"), SubResource("Terrain3DMeshAsset_u8knu")])
-texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_5s7o6"), SubResource("Terrain3DTextureAsset_iwlya"), SubResource("Terrain3DTextureAsset_eevho")])
-
-[sub_resource type="Resource" id="Resource_tfuxu"]
-script = ExtResource("10_mkeed")
-amount = 16
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = true
-reference_frame = 1
-
-[sub_resource type="Resource" id="Resource_tbbf1"]
-script = ExtResource("11_bek6v")
-position = Vector3(0.15, 0.15, 0.15)
-rotation = Vector3(20, 360, 20)
-scale = Vector3(0.1, 0.1, 0.1)
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 2
-
-[sub_resource type="Resource" id="Resource_qpdfn"]
-script = ExtResource("12_r8k1m")
-iterations = 3
-offset_step = 0.2
-consecutive_step_multiplier = 0.75
-use_computeshader = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = true
-reference_frame = 0
-
-[sub_resource type="Resource" id="Resource_1v5pr"]
-script = ExtResource("13_gssfn")
-terrain_node = NodePath("../../NavigationRegion3D/Terrain3D")
-align_with_collision_normal = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 0
-
-[sub_resource type="Resource" id="Resource_f2n7n"]
-script = ExtResource("8_4tte5")
-stack = Array[ExtResource("9_3hccy")]([SubResource("Resource_tfuxu"), SubResource("Resource_tbbf1"), SubResource("Resource_qpdfn"), SubResource("Resource_1v5pr")])
-
-[sub_resource type="Resource" id="Resource_0srcw"]
-script = ExtResource("10_mkeed")
-amount = 512
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = true
-reference_frame = 1
-
-[sub_resource type="Resource" id="Resource_imkqn"]
-script = ExtResource("11_bek6v")
-position = Vector3(0.15, 0.15, 0.15)
-rotation = Vector3(20, 360, 20)
-scale = Vector3(0.1, 0.1, 0.1)
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 2
-
-[sub_resource type="Resource" id="Resource_1r1gj"]
-script = ExtResource("12_r8k1m")
-iterations = 3
-offset_step = 0.2
-consecutive_step_multiplier = 0.75
-use_computeshader = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = true
-reference_frame = 0
-
-[sub_resource type="Resource" id="Resource_ytk66"]
-script = ExtResource("13_gssfn")
-terrain_node = NodePath("../../NavigationRegion3D/Terrain3D")
-align_with_collision_normal = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 0
-
-[sub_resource type="Resource" id="Resource_o1ccs"]
-script = ExtResource("8_4tte5")
-stack = Array[ExtResource("9_3hccy")]([SubResource("Resource_0srcw"), SubResource("Resource_imkqn"), SubResource("Resource_1r1gj"), SubResource("Resource_ytk66")])
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_xgbos"]
 energy_multiplier = 2.0
@@ -277,51 +126,33 @@ fog_light_color = Color(0.407843, 0.647059, 0.823529, 1)
 fog_density = 1.0
 fog_depth_begin = 50.0
 
-[sub_resource type="Resource" id="Resource_ikwd5"]
+[sub_resource type="Resource" id="Resource_fcbc3"]
 script = ExtResource("10_mkeed")
 amount = 512
-enabled = true
 override_global_seed = true
 custom_seed = 1
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_ffuc8"]
+[sub_resource type="Resource" id="Resource_kufqq"]
 script = ExtResource("11_bek6v")
-position = Vector3(0, 0, 0)
 rotation = Vector3(0, 360, 0)
 scale = Vector3(5, 5, 5)
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_6i81a"]
+[sub_resource type="Resource" id="Resource_tcy61"]
 script = ExtResource("12_r8k1m")
-iterations = 3
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
-use_computeshader = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
 restrict_height = true
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_3im4l"]
+[sub_resource type="Resource" id="Resource_y7s07"]
 script = ExtResource("13_gssfn")
 terrain_node = NodePath("../NavigationRegion3D/Terrain3D")
-align_with_collision_normal = false
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_rxvvy"]
+[sub_resource type="Resource" id="Resource_e6x1i"]
 script = ExtResource("8_4tte5")
-stack = Array[ExtResource("9_3hccy")]([SubResource("Resource_ikwd5"), SubResource("Resource_ffuc8"), SubResource("Resource_6i81a"), SubResource("Resource_3im4l")])
+stack = Array[ExtResource("9_3hccy")]([SubResource("Resource_fcbc3"), SubResource("Resource_kufqq"), SubResource("Resource_tcy61"), SubResource("Resource_y7s07")])
 
 [sub_resource type="Resource" id="Resource_nlusc"]
 script = ExtResource("16_0slpt")
@@ -336,7 +167,6 @@ point_count = 14
 
 [sub_resource type="Resource" id="Resource_iokpq"]
 script = ExtResource("17_yowgt")
-closed = true
 thickness = 8.0
 curve = SubResource("Curve3D_d5dgx")
 
@@ -344,51 +174,32 @@ curve = SubResource("Curve3D_d5dgx")
 script = ExtResource("24_gwt6y")
 radius = 24.0
 
-[sub_resource type="Resource" id="Resource_pbs5w"]
+[sub_resource type="Resource" id="Resource_vvmwn"]
 script = ExtResource("10_mkeed")
 amount = 10000
-enabled = true
-override_global_seed = false
-custom_seed = 0
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_mlvx2"]
+[sub_resource type="Resource" id="Resource_knckx"]
 script = ExtResource("11_bek6v")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(20, 360, 20)
 scale = Vector3(0.1, 0.1, 0.1)
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_q1jaj"]
+[sub_resource type="Resource" id="Resource_b8epc"]
 script = ExtResource("12_r8k1m")
-iterations = 3
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
-use_computeshader = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
 restrict_height = true
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_uewa0"]
+[sub_resource type="Resource" id="Resource_7624b"]
 script = ExtResource("13_gssfn")
 terrain_node = NodePath("../NavigationRegion3D/Terrain3D")
-align_with_collision_normal = false
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_2iyph"]
+[sub_resource type="Resource" id="Resource_8lba6"]
 script = ExtResource("8_4tte5")
-stack = Array[ExtResource("9_3hccy")]([SubResource("Resource_pbs5w"), SubResource("Resource_mlvx2"), SubResource("Resource_q1jaj"), SubResource("Resource_uewa0")])
+stack = Array[ExtResource("9_3hccy")]([SubResource("Resource_vvmwn"), SubResource("Resource_knckx"), SubResource("Resource_b8epc"), SubResource("Resource_7624b")])
 
 [sub_resource type="Resource" id="Resource_0f8ah"]
 script = ExtResource("16_0slpt")
@@ -403,7 +214,6 @@ point_count = 14
 
 [sub_resource type="Resource" id="Resource_0yfiq"]
 script = ExtResource("17_yowgt")
-closed = true
 thickness = 8.0
 curve = SubResource("Curve3D_yqtt8")
 
@@ -416,33 +226,13 @@ size = Vector3(128, 10, 512)
 
 [sub_resource type="Resource" id="Resource_3ahf1"]
 script = ExtResource("25_rqxog")
-type = 1
-projectile_type = 2
-cooldown = 0.0
-maxCharges = 1
-isActivateSpell = false
-name = ""
-description = ""
 
 [sub_resource type="Resource" id="Resource_kwerc"]
 script = ExtResource("26_1f42n")
-type = 1
-projectile_type = 2
-cooldown = 0.0
-maxCharges = 1
-isActivateSpell = false
-name = ""
-description = ""
 
 [sub_resource type="Resource" id="Resource_h7hvq"]
 script = ExtResource("27_p13cx")
-type = 1
-projectile_type = 2
 cooldown = 60.0
-maxCharges = 1
-isActivateSpell = true
-name = ""
-description = ""
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hjhv8"]
 albedo_texture = ExtResource("49_g5ann")
@@ -463,264 +253,246 @@ albedo_texture = ExtResource("49_g5ann")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_da3pr"]
 albedo_texture = ExtResource("49_g5ann")
 
-[node name="Wynnel" type="Node3D"]
+[node name="Wynnel" type="Node3D" unique_id=1397715796]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1404465321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.6171, 19, 140.063)
 mesh = SubResource("CylinderMesh_c52jt")
 
-[node name="Roof" type="MeshInstance3D" parent="MeshInstance3D"]
+[node name="Roof" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1122733436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
 mesh = SubResource("CylinderMesh_y8l0n")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1072547480]
 navigation_mesh = SubResource("NavigationMesh_7vkn5")
 
-[node name="Terrain3D" type="Terrain3D" parent="NavigationRegion3D"]
+[node name="Terrain3D" type="Terrain3D" parent="NavigationRegion3D" unique_id=521481135]
 data_directory = "res://terrain3d"
 material = SubResource("Terrain3DMaterial_luiw5")
-assets = SubResource("Terrain3DAssets_osash")
+assets = ExtResource("wynnel_assets")
 top_level = true
 metadata/_edit_lock_ = true
 
-[node name="PuzzleCave" parent="." instance=ExtResource("3_pxqyh")]
+[node name="PuzzleCave" parent="." unique_id=1359754200 instance=ExtResource("3_pxqyh")]
 transform = Transform3D(-0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, -0.258819, 131.485, 3.5588, 139.175)
 
-[node name="Island" parent="." instance=ExtResource("4_rac6l")]
+[node name="Island" parent="." unique_id=738631269 instance=ExtResource("4_rac6l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 139.485, 42.5588, 140.175)
 
-[node name="TargetDummy" parent="." instance=ExtResource("1_2jxg7")]
+[node name="TargetDummy" parent="." unique_id=356248260 instance=ExtResource("1_2jxg7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 4, 80)
 
-[node name="GoldCoin" parent="." instance=ExtResource("2_7iby0")]
+[node name="GoldCoin" parent="." unique_id=976816075 instance=ExtResource("2_7iby0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.7355, 4.37893, 69.1751)
 
-[node name="Threepy Woody the Second" parent="." node_paths=PackedStringArray("kill_target", "pickup_coin") instance=ExtResource("3_4vpep")]
+[node name="Threepy Woody the Second" parent="." unique_id=352755251 node_paths=PackedStringArray("kill_target", "pickup_coin") instance=ExtResource("3_4vpep")]
 transform = Transform3D(-0.965925, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.965925, 16.494, 3, 60.848)
 kill_target = NodePath("../TargetDummy")
 pickup_coin = NodePath("../GoldCoin")
 
-[node name="Well_area" parent="." instance=ExtResource("4_y2tun")]
+[node name="Well_area" parent="." unique_id=122055609 instance=ExtResource("4_y2tun")]
 transform = Transform3D(-1.93185, 0, -0.517638, 0, 2, 0, 0.517638, 0, -1.93185, 19.418, 3, 61.857)
 
-[node name="ProtonScatter" parent="Well_area" index="0"]
-modifier_stack = SubResource("Resource_f2n7n")
-
-[node name="ScatterShape" parent="Well_area/ProtonScatter" index="2"]
-visible = true
-
-[node name="NegativeShape" parent="Well_area/ProtonScatter" index="3"]
-visible = true
-
-[node name="ProtonScatter2" parent="Well_area" index="1"]
-modifier_stack = SubResource("Resource_o1ccs")
-
-[node name="ScatterShape" parent="Well_area/ProtonScatter2" index="1"]
-visible = true
-
-[node name="NegativeShape" parent="Well_area/ProtonScatter2" index="2"]
-visible = true
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=970056988]
 environment = SubResource("Environment_p6loe")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2046031251]
 transform = Transform3D(-0.573577, 0.579228, -0.579228, 0, 0.707107, 0.707107, 0.819152, 0.40558, -0.40558, 0, 50, 0)
 shadow_enabled = true
 
-[node name="TreeScatter" type="Node3D" parent="."]
+[node name="TreeScatter" type="Node3D" parent="." unique_id=759897436]
 script = ExtResource("7_1a8bg")
 render_mode = 1
 keep_static_colliders = true
-modifier_stack = SubResource("Resource_rxvvy")
+modifier_stack = SubResource("Resource_e6x1i")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 
-[node name="ScatterItem" type="Node3D" parent="TreeScatter"]
+[node name="ScatterItem" type="Node3D" parent="TreeScatter" unique_id=1029063178]
 script = ExtResource("14_sjr4v")
 path = "res://addons/proton_scatter/demos/assets/pine_tree.tscn"
 
-[node name="ScatterItem2" type="Node3D" parent="TreeScatter"]
+[node name="ScatterItem2" type="Node3D" parent="TreeScatter" unique_id=817380253]
 script = ExtResource("14_sjr4v")
 proportion = 25
 path = "res://assets/prefabs/tree_shader.tscn"
 
-[node name="ScatterShape" type="Node3D" parent="TreeScatter"]
+[node name="ScatterShape" type="Node3D" parent="TreeScatter" unique_id=1148572970]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 128, 16, 256)
 script = ExtResource("15_8vnta")
 shape = SubResource("Resource_nlusc")
 
-[node name="ScatterShape2" type="Node3D" parent="TreeScatter"]
+[node name="ScatterShape2" type="Node3D" parent="TreeScatter" unique_id=2101850624]
 script = ExtResource("15_8vnta")
 negative = true
 shape = SubResource("Resource_iokpq")
 
-[node name="ScatterShape3" type="Node3D" parent="TreeScatter"]
+[node name="ScatterShape3" type="Node3D" parent="TreeScatter" unique_id=652812609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.4153, 0, 64.5264)
 script = ExtResource("15_8vnta")
 negative = true
 shape = SubResource("Resource_34sda")
 
-[node name="GrassScatter" type="Node3D" parent="."]
+[node name="GrassScatter" type="Node3D" parent="." unique_id=128481131]
 script = ExtResource("7_1a8bg")
-modifier_stack = SubResource("Resource_2iyph")
+modifier_stack = SubResource("Resource_8lba6")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 
-[node name="ScatterItem" type="Node3D" parent="GrassScatter"]
+[node name="ScatterItem" type="Node3D" parent="GrassScatter" unique_id=1250766879]
 script = ExtResource("14_sjr4v")
 path = "res://addons/proton_scatter/demos/assets/bush.tscn"
 
-[node name="ScatterShape" type="Node3D" parent="GrassScatter"]
+[node name="ScatterShape" type="Node3D" parent="GrassScatter" unique_id=110343326]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 128, 16, 256)
 script = ExtResource("15_8vnta")
 shape = SubResource("Resource_0f8ah")
 
-[node name="ScatterShape2" type="Node3D" parent="GrassScatter"]
+[node name="ScatterShape2" type="Node3D" parent="GrassScatter" unique_id=827484536]
 script = ExtResource("15_8vnta")
 negative = true
 shape = SubResource("Resource_0yfiq")
 
-[node name="Water" type="Area3D" parent="."]
+[node name="Water" type="Area3D" parent="." unique_id=238792736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 256)
 script = ExtResource("18_2jpbr")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Water"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Water" unique_id=1230815649]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 shape = SubResource("BoxShape3D_dawp1")
 
-[node name="WaterMesh" type="MeshInstance3D" parent="Water"]
+[node name="WaterMesh" type="MeshInstance3D" parent="Water" unique_id=1195580570]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 mesh = SubResource("BoxMesh_cgp0a")
 
-[node name="Spells" type="Node3D" parent="."]
+[node name="Spells" type="Node3D" parent="." unique_id=1241300287]
 transform = Transform3D(-0.995809, 0, -0.0914494, 0, 1, 0, 0.0914494, 0, -0.995809, 28.9846, 4.59046, 57.1175)
 
-[node name="Blink" parent="Spells" instance=ExtResource("24_6ibim")]
+[node name="Blink" parent="Spells" unique_id=1649235083 instance=ExtResource("24_6ibim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
 spell = SubResource("Resource_3ahf1")
 
-[node name="Sprint" parent="Spells" instance=ExtResource("24_6ibim")]
+[node name="Sprint" parent="Spells" unique_id=2096930647 instance=ExtResource("24_6ibim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
 spell = SubResource("Resource_kwerc")
 
-[node name="TimeTravel" parent="Spells" instance=ExtResource("24_6ibim")]
+[node name="TimeTravel" parent="Spells" unique_id=197443271 instance=ExtResource("24_6ibim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
 spell = SubResource("Resource_h7hvq")
 
-[node name="test_stuff" type="Node3D" parent="."]
+[node name="test_stuff" type="Node3D" parent="." unique_id=689184489]
 transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 48.2302, 3.94155, 64.9665)
 
-[node name="stone_brick" parent="test_stuff" instance=ExtResource("30_hj4fr")]
+[node name="stone_brick" parent="test_stuff" unique_id=1770869738 instance=ExtResource("30_hj4fr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1086, 0.0241303, 0.878)
 
-[node name="stone_brick_2" parent="test_stuff" instance=ExtResource("31_l0sby")]
+[node name="stone_brick_2" parent="test_stuff" unique_id=1653197682 instance=ExtResource("31_l0sby")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4339, 0.0245433, 0.6926)
 
-[node name="stone_brick_3" parent="test_stuff" instance=ExtResource("32_s4r4h")]
+[node name="stone_brick_3" parent="test_stuff" unique_id=1875721175 instance=ExtResource("32_s4r4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4727, 0.0274935, -0.1252)
 
-[node name="Well" parent="test_stuff" instance=ExtResource("33_pqvyg")]
+[node name="Well" parent="test_stuff" unique_id=653689407 instance=ExtResource("33_pqvyg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9751, 0.0270852, -1.8449)
 
-[node name="wooden_frame" parent="test_stuff" instance=ExtResource("34_nomr4")]
+[node name="wooden_frame" parent="test_stuff" unique_id=238590799 instance=ExtResource("34_nomr4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1084, 0.024989, -0.8978)
 
-[node name="wooden_handle" parent="test_stuff" instance=ExtResource("35_g14r4")]
+[node name="wooden_handle" parent="test_stuff" unique_id=1853742779 instance=ExtResource("35_g14r4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6209, 0.024989, 0.146)
 
-[node name="wooden_plank" parent="test_stuff" instance=ExtResource("36_5xmb5")]
+[node name="wooden_plank" parent="test_stuff" unique_id=1410267003 instance=ExtResource("36_5xmb5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6691, 0.024989, 0.6196)
 
-[node name="wooden_plank_2" parent="test_stuff" instance=ExtResource("37_0hpv5")]
+[node name="wooden_plank_2" parent="test_stuff" unique_id=1158739602 instance=ExtResource("37_0hpv5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.122299, 0.024989, 1.4502)
 
-[node name="wooden_stick" parent="test_stuff" instance=ExtResource("38_r0ddd")]
+[node name="wooden_stick" parent="test_stuff" unique_id=151916160 instance=ExtResource("38_r0ddd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5182, 0.024989, 0.231199)
 
-[node name="fence and stuff" type="Node3D" parent="."]
+[node name="fence and stuff" type="Node3D" parent="." unique_id=1237465721]
 transform = Transform3D(0.799003, 0, -0.601327, 0, 1, 0, 0.601327, 0, 0.799003, 51.9238, 3.19944, 53.6924)
 
-[node name="fence_post" parent="fence and stuff" instance=ExtResource("39_rjhxf")]
+[node name="fence_post" parent="fence and stuff" unique_id=903645759 instance=ExtResource("39_rjhxf")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 3.36948, 0.0507338, -0.0204926)
 
-[node name="fence_modular" parent="fence and stuff" instance=ExtResource("40_6kiwg")]
+[node name="fence_modular" parent="fence and stuff" unique_id=1995623932 instance=ExtResource("40_6kiwg")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.20216, 0.0576458, -0.0103073)
 
-[node name="fence_modular2" parent="fence and stuff" instance=ExtResource("40_6kiwg")]
+[node name="fence_modular2" parent="fence and stuff" unique_id=302127992 instance=ExtResource("40_6kiwg")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -3.77152, 0.0576458, -0.0103073)
 
-[node name="fence_modular3" parent="fence and stuff" instance=ExtResource("40_6kiwg")]
+[node name="fence_modular3" parent="fence and stuff" unique_id=761692266 instance=ExtResource("40_6kiwg")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -7.28577, 0.0576458, -0.0103073)
 
-[node name="fence_modular4" parent="fence and stuff" instance=ExtResource("40_6kiwg")]
+[node name="fence_modular4" parent="fence and stuff" unique_id=105995790 instance=ExtResource("40_6kiwg")]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -10.7696, 0.0576458, 0.0487518)
 
-[node name="lamp_post_3" parent="fence and stuff" instance=ExtResource("41_te1qo")]
+[node name="lamp_post_3" parent="fence and stuff" unique_id=2022936182 instance=ExtResource("41_te1qo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.02792, 0.0313551, 0.0329514)
 
-[node name="lantern" parent="fence and stuff" instance=ExtResource("42_8pt7y")]
+[node name="lantern" parent="fence and stuff" unique_id=645982279 instance=ExtResource("42_8pt7y")]
 transform = Transform3D(0.109943, -0.993938, 0, 0.993938, 0.109943, 0, 0, 0, 1, 5.8824, 0.212593, 4.81355)
 
-[node name="lamp_post_2" parent="fence and stuff" instance=ExtResource("43_birqm")]
+[node name="lamp_post_2" parent="fence and stuff" unique_id=1930875448 instance=ExtResource("43_birqm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.11061, 0.0313551, 5.19646)
 
-[node name="post" parent="fence and stuff" instance=ExtResource("44_58dgx")]
+[node name="post" parent="fence and stuff" unique_id=75451240 instance=ExtResource("44_58dgx")]
 transform = Transform3D(-0.0145828, 0.327058, 0.944892, -0.973906, -0.218693, 0.0606661, 0.226482, -0.919351, 0.321713, 0.672642, 1.11605, 8.00564)
 
-[node name="post2" parent="fence and stuff" instance=ExtResource("44_58dgx")]
+[node name="post2" parent="fence and stuff" unique_id=1759105245 instance=ExtResource("44_58dgx")]
 transform = Transform3D(-0.0115363, 0.999933, 0, -0.999933, -0.0115363, 0, 0, 0, 1, -2.46077, 0.262706, 6.97861)
 
-[node name="post3" parent="fence and stuff" instance=ExtResource("44_58dgx")]
+[node name="post3" parent="fence and stuff" unique_id=2088041724 instance=ExtResource("44_58dgx")]
 transform = Transform3D(-0.00982177, 0.983802, -0.178991, -0.99992, -0.0110909, -0.00609098, -0.00797747, 0.178916, 0.983832, -2.46077, 0.262248, 5.68635)
 
-[node name="fence_post2" parent="fence and stuff" instance=ExtResource("39_rjhxf")]
+[node name="fence_post2" parent="fence and stuff" unique_id=1509360841 instance=ExtResource("39_rjhxf")]
 transform = Transform3D(-0.0226747, -1.41202, -0.505643, 1.49981, -0.0240844, 0, -0.00811873, -0.505578, 1.41221, -0.0661621, 0.158378, 4.43945)
 
-[node name="fence_post3" parent="fence and stuff" instance=ExtResource("39_rjhxf")]
+[node name="fence_post3" parent="fence and stuff" unique_id=177293504 instance=ExtResource("39_rjhxf")]
 transform = Transform3D(-0.0178011, -1.10853, 1.01037, 1.49981, -0.0240844, 0, 0.0162228, 1.01024, 1.10867, -0.145603, 0.485726, 3.84509)
 
-[node name="fence_post4" parent="fence and stuff" instance=ExtResource("39_rjhxf")]
+[node name="fence_post4" parent="fence and stuff" unique_id=1891741357 instance=ExtResource("39_rjhxf")]
 transform = Transform3D(-0.0240844, -1.49981, 0, 1.49981, -0.0240844, 0, 0, 0, 1.5, -0.0661621, 0.158378, 4.99707)
 
-[node name="cave" parent="." instance=ExtResource("48_gtkqp")]
+[node name="cave" parent="." unique_id=1302239250 instance=ExtResource("48_gtkqp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.755, 4.04854, 182.394)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="cave"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="cave" unique_id=1894837890]
 transform = Transform3D(1, 0, 0, 0, 0.792055, 0.610449, 0, -0.610449, 0.792055, 3.24054, 0.0281143, -2.47253)
 material_override = SubResource("StandardMaterial3D_hjhv8")
 mesh = SubResource("SphereMesh_h4ep5")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="cave"]
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="cave" unique_id=529441606]
 transform = Transform3D(1, 0, 0, 0, 0.792055, 0.610449, 0, -0.610449, 0.792055, 0.471619, 0.0281143, -3.1371)
 material_override = SubResource("StandardMaterial3D_hcba5")
 mesh = SubResource("SphereMesh_h4ep5")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="cave"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="cave" unique_id=1369276356]
 transform = Transform3D(1, 0, 0, 0, 0.982401, -0.186781, 0, 0.186781, 0.982401, 3.24054, 1.9164, 1.43655)
 material_override = SubResource("StandardMaterial3D_c15nn")
 mesh = SubResource("SphereMesh_h4ep5")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="cave"]
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="cave" unique_id=1106801377]
 transform = Transform3D(1, 0, 0, 0, 0.982401, -0.186781, 0, 0.186781, 0.982401, 0.99826, 1.9164, 1.43655)
 material_override = SubResource("StandardMaterial3D_biofb")
 mesh = SubResource("SphereMesh_h4ep5")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="cave"]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="cave" unique_id=720591774]
 transform = Transform3D(-0.262543, -0.180229, -0.947939, 0, 0.982401, -0.186781, 0.96492, -0.0490381, -0.257922, 0.584229, -0.0962424, 3.95538)
 material_override = SubResource("StandardMaterial3D_da3pr")
 mesh = SubResource("SphereMesh_h4ep5")
 
-[node name="bridge" parent="." instance=ExtResource("50_qjn5i")]
+[node name="bridge" parent="." unique_id=111132937 instance=ExtResource("50_qjn5i")]
 transform = Transform3D(1.13149, 0, -0.576746, 0, 1.27, 0, 0.576746, 0, 1.13149, 79.123, 1.85962, 31.702)
 
-[node name="bridge2" parent="." instance=ExtResource("50_qjn5i")]
+[node name="bridge2" parent="." unique_id=1822274939 instance=ExtResource("50_qjn5i")]
 transform = Transform3D(-0.218787, 0, -1.25101, 0, 1.27, 0, 1.25101, 0, -0.218787, 83.253, 1.86, 168.091)
 
-[node name="bridge3" parent="." instance=ExtResource("50_qjn5i")]
+[node name="bridge3" parent="." unique_id=380650276 instance=ExtResource("50_qjn5i")]
 transform = Transform3D(-0.218787, 0, -1.25101, 0, 1.27, 0, 1.25101, 0, -0.218787, 66.886, 1.86, 213.137)
 
-[node name="bridge4" parent="." instance=ExtResource("50_qjn5i")]
+[node name="bridge4" parent="." unique_id=405278064 instance=ExtResource("50_qjn5i")]
 transform = Transform3D(-0.725698, 0, -1.04224, 0, 1.27, 0, 1.04224, 0, -0.725698, 65.015, 1.86, 316.754)
 
 [editable path="Well_area"]

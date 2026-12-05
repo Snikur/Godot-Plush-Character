@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://dadgw8iiv67a5"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dadgw8iiv67a5"]
 
-[ext_resource type="Shader" path="res://assets/bush_shader/bush_shader.gdshader" id="1_kswap"]
+[ext_resource type="Shader" uid="uid://dbxiy1qhjlx1x" path="res://assets/bush_shader/bush_shader.gdshader" id="1_kswap"]
 [ext_resource type="Texture2D" uid="uid://cba8d4oxvqsks" path="res://assets/bush_shader/bush_leaves.png" id="2_eeuke"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_307fk"]
@@ -13,6 +13,7 @@ render_priority = 0
 shader = ExtResource("1_kswap")
 shader_parameter/TopColor = Color(0.24, 0.47, 0.27, 1)
 shader_parameter/BottomColor = Color(0.13, 0.33, 0.25, 1)
+shader_parameter/Alpha = ExtResource("2_eeuke")
 shader_parameter/FresnelColor = Color(0.58, 0.65, 0.33, 1)
 shader_parameter/WindScale = 1.71
 shader_parameter/WindSpeed = 4.0
@@ -26,6 +27,7 @@ shader_parameter/FaceRoationVariation = 1.0
 shader_parameter/FresnelStrength = 0.5
 shader_parameter/FresnelBlend = 0.0700001
 shader_parameter/DeactivateGlobalVariation = false
+shader_parameter/WiggleNoise = SubResource("NoiseTexture2D_8acqm")
 shader_parameter/WiggleFrequency = 3.0
 shader_parameter/WiggleStrength = 0.1
 shader_parameter/WiggleSpeed = 1.0
@@ -33,5 +35,3 @@ shader_parameter/WiggleScale = 3.0
 shader_parameter/DistanceScale = 0.5
 shader_parameter/DistanceStart = 0.0
 shader_parameter/DistanceScaleRange = 70.0
-shader_parameter/Alpha = ExtResource("2_eeuke")
-shader_parameter/WiggleNoise = SubResource("NoiseTexture2D_8acqm")

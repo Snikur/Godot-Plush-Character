@@ -1,6 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://jgqm1l0hvxut"]
+[gd_scene format=3 uid="uid://jgqm1l0hvxut"]
 
-[ext_resource type="Script" uid="uid://bxlxa1wpap5lt" path="res://spellManager/actionBar/spell_button.gd" id="2_rw2qo"]
+[ext_resource type="Script" uid="uid://bb6yhf2q8yhu7" path="res://spellManager/actionBar/spell_button.gd" id="2_rw2qo"]
 [ext_resource type="Texture2D" uid="uid://b1l0vw5piiapr" path="res://spellManager/actionBar/blank_spell.png" id="3_abtym"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_215tn"]
@@ -8,7 +8,7 @@
 [sub_resource type="Shortcut" id="Shortcut_f1wcq"]
 events = [SubResource("InputEventKey_215tn")]
 
-[node name="SpellButton" type="TextureButton"]
+[node name="SpellButton" type="TextureButton" unique_id=1741090783]
 custom_minimum_size = Vector2(80, 80)
 offset_right = 40.0
 offset_bottom = 40.0
@@ -17,7 +17,7 @@ ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_rw2qo")
 
-[node name="Cooldown" type="TextureProgressBar" parent="."]
+[node name="Cooldown" type="TextureProgressBar" parent="." unique_id=1596144977]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0
 offset_right = 40.0
@@ -28,7 +28,7 @@ nine_patch_stretch = true
 texture_progress = ExtResource("3_abtym")
 tint_progress = Color(0.0784314, 0.0784314, 0.0784314, 0.85098)
 
-[node name="Key" type="Label" parent="."]
+[node name="Key" type="Label" parent="." unique_id=1396159590]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -42,7 +42,7 @@ text = "1"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="Charges" type="Label" parent="."]
+[node name="Charges" type="Label" parent="." unique_id=1769987682]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -59,7 +59,7 @@ text = "1"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="Time" type="Label" parent="."]
+[node name="Time" type="Label" parent="." unique_id=528336007]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,9 +80,9 @@ text = "
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1614462258]
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=1759759911]
 show_behind_parent = true
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 0

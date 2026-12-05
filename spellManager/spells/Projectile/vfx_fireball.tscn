@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://kyxrqnijedci"]
+[gd_scene format=3 uid="uid://kyxrqnijedci"]
 
 [ext_resource type="Shader" uid="uid://bmbp3qtmwg3i8" path="res://spellManager/spells/Projectile/fireball_shader.tres" id="1_nk3yk"]
 [ext_resource type="ArrayMesh" uid="uid://c2iyeou08k3kr" path="res://spellManager/spells/Projectile/fireball_mesh.obj" id="2_77jn8"]
@@ -74,23 +74,23 @@ color = Color(2, 1.3, 0.5, 1)
 [sub_resource type="QuadMesh" id="QuadMesh_n5tvj"]
 size = Vector2(0.1, 0.5)
 
-[node name="FireballMesh" type="MeshInstance3D"]
+[node name="FireballMesh" type="MeshInstance3D" unique_id=1700854011]
 transform = Transform3D(0.5, 0, -4.9738e-14, 0, 0.392396, 0, -3.55271e-15, 0, 0.396733, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_5onn8")
 cast_shadow = 0
 mesh = ExtResource("2_77jn8")
 
-[node name="FireballHeader" type="MeshInstance3D" parent="."]
+[node name="FireballHeader" type="MeshInstance3D" parent="." unique_id=954049854]
 transform = Transform3D(0.5, 0, 5.32907e-15, 0, 0.5, 0, -3.55271e-15, 0, 0.5, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_0v4lm")
 mesh = SubResource("SphereMesh_eqiet")
 
-[node name="FireballTail" type="MeshInstance3D" parent="."]
+[node name="FireballTail" type="MeshInstance3D" parent="." unique_id=1435333593]
 transform = Transform3D(1.02363e-07, -5.20386e-15, 0.5, -2.04727e-07, -1.36177, 0, 2.34181, -1.1905e-07, -2.18557e-08, 0, 0, -2)
 material_override = SubResource("ShaderMaterial_qcpua")
 mesh = SubResource("QuadMesh_luj60")
 
-[node name="Sparks" type="GPUParticles3D" parent="."]
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1786237093]
 transform = Transform3D(-2.18557e-08, 0, -0.5, 0, 0.5, 0, 0.5, 0, -2.18557e-08, -0.436275, 0, -0.111152)
 material_override = SubResource("StandardMaterial3D_ukhl0")
 amount = 10

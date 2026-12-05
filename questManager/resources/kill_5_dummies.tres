@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://questManager/resources/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://questManager/resources/quest_reward.gd" id="2_rew"]
+[ext_resource type="Script" path="res://questManager/resources/quest_data.gd" id="3_dat"]
+
+[sub_resource type="Resource" id="Res_kill_obj"]
+script = ExtResource("1_obj")
+description = "Kill 5 Target Dummies"
+target_enemy = "Enemy"
+required_amount = 5
+
+[sub_resource type="Resource" id="Res_gold_rew"]
+script = ExtResource("2_rew")
+type = 0
+amount = 500
+
+[sub_resource type="Resource" id="Res_xp_rew"]
+script = ExtResource("2_rew")
+type = 1
+amount = 200
+
+[resource]
+script = ExtResource("3_dat")
+quest_id = "kill_5_dummies"
+title = "WANTED: Target Dummy Menace"
+description = "Target dummies are causing trouble. Eliminate 5 of them."
+objectives = [SubResource("Res_kill_obj")]
+rewards = [SubResource("Res_gold_rew"), SubResource("Res_xp_rew")]

@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" load_steps=4 format=3 uid="uid://b13v320iwsppd"]
+[gd_resource type="VisualShader" format=3 uid="uid://b13v320iwsppd"]
 
 [sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_48xgi"]
 parameter_name = "Ball_Color"
@@ -10,34 +10,6 @@ default_input_values = [2, true, 3, 4.0]
 parameter_name = "Frenel_Power"
 
 [resource]
-code = "shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, depth_test_default, cull_back, diffuse_lambert, specular_schlick_ggx, unshaded, ambient_light_disabled, shadow_to_opacity, fog_disabled;
-
-uniform vec4 Ball_Color : source_color;
-uniform float Frenel_Power;
-
-
-
-void fragment() {
-// ColorParameter:2
-	vec4 n_out2p0 = Ball_Color;
-
-
-// FloatParameter:4
-	float n_out4p0 = Frenel_Power;
-
-
-// Fresnel:3
-	float n_out3p0 = pow(clamp(dot(NORMAL, VIEW), 0.0, 1.0), n_out4p0);
-
-
-// Output:0
-	ALBEDO = vec3(n_out2p0.xyz);
-	ALPHA = n_out3p0;
-
-
-}
-"
 flags/unshaded = true
 flags/ambient_light_disabled = true
 flags/shadow_to_opacity = true

@@ -18,11 +18,14 @@ func _ready() -> void:
 					target = body
 		)
 		combat.died.connect(func() -> void:
-			combat.evading = true
+			combat.health.evading = true
 			combat.reset()
+			# Report kill to QuestManager for kill objectives
+			if multiplayer.is_server():
+				_quest_report_kill()
 		)
 		last_hit_timer.timeout.connect(func() -> void:
-			combat.evading = true
+			combat.health.evading = true
 			combat.reset()
 		)
 		combat.health_changed.connect(func(_change: int) -> void:
@@ -36,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	if is_queued_for_deletion():
 		return
 
-	if target and not combat.evading:
+	if target and not combat.health.evading:
 		velocity = (target.global_position - self.global_position).normalized()
 		if target.global_position.distance_to(global_position) < 2.0:
 			if swing_timer.is_paused():
@@ -46,11 +49,11 @@ func _physics_process(delta: float) -> void:
 				swing_timer.start()
 		else:
 			swing_timer.set_paused(true)
-	elif combat.evading:
+	elif combat.health.evading:
 		velocity = (spawn_position - self.global_position).normalized()
 		if spawn_position.distance_to(global_position) < 1.0:
-			combat.evading = false
-			combat.request_change.rpc(combat.max_health)
+			combat.health.evading = false
+			combat.request_change.rpc(combat.health.max_health)
 	else:
 		rotate_y(delta * 0.5)
 		velocity = global_basis.z * 2.0
@@ -58,3 +61,7 @@ func _physics_process(delta: float) -> void:
 	velocity.y = -9.1
 	rotation.y = atan2(velocity.x, velocity.z)
 	move_and_slide()
+
+func _quest_report_kill() -> void:
+	"""Report this enemy's death to QuestManager for kill objectives."""
+	QuestManager.report_kill("Enemy")

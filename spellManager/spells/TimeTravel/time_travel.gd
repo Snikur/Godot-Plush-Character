@@ -1,26 +1,27 @@
 class_name TimeTravelSpell
-extends SpellResource
+extends Spell
+
+## Toggle spell: first cast marks a location, second cast teleports back to it.
 
 var original_position: Vector3
 
-func init(button: SpellTextureButton) -> void:
+func _init() -> void:
 	cooldown = 60.0
 	is_activate_spell = true
 	name = &"Time Travel"
-	description = &"You manipulate time by first marking a location and when cast again teleport back to the marked location."
+	description = &"Mark a location, then teleport back to it."
 	texture = preload("res://spellManager/spells/TimeTravel/craftingmarissa.png")
 	activated_texture = preload("res://spellManager/spells/TimeTravel/craftingmarissa_inverted.png")
-	super.init(button)
 
-func cast_spell(owner: SpellManager, index: int) -> void:
-	super.cast_spell(owner, index)
-	if is_instance_valid(owner.source):
-		owner.source.global_position = original_position
-	else:
+func cast(owner: SpellManager, index: int) -> void:
+	if not is_instance_valid(owner.source):
 		print("no owner target on timetravel")
+		return
 
-func activate_spell(owner: SpellManager) -> void:
-	super.activate_spell(owner)
+	owner.source.global_position = original_position
+
+func activate(owner: SpellManager) -> void:
+	super.activate(owner)
 	if is_instance_valid(owner.source):
 		original_position = owner.source.global_position
 	else:

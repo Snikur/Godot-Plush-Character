@@ -30,4 +30,8 @@ func add_item(item: ItemResource, amount: int) -> bool:
 	new_slot.inventory = self
 	new_slot.amount = amount
 	grid.add_child(new_slot)
+
+	# Report item collection to QuestManager for collect objectives
+	QuestManager.report_item_collected(item)
+
 	return true

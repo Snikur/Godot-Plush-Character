@@ -7,7 +7,7 @@ func _ready() -> void:
 	quest_name = &"WANTED: Kill Target Dummy"
 	quest_description = &"Search the island to find Target Dummy"
 	reached_goal_text = &"Return to Manbrush Twowood to collect your reward"
-	quest_status = QuestStatus.available
+	quest_status = QuestStatus.AVAILABLE
 	if wanted_target:
 		wanted_target.combat.died.connect(_on_killed_target)
 

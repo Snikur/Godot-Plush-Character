@@ -9,7 +9,7 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player and body.id == multiplayer.get_unique_id():
-		if quest.quest_status == quest.QuestStatus.available:
+		if quest.quest_status == quest.QuestStatus.AVAILABLE:
 			quest.start_quest()
-		elif quest.quest_status == quest.QuestStatus.reached_goal:
+		elif quest.quest_status == quest.QuestStatus.REACHED_GOAL:
 			quest.finish_quest()

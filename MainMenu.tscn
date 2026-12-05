@@ -1,11 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://bxlfmqa5r8ta2"]
+[gd_scene format=3 uid="uid://bxlfmqa5r8ta2"]
 
-[ext_resource type="Script" uid="uid://bdr4l4ly86nwh" path="res://MainMenu.gd" id="1_j6d0e"]
-[ext_resource type="Script" uid="uid://bpoiemggnoibt" path="res://option_panel.gd" id="2_1kt26"]
+[ext_resource type="Script" uid="uid://dkpl18an8dvpv" path="res://main_menu.gd" id="1_j6d0e"]
+[ext_resource type="Script" uid="uid://bwp775v1fohgs" path="res://option_panel.gd" id="2_1kt26"]
 
-[node name="MainMenu" type="CanvasLayer"]
+[node name="MainMenu" type="CanvasLayer" unique_id=1155610150]
 
-[node name="MainMenu" type="Control" parent="."]
+[node name="MainMenu" type="Control" parent="." unique_id=1946207590]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,7 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_j6d0e")
 
-[node name="Main" type="VBoxContainer" parent="MainMenu"]
+[node name="Main" type="VBoxContainer" parent="MainMenu" unique_id=1491326498]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -28,22 +28,22 @@ offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Join" type="Button" parent="MainMenu/Main"]
+[node name="Join" type="Button" parent="MainMenu/Main" unique_id=153662333]
 layout_mode = 2
 text = "Join"
 
-[node name="Host" type="Button" parent="MainMenu/Main"]
+[node name="Host" type="Button" parent="MainMenu/Main" unique_id=1767091319]
 layout_mode = 2
 text = "Host"
 
-[node name="Options" type="Button" parent="MainMenu/Main"]
+[node name="Options" type="Button" parent="MainMenu/Main" unique_id=704032526]
 layout_mode = 2
 
-[node name="Exit" type="Button" parent="MainMenu/Main"]
+[node name="Exit" type="Button" parent="MainMenu/Main" unique_id=1517027469]
 layout_mode = 2
 text = "Exit"
 
-[node name="QuitPanel" type="PanelContainer" parent="MainMenu"]
+[node name="QuitPanel" type="PanelContainer" parent="MainMenu" unique_id=1781583273]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -57,88 +57,88 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MainMenu/QuitPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="MainMenu/QuitPanel" unique_id=2080213512]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/QuitPanel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/QuitPanel/MarginContainer" unique_id=817938285]
 layout_mode = 2
 
-[node name="Thanks" type="Label" parent="MainMenu/QuitPanel/MarginContainer/VBoxContainer"]
+[node name="Thanks" type="Label" parent="MainMenu/QuitPanel/MarginContainer/VBoxContainer" unique_id=1012158545]
 layout_mode = 2
 text = "Are you sure you want to exit?"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainMenu/QuitPanel/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainMenu/QuitPanel/MarginContainer/VBoxContainer" unique_id=699061479]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="ExitButton" type="Button" parent="MainMenu/QuitPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="ExitButton" type="Button" parent="MainMenu/QuitPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1563928991]
 layout_mode = 2
 text = "Exit"
 
-[node name="CancelButton" type="Button" parent="MainMenu/QuitPanel/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="CancelButton" type="Button" parent="MainMenu/QuitPanel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=85202473]
 layout_mode = 2
 text = "Cancel"
 
-[node name="Camera3D" type="Camera3D" parent="MainMenu"]
+[node name="Camera3D" type="Camera3D" parent="MainMenu" unique_id=555517868]
 transform = Transform3D(-0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, -0.707107, 0, 10, 0)
 
-[node name="OptionPanel" type="PanelContainer" parent="."]
+[node name="OptionPanel" type="PanelContainer" parent="." unique_id=489973364]
 offset_right = 75.0
 offset_bottom = 47.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 script = ExtResource("2_1kt26")
 
-[node name="MarginContainer" type="MarginContainer" parent="OptionPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="OptionPanel" unique_id=99230430]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="VBox" type="VBoxContainer" parent="OptionPanel/MarginContainer"]
+[node name="VBox" type="VBoxContainer" parent="OptionPanel/MarginContainer" unique_id=139408793]
 layout_mode = 2
 
-[node name="Hide" type="Button" parent="OptionPanel/MarginContainer/VBox"]
+[node name="Hide" type="Button" parent="OptionPanel/MarginContainer/VBox" unique_id=614912838]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 text = "Hide"
 
-[node name="Menu" type="VBoxContainer" parent="OptionPanel/MarginContainer/VBox"]
+[node name="Menu" type="VBoxContainer" parent="OptionPanel/MarginContainer/VBox" unique_id=1696035766]
 layout_mode = 2
 
-[node name="FoV" type="Label" parent="OptionPanel/MarginContainer/VBox/Menu"]
+[node name="FoV" type="Label" parent="OptionPanel/MarginContainer/VBox/Menu" unique_id=201079991]
 layout_mode = 2
 text = "Field of View: 60"
 
-[node name="FoVSlider" type="HSlider" parent="OptionPanel/MarginContainer/VBox/Menu"]
+[node name="FoVSlider" type="HSlider" parent="OptionPanel/MarginContainer/VBox/Menu" unique_id=533089632]
 layout_mode = 2
 min_value = 45.0
 max_value = 180.0
 value = 60.0
 tick_count = 10
 
-[node name="MouseSens" type="Label" parent="OptionPanel/MarginContainer/VBox/Menu"]
+[node name="MouseSens" type="Label" parent="OptionPanel/MarginContainer/VBox/Menu" unique_id=1175115099]
 layout_mode = 2
 text = "Mouse sensitivity: 1.0"
 
-[node name="MouseSlider" type="HSlider" parent="OptionPanel/MarginContainer/VBox/Menu"]
+[node name="MouseSlider" type="HSlider" parent="OptionPanel/MarginContainer/VBox/Menu" unique_id=1744290530]
 layout_mode = 2
 min_value = 0.001
 max_value = 0.01
 step = 0.001
 value = 0.005
 
-[node name="JoystickSens" type="Label" parent="OptionPanel/MarginContainer/VBox/Menu"]
+[node name="JoystickSens" type="Label" parent="OptionPanel/MarginContainer/VBox/Menu" unique_id=991675823]
 layout_mode = 2
 text = "Mouse sensitivity: 1.0"
 
-[node name="JioystickSlider" type="HSlider" parent="OptionPanel/MarginContainer/VBox/Menu"]
+[node name="JoystickSlider" type="HSlider" parent="OptionPanel/MarginContainer/VBox/Menu" unique_id=217648097]
 layout_mode = 2
 min_value = 1.0
 max_value = 8.0

@@ -1,0 +1,40 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://questManager/ui/quest_log.gd" id="1_log"]
+
+[node name="QuestLog" type="CanvasLayer"]
+script = ExtResource("1_log")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+custom_minimum_size = Vector2(400, 500)
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Margin/VBox"]
+layout_mode = 2
+text = "Quest Log"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Margin/VBox"]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Active" type="VBoxContainer" parent="Margin/VBox/TabContainer"]
+
+[node name="Available" type="VBoxContainer" parent="Margin/VBox/TabContainer"]
+
+[node name="Completed" type="VBoxContainer" parent="Margin/VBox/TabContainer"]

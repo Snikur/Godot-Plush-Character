@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://questManager/resources/quest_objective.gd" id="1_obj"]
+[ext_resource type="Script" path="res://questManager/resources/quest_reward.gd" id="2_rew"]
+[ext_resource type="Script" path="res://questManager/resources/quest_data.gd" id="3_dat"]
+[ext_resource type="Resource" uid="uid://grek6cbc1fe6" path="res://components/inventory/items/healing_potion.tres" id="4_pot"]
+
+[sub_resource type="Resource" id="Res_collect_obj"]
+script = ExtResource("1_obj")
+type = 1
+description = "Collect 3 Healing Potions"
+target_item = ExtResource("4_pot")
+required_amount = 3
+
+[sub_resource type="Resource" id="Res_gold_rew"]
+script = ExtResource("2_rew")
+type = 0
+amount = 300
+
+[sub_resource type="Resource" id="Res_xp_rew"]
+script = ExtResource("2_rew")
+type = 1
+amount = 150
+
+[resource]
+script = ExtResource("3_dat")
+quest_id = "collect_3_potions"
+title = "Herbal Supplies"
+description = "Gather 3 healing potions for the expedition."
+objectives = [SubResource("Res_collect_obj")]
+rewards = [SubResource("Res_gold_rew"), SubResource("Res_xp_rew")]
+prerequisites = ["kill_5_dummies"]

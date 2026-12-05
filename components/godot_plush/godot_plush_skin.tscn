@@ -1,8 +1,8 @@
-[gd_scene load_steps=56 format=3 uid="uid://dmyrflud401tg"]
+[gd_scene format=3 uid="uid://dmyrflud401tg"]
 
-[ext_resource type="Script" uid="uid://bns3haiesmngm" path="res://components/godot_plush/godot_plush_skin.gd" id="1_3jn4j"]
+[ext_resource type="Script" uid="uid://b4qnjhpqqn3a4" path="res://components/godot_plush/godot_plush_skin.gd" id="1_3jn4j"]
 [ext_resource type="PackedScene" uid="uid://c1y2hy36wml6g" path="res://components/godot_plush/godot_plush_model.glb" id="1_u1eck"]
-[ext_resource type="Shader" uid="uid://bw4wpyxpva0nl" path="res://components/godot_plush/material/godot_plush.gdshader" id="2_snxew"]
+[ext_resource type="Shader" uid="uid://bx35rd4oihipg" path="res://components/godot_plush/material/godot_plush.gdshader" id="2_snxew"]
 [ext_resource type="Material" uid="uid://buh6uaww5rtsq" path="res://components/godot_plush/material/godot_plush_mat.tres" id="3_ky0v5"]
 [ext_resource type="Texture2D" uid="uid://drijhg0g7ak1n" path="res://components/godot_plush/material/godot_plush_albedo.png" id="3_qrsv6"]
 [ext_resource type="Texture2D" uid="uid://dts2qgujqag2b" path="res://components/godot_plush/material/godot_plush_normal.png" id="4_2bjgw"]
@@ -1490,14 +1490,14 @@ animation = &"run"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_forng"]
 graph_offset = Vector2(-482, -18)
+nodes/output/position = Vector2(360, 160)
 nodes/Add2/node = SubResource("AnimationNodeAdd2_ni8nf")
 nodes/Add2/position = Vector2(180, 160)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_tla2n")
 nodes/Animation/position = Vector2(-20, 160)
 "nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_rvltc")
 "nodes/Animation 2/position" = Vector2(-180, 320)
-nodes/output/position = Vector2(360, 160)
-node_connections = [&"Add2", 0, &"Animation", &"Add2", 1, &"Animation 2", &"output", 0, &"Add2"]
+node_connections = [&"output", 0, &"Add2", &"Add2", 0, &"Animation", &"Add2", 1, &"Animation 2"]
 
 [sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_ph866"]
 
@@ -1509,14 +1509,14 @@ animation = &"walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_76pik"]
 graph_offset = Vector2(-150, -33)
+nodes/output/position = Vector2(500, 160)
 nodes/Add2/node = SubResource("AnimationNodeAdd2_ph866")
 nodes/Add2/position = Vector2(200, 140)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_gk47o")
 nodes/Animation/position = Vector2(20, 140)
 "nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_eho62")
 "nodes/Animation 2/position" = Vector2(-140, 300)
-nodes/output/position = Vector2(500, 160)
-node_connections = [&"Add2", 0, &"Animation", &"Add2", 1, &"Animation 2", &"output", 0, &"Add2"]
+node_connections = [&"output", 0, &"Add2", &"Add2", 0, &"Animation", &"Add2", 1, &"Animation 2"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_hxh4c"]
 xfade_time = 0.2
@@ -1599,6 +1599,7 @@ fadeout_time = 0.2
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_bin28"]
 graph_offset = Vector2(-1038, -20)
+nodes/output/position = Vector2(520, 140)
 nodes/AddBlink/node = SubResource("AnimationNodeAdd2_0ws1l")
 nodes/AddBlink/position = Vector2(360, 140)
 nodes/AddTilt/node = SubResource("AnimationNodeAdd2_4akno")
@@ -1613,58 +1614,55 @@ nodes/TiltAmount/node = SubResource("AnimationNodeBlendSpace1D_qbjvl")
 nodes/TiltAmount/position = Vector2(-60, 300)
 nodes/WaveOneShot/node = SubResource("AnimationNodeOneShot_7c017")
 nodes/WaveOneShot/position = Vector2(-200, 120)
-nodes/output/position = Vector2(520, 140)
-node_connections = [&"AddBlink", 0, &"AddTilt", &"AddBlink", 1, &"BlinkAnimation", &"AddTilt", 0, &"WaveOneShot", &"AddTilt", 1, &"TiltAmount", &"WaveOneShot", 0, &"StateMachine", &"WaveOneShot", 1, &"Animation", &"output", 0, &"AddBlink"]
+node_connections = [&"output", 0, &"AddBlink", &"AddBlink", 0, &"AddTilt", &"AddBlink", 1, &"BlinkAnimation", &"AddTilt", 0, &"WaveOneShot", &"AddTilt", 1, &"TiltAmount", &"WaveOneShot", 0, &"StateMachine", &"WaveOneShot", 1, &"Animation"]
 
-[node name="GodotPlushSkin" type="Node3D"]
+[node name="GodotPlushSkin" type="Node3D" unique_id=837438933]
 script = ExtResource("1_3jn4j")
 
-[node name="GodotPlushModel" parent="." instance=ExtResource("1_u1eck")]
+[node name="GodotPlushModel" parent="." unique_id=1925027765 instance=ExtResource("1_u1eck")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0570406, 0)
 
-[node name="Skeleton3D" parent="GodotPlushModel/Rig" index="0"]
+[node name="Skeleton3D" parent="GodotPlushModel/Rig" parent_id_path=PackedInt32Array(1925027765, 773261248) index="0" unique_id=219893247]
 bones/0/position = Vector3(0, 0.796006, 0)
-bones/1/rotation = Quaternion(0.0219007, -0.036848, 0.888383, -0.457098)
+bones/1/rotation = Quaternion(0.021900695, -0.036847997, 0.88838285, -0.45709795)
 bones/1/scale = Vector3(1, 1, 1)
-bones/2/rotation = Quaternion(0.0921048, 1.74901e-07, 3.93337e-08, 0.995749)
+bones/2/rotation = Quaternion(0.09210484, 1.7490107e-07, 3.9333713e-08, 0.9957494)
 bones/3/rotation = Quaternion(-0.04944, -2.30205e-06, 8.46355e-08, 0.998777)
 bones/3/scale = Vector3(1, 1, 1)
-bones/4/rotation = Quaternion(-0.0219007, -0.036848, 0.888383, 0.457098)
+bones/4/rotation = Quaternion(-0.021900695, -0.036847997, 0.88838285, 0.45709795)
 bones/4/scale = Vector3(1, 1, 1)
-bones/5/rotation = Quaternion(0.0921048, -1.74901e-07, -3.93337e-08, 0.995749)
+bones/5/rotation = Quaternion(0.09210484, -1.7490107e-07, -3.9333713e-08, 0.9957494)
 bones/6/rotation = Quaternion(-0.04944, 2.30205e-06, -8.46355e-08, 0.998777)
 bones/6/scale = Vector3(1, 1, 1)
 bones/7/position = Vector3(0, 0.796006, 0)
-bones/8/rotation = Quaternion(-0.0668449, -0.000139536, 9.3482e-06, 0.997763)
+bones/8/rotation = Quaternion(-0.06684493, -0.00013953607, 9.348205e-06, 0.9977634)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/position = Vector3(4.64888e-09, 0.153684, 7.93079e-09)
-bones/9/rotation = Quaternion(0.126901, 7.46225e-05, -2.59472e-05, 0.991915)
+bones/9/rotation = Quaternion(0.12690106, 7.462252e-05, -2.5947213e-05, 0.9919154)
 bones/10/position = Vector3(-6.57928e-09, 0.207548, 1.01682e-09)
-bones/10/rotation = Quaternion(-0.458251, -5.05349e-05, 8.52771e-05, 0.888823)
+bones/10/rotation = Quaternion(-0.45825094, -5.0534898e-05, 8.527709e-05, 0.8888229)
 bones/11/position = Vector3(-8.41283e-09, 0.251236, -8.04357e-09)
-bones/11/rotation = Quaternion(-0.000106255, 0.932428, -0.361356, 4.76443e-05)
-bones/12/rotation = Quaternion(-0.0668449, -0.000139536, 9.3482e-06, 0.997763)
+bones/11/rotation = Quaternion(-0.00010625499, 0.93242794, -0.361356, 4.76443e-05)
+bones/12/rotation = Quaternion(-0.06684493, -0.00013953607, 9.348205e-06, 0.9977634)
 bones/12/scale = Vector3(1, 1, 1)
 bones/13/position = Vector3(4.64888e-09, 0.153684, 1.38243e-09)
-bones/13/rotation = Quaternion(0.126901, 7.4386e-05, -2.59775e-05, 0.991915)
+bones/13/rotation = Quaternion(0.12690106, 7.438602e-05, -2.5977512e-05, 0.9919154)
 bones/14/position = Vector3(-6.21969e-09, 0.207548, 3.36513e-10)
-bones/14/rotation = Quaternion(-0.458251, 0.000165615, -2.5945e-05, 0.888823)
+bones/14/rotation = Quaternion(-0.4582509, 0.00016561497, -2.5945003e-05, 0.88882285)
 bones/15/position = Vector3(8.4093e-09, 0.251236, -8.05085e-09)
-bones/15/rotation = Quaternion(-1.85073e-05, 0.932428, -0.361356, 0.000274288)
+bones/15/rotation = Quaternion(-1.8507302e-05, 0.93242794, -0.36135596, 0.000274288)
 bones/15/scale = Vector3(1, 1, 1)
 
-[node name="GodotPlushMesh" parent="GodotPlushModel/Rig/Skeleton3D" index="0"]
+[node name="GodotPlushMesh" parent="GodotPlushModel/Rig/Skeleton3D" index="0" unique_id=2014603949]
 surface_material_override/0 = ExtResource("3_ky0v5")
 surface_material_override/1 = SubResource("ShaderMaterial_lmyc1")
 surface_material_override/2 = SubResource("ShaderMaterial_3bb2f")
 
-[node name="AnimationPlayer" parent="GodotPlushModel" index="1"]
-libraries = {
-"": SubResource("AnimationLibrary_spxrl"),
-"custom_animations": ExtResource("7_b8qk8")
-}
+[node name="AnimationPlayer" parent="GodotPlushModel" index="1" unique_id=1130076493]
+libraries/ = SubResource("AnimationLibrary_spxrl")
+libraries/custom_animations = ExtResource("7_b8qk8")
 
-[node name="AnimationTree" type="AnimationTree" parent="."]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1180253334]
 unique_name_in_owner = true
 root_node = NodePath("%AnimationTree/../GodotPlushModel")
 tree_root = SubResource("AnimationNodeBlendTree_bin28")

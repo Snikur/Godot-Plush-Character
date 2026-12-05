@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://ddnfcwas38yb4"]
+[gd_scene format=3 uid="uid://ddnfcwas38yb4"]
 
 [ext_resource type="Texture2D" uid="uid://dmc7y5uantv50" path="res://assets/textures/grass_packed.png" id="1_nm8o4"]
 [ext_resource type="PackedScene" uid="uid://drx18je47jke4" path="res://treasure_chest.tscn" id="2_pyie7"]
@@ -17,14 +17,14 @@ height = 4.0
 height = 1.0
 radius = 10.0
 
-[node name="Island" type="StaticBody3D"]
+[node name="Island" type="StaticBody3D" unique_id=1152004716]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1750382686]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
 mesh = SubResource("CylinderMesh_fxssg")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1391788822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("CylinderShape3D_jlf86")
 
-[node name="TreasureChest" parent="." instance=ExtResource("2_pyie7")]
+[node name="TreasureChest" parent="." unique_id=835464321 instance=ExtResource("2_pyie7")]

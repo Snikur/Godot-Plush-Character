@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://cn824v3tf1bvw"]
+[gd_scene format=3 uid="uid://cn824v3tf1bvw"]
 
 [ext_resource type="Script" uid="uid://b0w122aaqdqem" path="res://gathering_resource.gd" id="1_3fyl8"]
 [ext_resource type="Texture2D" uid="uid://dh3key88dgijt" path="res://icon.svg" id="2_4rwqt"]
@@ -7,16 +7,16 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_3f1r1"]
 
-[node name="GatheringResource" type="StaticBody3D"]
+[node name="GatheringResource" type="StaticBody3D" unique_id=1254326114]
 script = ExtResource("1_3fyl8")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=444496193]
 shape = SubResource("CapsuleShape3D_8aooo")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1403135140]
 mesh = SubResource("CapsuleMesh_3f1r1")
 
-[node name="InteractKey" type="Sprite3D" parent="."]
+[node name="InteractKey" type="Sprite3D" parent="." unique_id=149376840]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 billboard = 2
 texture = ExtResource("2_4rwqt")

@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://questManager/ui/quest_entry.gd" id="1_entry"]
+
+[node name="QuestEntry" type="VBoxContainer"]
+script = ExtResource("1_entry")
+layout_mode = 2
+custom_minimum_size = Vector2(0, 80)
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="HBox"]
+layout_mode = 2
+text = "Quest Title"
+custom_minimum_size = Vector2(200, 0)
+
+[node name="ActionButton" type="Button" parent="HBox"]
+layout_mode = 2
+text = "Accept"
+
+[node name="DescLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Quest description goes here."
+autowrap_mode = 2
+custom_minimum_size = Vector2(0, 20)
+
+[node name="ObjectivesLabel" type="Label" parent="."]
+layout_mode = 2
+text = "Objective (0/5)"
+autowrap_mode = 2

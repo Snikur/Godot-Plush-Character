@@ -1,8 +1,8 @@
-[gd_scene load_steps=38 format=3 uid="uid://cj0qhdy1mlbrh"]
+[gd_scene format=3 uid="uid://cj0qhdy1mlbrh"]
 
 [ext_resource type="PackedScene" uid="uid://cdpgr4gviuutg" path="res://dude/T-Pose.fbx" id="1_w0oxy"]
 [ext_resource type="Animation" uid="uid://ckhm1mm6mhfiu" path="res://dude/anim/t-_pose.res" id="2_a26x8"]
-[ext_resource type="Script" uid="uid://c6ke0tn2orldh" path="res://dude_visual.gd" id="2_jp4a7"]
+[ext_resource type="Script" uid="uid://byapavbkss1mq" path="res://dude_visual.gd" id="2_jp4a7"]
 [ext_resource type="AnimationLibrary" uid="uid://d4fox6j2hgxq1" path="res://mixamo_anim_library.tres" id="4_civt7"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_hoero"]
@@ -124,71 +124,70 @@ transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(-129, 63)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ceweg"]
+nodes/output/position = Vector2(580, 160)
 nodes/FishingOneShot/node = SubResource("AnimationNodeOneShot_ay62n")
 nodes/FishingOneShot/position = Vector2(80, 280)
 nodes/FishingStateMachine/node = SubResource("AnimationNodeStateMachine_4o71f")
 nodes/FishingStateMachine/position = Vector2(-160, 460)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_wjyf1")
 nodes/StateMachine/position = Vector2(-140, 140)
-nodes/output/position = Vector2(580, 160)
-node_connections = [&"FishingOneShot", 0, &"StateMachine", &"FishingOneShot", 1, &"FishingStateMachine", &"output", 0, &"FishingOneShot"]
+node_connections = [&"output", 0, &"FishingOneShot", &"FishingOneShot", 0, &"StateMachine", &"FishingOneShot", 1, &"FishingStateMachine"]
 
-[node name="Dude" instance=ExtResource("1_w0oxy")]
+[node name="Dude" unique_id=1618760641 instance=ExtResource("1_w0oxy")]
 script = ExtResource("2_jp4a7")
 
-[node name="Skeleton" parent="." index="0"]
+[node name="Skeleton" parent="." index="0" unique_id=1275956092]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
-bones/0/position = Vector3(4.23752e-07, 1.00166, -0.000682045)
-bones/1/rotation = Quaternion(0.0112694, 0.000981888, -0.00426848, 0.999927)
-bones/2/rotation = Quaternion(0.0143395, -0.018596, -0.00406081, 0.999716)
-bones/3/rotation = Quaternion(0.0149201, -0.0187248, -0.00401887, 0.999705)
-bones/4/rotation = Quaternion(0.0177837, 0.0055533, -0.00248844, 0.999823)
-bones/5/rotation = Quaternion(0.0516997, -0.0120687, 0.0312673, 0.9981)
-bones/7/rotation = Quaternion(0.499411, 0.500588, 0.499411, -0.500588)
-bones/8/rotation = Quaternion(0.00249793, 0.999945, 0.0101681, 1.75834e-05)
-bones/9/rotation = Quaternion(0.00638618, -0.707052, -0.0103204, 0.707058)
-bones/10/rotation = Quaternion(-0.0279715, 0.706601, -0.0239994, 0.706652)
-bones/11/rotation = Quaternion(0.0208377, 0.00188312, -0.0717521, 0.997203)
-bones/12/rotation = Quaternion(-0.0178742, -0.00347067, 0.0127493, 0.999753)
-bones/13/rotation = Quaternion(-0.0563845, -0.0109889, -0.0177827, 0.99819)
-bones/15/rotation = Quaternion(0.499421, -0.500579, -0.499421, -0.500578)
-bones/16/rotation = Quaternion(-0.00217049, 0.999946, 0.0101679, -1.52886e-05)
-bones/17/rotation = Quaternion(0.00625045, 0.707043, 0.0104554, 0.707066)
-bones/18/rotation = Quaternion(-0.0242715, -0.706708, 0.0217488, 0.706755)
-bones/19/rotation = Quaternion(-0.0020943, -4.17531e-05, 0.0689637, 0.997617)
-bones/20/rotation = Quaternion(0.017442, -0.00366966, 0.00692376, 0.999817)
-bones/21/rotation = Quaternion(-0.0533984, 0.0117347, -0.00429541, 0.998495)
-bones/23/rotation = Quaternion(-0.000355787, 0.0104772, 0.999357, 0.0342827)
-bones/24/rotation = Quaternion(-0.000129413, 0.997778, -0.0666228, 0.000830473)
-bones/25/rotation = Quaternion(0.0253652, 0.665872, -0.745286, -0.0228086)
-bones/26/rotation = Quaternion(-8.03787e-08, 0.999996, 0.00282629, -2.01502e-08)
-bones/28/rotation = Quaternion(0.000354767, 0.0104436, 0.999358, -0.0342728)
-bones/29/rotation = Quaternion(9.71034e-05, 0.998041, -0.0625542, -0.000818904)
-bones/30/rotation = Quaternion(-0.0252944, 0.66888, -0.742587, 0.0229206)
-bones/31/rotation = Quaternion(3.09987e-08, 1, 0.000195007, 3.33792e-08)
+bones/0/position = Vector3(0.0020741746, 0.98576695, 0.0039810925)
+bones/0/rotation = Quaternion(-0.014619728, -0.00081641634, -0.011141408, 0.9998307)
+bones/1/rotation = Quaternion(0.00941669, -0.00052648736, -0.0010965535, 0.999955)
+bones/2/rotation = Quaternion(0.010822276, -0.020661246, 0.00030440537, 0.99972796)
+bones/3/rotation = Quaternion(0.010764774, -0.020641591, 0.0007775641, 0.99972874)
+bones/4/rotation = Quaternion(-0.021164963, 0.006995203, -0.011599532, 0.9996842)
+bones/5/rotation = Quaternion(0.049316417, -0.015346117, 0.0330594, 0.99811804)
+bones/7/rotation = Quaternion(0.5326974, 0.4684343, 0.46765125, -0.52735674)
+bones/8/rotation = Quaternion(0.16622736, 0.80029726, -0.5598116, -0.13602878)
+bones/9/rotation = Quaternion(0.18420884, -0.6867055, 0.16802895, 0.68283886)
+bones/10/rotation = Quaternion(-0.04358313, 0.7383719, -0.18745588, 0.6463496)
+bones/11/rotation = Quaternion(0.20380485, 0.026263535, -0.080136426, 0.97537273)
+bones/12/rotation = Quaternion(0.27740207, 0.057206985, -0.024656232, 0.9587323)
+bones/13/rotation = Quaternion(0.0902574, 0.021330839, -0.03588251, 0.9950433)
+bones/15/rotation = Quaternion(0.4666415, -0.5237393, -0.5014607, -0.50643873)
+bones/16/rotation = Quaternion(-0.19437802, 0.7821093, -0.5810248, 0.113721095)
+bones/17/rotation = Quaternion(0.17261203, 0.6894585, -0.15636645, 0.68585837)
+bones/18/rotation = Quaternion(-0.107305296, -0.68097395, 0.11770248, 0.71477705)
+bones/19/rotation = Quaternion(0.098555304, -0.01770185, 0.115084305, 0.98829615)
+bones/20/rotation = Quaternion(0.33659023, -0.07180452, 0.04618567, 0.93777287)
+bones/21/rotation = Quaternion(0.010928034, -0.0024759767, 0.003692865, 0.9999304)
+bones/23/rotation = Quaternion(0.03596501, 0.051054962, 0.99797267, 0.012272243)
+bones/24/rotation = Quaternion(-0.021529915, 0.9669785, -0.2381989, 0.08803646)
+bones/25/rotation = Quaternion(0.007309746, 0.56994194, -0.82141113, 0.019914737)
+bones/26/rotation = Quaternion(1.3350828e-08, 0.99999255, 0.0038824389, -1.042115e-08)
+bones/28/rotation = Quaternion(-0.122987814, 0.04628206, 0.991262, 0.011471855)
+bones/29/rotation = Quaternion(0.01990327, 0.9841434, -0.17096505, -0.042858098)
+bones/30/rotation = Quaternion(0.0055847727, 0.62867653, -0.77615845, -0.048090402)
+bones/31/rotation = Quaternion(5.0553233e-08, 1, 2.7281729e-05, 3.7107213e-08)
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Skeleton" index="2"]
-transform = Transform3D(-0.000356838, 0.999839, -0.0179131, 0.0812728, -0.0178248, -0.996532, -0.996692, -0.00181146, -0.0812535, 1.01535, 1.82111, 0.0960782)
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Skeleton" index="2" unique_id=1400492101]
+transform = Transform3D(0.5656642, 0.05359572, -0.82289225, -0.08579236, -0.9886459, -0.1233663, -0.82016087, 0.1403816, -0.5546435, 0.35332632, 1.0797148, 0.21637656)
 bone_name = "LeftHand"
 bone_idx = 10
 
-[node name="LeftAnchorPoint" type="Node3D" parent="Skeleton/BoneAttachment3D" index="0"]
+[node name="LeftAnchorPoint" type="Node3D" parent="Skeleton/BoneAttachment3D" index="0" unique_id=163052185]
 transform = Transform3D(0.753643, -0.651842, -0.0844044, 0.653507, 0.756856, -0.00994763, 0.0703662, -0.0476621, 0.996382, 0.0112305, 0.0214128, -0.0202143)
 visible = false
 
-[node name="Mesh" type="MeshInstance3D" parent="Skeleton/BoneAttachment3D/LeftAnchorPoint" index="0"]
+[node name="Mesh" type="MeshInstance3D" parent="Skeleton/BoneAttachment3D/LeftAnchorPoint" index="0" unique_id=108140983]
 transform = Transform3D(1, 0, -4.65661e-10, 7.45058e-09, 1, -9.31323e-10, -4.65661e-10, 0, 1, -1.19209e-07, 1, 0)
 mesh = SubResource("CapsuleMesh_hoero")
 skeleton = NodePath("../..")
 
-[node name="AnimationPlayer" parent="." index="1"]
-libraries = {
-"": SubResource("AnimationLibrary_goe7d"),
-"custom": ExtResource("4_civt7")
-}
-autoplay = "custom/t-_pose"
+[node name="AnimationPlayer" parent="." index="1" unique_id=87067611]
+libraries/ = SubResource("AnimationLibrary_goe7d")
+libraries/custom = ExtResource("4_civt7")
+autoplay = &"custom/t-_pose"
 
-[node name="AnimationTree" type="AnimationTree" parent="." index="2"]
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1017039415]
 unique_name_in_owner = true
 root_node = NodePath("%AnimationTree/..")
 tree_root = SubResource("AnimationNodeBlendTree_ceweg")

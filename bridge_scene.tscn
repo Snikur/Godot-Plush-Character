@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://bdq3nugyp5byd"]
+[gd_scene format=3 uid="uid://bdq3nugyp5byd"]
 
 [ext_resource type="PackedScene" uid="uid://ce058jpt2iem2" path="res://assets/models/wood/bridge.glb" id="1_k5p3o"]
 [ext_resource type="PackedScene" uid="uid://c31xeuhu6y6co" path="res://assets/models/fence_modular.glb" id="2_1dt3g"]
@@ -60,123 +60,123 @@ data = PackedVector3Array(0.0917, 0.6426, -0.0081, 0.0847, 0.6796, -0.0925, 0.08
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_c7iny"]
 data = PackedVector3Array(0.0917, 0.6426, -0.0081, 0.0847, 0.6796, -0.0925, 0.0847, 0.6423, -0.0538, 0.0847, 0.6796, -0.0925, 0.1136, 1.0155, 0.0122, 0.1091, 1.0059, -0.091, 0.0847, 0.6796, -0.0925, 0.0917, 0.6426, -0.0081, 0.1136, 1.0155, 0.0122, 0.0917, 0.6426, -0.0081, 0.1112, 1.0274, 0.1051, 0.1136, 1.0155, 0.0122, 0.0917, 0.6426, -0.0081, 0.104, 0.6327, 0.0744, 0.1112, 1.0274, 0.1051, 0.0795, 0.6058, -0.089, 0.0847, 0.6423, -0.0538, 0.0416, 0.6437, -0.0803, -0.0744, 0.6425, 0.0224, -0.0754, 1.0055, -0.0934, -0.0903, 1.0084, 0.0053, -0.0744, 0.6425, 0.0224, -0.0835, 0.6498, -0.0679, -0.0754, 1.0055, -0.0934, 0.0244, 0.6445, 0.0868, -0.0909, 1.007, 0.1075, 0.0127, 1.0198, 0.1126, 0.0244, 0.6445, 0.0868, -0.0599, 0.6488, 0.0989, -0.0909, 1.007, 0.1075, 0.0116, 0.0011, 0.0761, -0.0599, 0.6488, 0.0989, 0.0244, 0.6445, 0.0868, 0.0116, 0.0011, 0.0761, -0.0614, 0.0021, 0.0729, -0.0599, 0.6488, 0.0989, -0.0629, 0.0004, -0.0002, -0.0835, 0.6498, -0.0679, -0.0744, 0.6425, 0.0224, -0.0629, 0.0004, -0.0002, -0.0701, 0.0003, -0.073, -0.0835, 0.6498, -0.0679, 0.0877, -0.0003, -0.002, 0.104, 0.6327, 0.0744, 0.0917, 0.6426, -0.0081, 0.0877, -0.0003, -0.002, 0.088, 0.0005, 0.0781, 0.104, 0.6327, 0.0744, 0.0834, -0.0005, -0.0711, -0.0014, 0.646, -0.0826, 0.0061, -0.0003, -0.0948, -0.0014, 0.646, -0.0826, 0.0795, 0.6058, -0.089, 0.0416, 0.6437, -0.0803, -0.0014, 0.646, -0.0826, 0.0834, -0.0005, -0.0711, 0.0795, 0.6058, -0.089, -0.0614, 0.0021, 0.0729, -0.0744, 0.6425, 0.0224, -0.0599, 0.6488, 0.0989, -0.0614, 0.0021, 0.0729, -0.0629, 0.0004, -0.0002, -0.0744, 0.6425, 0.0224, -0.0599, 0.6488, 0.0989, -0.0903, 1.0084, 0.0053, -0.0909, 1.007, 0.1075, -0.0599, 0.6488, 0.0989, -0.0744, 0.6425, 0.0224, -0.0903, 1.0084, 0.0053, 0.0416, 0.6437, -0.0803, 0.0123, 1.0074, -0.091, -0.0014, 0.646, -0.0826, 0.0123, 1.0074, -0.091, 0.0847, 0.6796, -0.0925, 0.1091, 1.0059, -0.091, 0.0123, 1.0074, -0.091, 0.0416, 0.6437, -0.0803, 0.0847, 0.6796, -0.0925, 0.0116, 0.0011, 0.0761, 0.0877, -0.0003, -0.002, 0.0144, 0.0006, 0.0046, 0.0116, 0.0011, 0.0761, 0.088, 0.0005, 0.0781, 0.0877, -0.0003, -0.002, -0.0614, 0.0021, 0.0729, 0.0144, 0.0006, 0.0046, -0.0629, 0.0004, -0.0002, -0.0614, 0.0021, 0.0729, 0.0116, 0.0011, 0.0761, 0.0144, 0.0006, 0.0046, 0.0144, 0.0006, 0.0046, 0.0834, -0.0005, -0.0711, 0.0061, -0.0003, -0.0948, 0.0144, 0.0006, 0.0046, 0.0877, -0.0003, -0.002, 0.0834, -0.0005, -0.0711, 0.088, 0.0005, 0.0781, 0.0244, 0.6445, 0.0868, 0.104, 0.6327, 0.0744, 0.088, 0.0005, 0.0781, 0.0116, 0.0011, 0.0761, 0.0244, 0.6445, 0.0868, 0.104, 0.6327, 0.0744, 0.0127, 1.0198, 0.1126, 0.1112, 1.0274, 0.1051, 0.104, 0.6327, 0.0744, 0.0244, 0.6445, 0.0868, 0.0127, 1.0198, 0.1126, -0.0835, 0.6498, -0.0679, 0.0123, 1.0074, -0.091, -0.0754, 1.0055, -0.0934, -0.0835, 0.6498, -0.0679, -0.0014, 0.646, -0.0826, 0.0123, 1.0074, -0.091, -0.0701, 0.0003, -0.073, -0.0014, 0.646, -0.0826, -0.0835, 0.6498, -0.0679, -0.0701, 0.0003, -0.073, 0.0061, -0.0003, -0.0948, -0.0014, 0.646, -0.0826, -0.0629, 0.0004, -0.0002, 0.0061, -0.0003, -0.0948, -0.0701, 0.0003, -0.073, -0.0629, 0.0004, -0.0002, 0.0144, 0.0006, 0.0046, 0.0061, -0.0003, -0.0948, 0.0416, 0.6437, -0.0803, 0.0847, 0.6423, -0.0538, 0.0847, 0.6796, -0.0925, 0.0877, -0.0003, -0.002, 0.0795, 0.6058, -0.089, 0.0834, -0.0005, -0.0711, 0.0795, 0.6058, -0.089, 0.0917, 0.6426, -0.0081, 0.0847, 0.6423, -0.0538, 0.0795, 0.6058, -0.089, 0.0877, -0.0003, -0.002, 0.0917, 0.6426, -0.0081, 0.0127, 1.0198, 0.1126, -0.0103, 1.0838, 0.0354, 0.0166, 1.0826, 0.0277, 0.0127, 1.0198, 0.1126, -0.0909, 1.007, 0.1075, -0.0103, 1.0838, 0.0354, -0.0903, 1.0084, 0.0053, -0.0093, 1.0875, -0.0051, -0.0081, 1.0834, 0.0103, -0.0903, 1.0084, 0.0053, -0.0754, 1.0055, -0.0934, -0.0093, 1.0875, -0.0051, 0.0123, 1.0074, -0.091, 0.046, 1.0929, 0.0038, 0.0182, 1.09, -0.0038, 0.0123, 1.0074, -0.091, 0.1091, 1.0059, -0.091, 0.046, 1.0929, 0.0038, 0.1136, 1.0155, 0.0122, 0.043, 1.0882, 0.0335, 0.0428, 1.0911, 0.0191, 0.1136, 1.0155, 0.0122, 0.1112, 1.0274, 0.1051, 0.043, 1.0882, 0.0335, 0.0158, 1.086, 0.014, 0.043, 1.0882, 0.0335, 0.0166, 1.0826, 0.0277, 0.0158, 1.086, 0.014, 0.0428, 1.0911, 0.0191, 0.043, 1.0882, 0.0335, 0.0182, 1.09, -0.0038, 0.0428, 1.0911, 0.0191, 0.0158, 1.086, 0.014, 0.0182, 1.09, -0.0038, 0.046, 1.0929, 0.0038, 0.0428, 1.0911, 0.0191, 0.1091, 1.0059, -0.091, 0.0428, 1.0911, 0.0191, 0.046, 1.0929, 0.0038, 0.1091, 1.0059, -0.091, 0.1136, 1.0155, 0.0122, 0.0428, 1.0911, 0.0191, -0.0909, 1.007, 0.1075, -0.0081, 1.0834, 0.0103, -0.0103, 1.0838, 0.0354, -0.0909, 1.007, 0.1075, -0.0903, 1.0084, 0.0053, -0.0081, 1.0834, 0.0103, -0.0093, 1.0875, -0.0051, 0.0158, 1.086, 0.014, -0.0081, 1.0834, 0.0103, -0.0093, 1.0875, -0.0051, 0.0182, 1.09, -0.0038, 0.0158, 1.086, 0.014, -0.0081, 1.0834, 0.0103, 0.0166, 1.0826, 0.0277, -0.0103, 1.0838, 0.0354, -0.0081, 1.0834, 0.0103, 0.0158, 1.086, 0.014, 0.0166, 1.0826, 0.0277, -0.0754, 1.0055, -0.0934, 0.0182, 1.09, -0.0038, -0.0093, 1.0875, -0.0051, -0.0754, 1.0055, -0.0934, 0.0123, 1.0074, -0.091, 0.0182, 1.09, -0.0038, 0.1112, 1.0274, 0.1051, 0.0166, 1.0826, 0.0277, 0.043, 1.0882, 0.0335, 0.1112, 1.0274, 0.1051, 0.0127, 1.0198, 0.1126, 0.0166, 1.0826, 0.0277)
 
-[node name="bridge" instance=ExtResource("1_k5p3o")]
+[node name="bridge" unique_id=1156357628 instance=ExtResource("1_k5p3o")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_011" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_011" parent_id_path=PackedInt32Array(1812845803) index="0" unique_id=1647664224]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_011/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_011/StaticBody3D" index="0" unique_id=1145630651]
 shape = SubResource("ConcavePolygonShape3D_dx8vd")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_012" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_012" parent_id_path=PackedInt32Array(489435922) index="0" unique_id=69955682]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_012/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_012/StaticBody3D" index="0" unique_id=323046420]
 shape = SubResource("ConcavePolygonShape3D_u3qff")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_013" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_013" parent_id_path=PackedInt32Array(1508935909) index="0" unique_id=344214180]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_013/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_013/StaticBody3D" index="0" unique_id=224260640]
 shape = SubResource("ConcavePolygonShape3D_imxbw")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_014" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_014" parent_id_path=PackedInt32Array(1615601779) index="0" unique_id=1434742132]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_014/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_014/StaticBody3D" index="0" unique_id=1055272020]
 shape = SubResource("ConcavePolygonShape3D_7u5eg")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_015" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_015" parent_id_path=PackedInt32Array(640452019) index="0" unique_id=744434061]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_015/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_015/StaticBody3D" index="0" unique_id=1302668979]
 shape = SubResource("ConcavePolygonShape3D_o1iqa")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_016" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_016" parent_id_path=PackedInt32Array(1385935596) index="0" unique_id=1628915752]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_016/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_016/StaticBody3D" index="0" unique_id=431935350]
 shape = SubResource("ConcavePolygonShape3D_kbjb1")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_017" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_017" parent_id_path=PackedInt32Array(1451794614) index="0" unique_id=1964687847]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_017/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_017/StaticBody3D" index="0" unique_id=771030998]
 shape = SubResource("ConcavePolygonShape3D_v5a7g")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_018" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_018" parent_id_path=PackedInt32Array(1381479236) index="0" unique_id=708281548]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_018/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_018/StaticBody3D" index="0" unique_id=2088332596]
 shape = SubResource("ConcavePolygonShape3D_2bs0j")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_019" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_019" parent_id_path=PackedInt32Array(605173173) index="0" unique_id=1773510631]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_019/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_019/StaticBody3D" index="0" unique_id=1162335321]
 shape = SubResource("ConcavePolygonShape3D_n012a")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_020" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_020" parent_id_path=PackedInt32Array(1856066419) index="0" unique_id=1442306803]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_020/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_020/StaticBody3D" index="0" unique_id=1427907359]
 shape = SubResource("ConcavePolygonShape3D_3ph0t")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_021" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_021" parent_id_path=PackedInt32Array(346099921) index="0" unique_id=1627734900]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_021/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_021/StaticBody3D" index="0" unique_id=1785613151]
 shape = SubResource("ConcavePolygonShape3D_tkqld")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_022" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_022" parent_id_path=PackedInt32Array(415907957) index="0" unique_id=156993898]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_022/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_022/StaticBody3D" index="0" unique_id=1579428078]
 shape = SubResource("ConcavePolygonShape3D_o8qdg")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_023" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_023" parent_id_path=PackedInt32Array(405558900) index="0" unique_id=2039106110]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_023/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_023/StaticBody3D" index="0" unique_id=110491405]
 shape = SubResource("ConcavePolygonShape3D_v1n7d")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_025" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_025" parent_id_path=PackedInt32Array(370604910) index="0" unique_id=640359275]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_025/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_025/StaticBody3D" index="0" unique_id=1161592952]
 shape = SubResource("ConcavePolygonShape3D_bntek")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_026" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_026" parent_id_path=PackedInt32Array(1620286566) index="0" unique_id=351265836]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_026/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_026/StaticBody3D" index="0" unique_id=1588773203]
 shape = SubResource("ConcavePolygonShape3D_63dp3")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_024" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_024" parent_id_path=PackedInt32Array(1615900916) index="0" unique_id=962103916]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_024/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_024/StaticBody3D" index="0" unique_id=1053540409]
 shape = SubResource("ConcavePolygonShape3D_u3yyw")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_027" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_027" parent_id_path=PackedInt32Array(1783745821) index="0" unique_id=1571741596]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_027/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_027/StaticBody3D" index="0" unique_id=792276417]
 shape = SubResource("ConcavePolygonShape3D_e6yws")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_028" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_028" parent_id_path=PackedInt32Array(1720090668) index="0" unique_id=648427710]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_028/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_028/StaticBody3D" index="0" unique_id=341529817]
 shape = SubResource("ConcavePolygonShape3D_83scc")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cube_029" index="0"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_029" parent_id_path=PackedInt32Array(1209291965) index="0" unique_id=1376876061]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_029/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_029/StaticBody3D" index="0" unique_id=1454781856]
 shape = SubResource("ConcavePolygonShape3D_c7iny")
 
-[node name="fence_modular" parent="." index="19" instance=ExtResource("2_1dt3g")]
+[node name="fence_modular" parent="." index="19" unique_id=1761207355 instance=ExtResource("2_1dt3g")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 10.4116, 1.14084, 3.0895)
 
-[node name="fence_modular2" parent="." index="20" instance=ExtResource("2_1dt3g")]
+[node name="fence_modular2" parent="." index="20" unique_id=723233173 instance=ExtResource("2_1dt3g")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 7.41158, 1.14084, 3.0895)
 
-[node name="fence_modular3" parent="." index="21" instance=ExtResource("2_1dt3g")]
+[node name="fence_modular3" parent="." index="21" unique_id=896796114 instance=ExtResource("2_1dt3g")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 4.41158, 1.14084, 3.0895)
 
-[node name="fence_modular4" parent="." index="22" instance=ExtResource("2_1dt3g")]
+[node name="fence_modular4" parent="." index="22" unique_id=657947103 instance=ExtResource("2_1dt3g")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.41158, 1.14084, 3.0895)
 
-[node name="fence_modular5" parent="." index="23" instance=ExtResource("2_1dt3g")]
+[node name="fence_modular5" parent="." index="23" unique_id=1478167627 instance=ExtResource("2_1dt3g")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 10.4116, 1.14084, -3.01852)
 
-[node name="fence_modular6" parent="." index="24" instance=ExtResource("2_1dt3g")]
+[node name="fence_modular6" parent="." index="24" unique_id=1188805958 instance=ExtResource("2_1dt3g")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 7.41158, 1.14084, -3.01852)
 
-[node name="fence_modular7" parent="." index="25" instance=ExtResource("2_1dt3g")]
+[node name="fence_modular7" parent="." index="25" unique_id=1544961190 instance=ExtResource("2_1dt3g")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 4.41158, 1.14084, -3.01852)
 
-[node name="fence_modular8" parent="." index="26" instance=ExtResource("2_1dt3g")]
+[node name="fence_modular8" parent="." index="26" unique_id=1502399912 instance=ExtResource("2_1dt3g")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 1.41158, 1.14084, -3.01852)

@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://ba8bc7hv7cda2"]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ba8bc7hv7cda2"]
 
 [ext_resource type="Texture2D" uid="uid://dqa2jfs1jy0hq" path="res://addons/proton_scatter/demos/assets/textures/t_rock.jpg" id="1_xg5sw"]
 
