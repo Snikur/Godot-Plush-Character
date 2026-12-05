@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  hygiene:
+    name: Repository hygiene & regression guards
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Guard against re-committing editor/OS temp files (see .gitignore).
+      - name: No committed temp/junk files
+        run: |
+          junk=$(git ls-files '*.tmp' '*.TMP')
+          if [ -n "$junk" ]; then
+            echo "::error::Committed temp/junk files (should be gitignored):"
+            echo "$junk"
+            exit 1
+          fi
+          echo "OK: no tracked temp/junk files."
+
+      # Catch unresolved merge conflicts leaking into tracked source.
+      - name: No merge conflict markers
+        run: |
+          if git grep -nE '^(<<<<<<<|>>>>>>>)' -- '*.gd' '*.tscn' '*.tres' '*.gdshader' '*.cs' '*.md'; then
+            echo "::error::Merge conflict markers found in tracked files."
+            exit 1
+          fi
+          echo "OK: no merge conflict markers."
+
+      # Regression guard for the spell-cast hot path debug-print cleanup.
+      - name: No SpellManager debug-print regression
+        run: |
+          if git grep -nF 'print("[SpellManager]' -- '*.gd'; then
+            echo "::error::Debug print spam re-introduced in the spell-cast path."
+            exit 1
+          fi
+          echo "OK: no SpellManager debug prints."
+
+      # Regression guard for the data-driven quest migration (TODO section 9).
+      - name: Legacy scene-attached quest system stays removed
+        run: |
+          legacy="questManager/base_quest.gd questManager/quest_resource.gd questManager/search_quest.gd questManager/target_dummy_quest.gd NPCS/QuestGiver/quest_giver.gd NPCS/QuestGiver/quest_giver.tscn questManager/PirateCoinQuest.tres"
+          for f in $legacy; do
+            if [ -e "$f" ]; then
+              echo "::error::Legacy quest file re-appeared: $f"
+              exit 1
+            fi
+          done
+          echo "OK: legacy quest system absent."
+
+      # NOTE: A Godot headless import/build job (e.g. barichello/godot-ci) can be
+      # added here once the target Godot image/version is confirmed; it is
+      # intentionally omitted because it cannot be validated without the engine.

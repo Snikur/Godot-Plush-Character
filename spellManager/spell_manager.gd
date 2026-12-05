@@ -47,7 +47,6 @@ func add_spell(new_spell: Spell) -> void:
 ## Client calls this to request a cast. Server executes and broadcasts.
 @rpc("any_peer", "reliable", "call_local")
 func cast_spell(spell_idx: int, spell_data: Dictionary) -> void:
-	print("[SpellManager] cast_spell RPC: idx=%d, is_server=%s, sender=%d" % [spell_idx, str(multiplayer.is_server()), multiplayer.get_remote_sender_id()])
 
 	if multiplayer.is_server():
 		# Server: validate and execute
@@ -57,32 +56,25 @@ func cast_spell(spell_idx: int, spell_data: Dictionary) -> void:
 		# (skip when call_local fires on the client that initiated the cast)
 		var sender_id: int = multiplayer.get_remote_sender_id()
 		if sender_id > 0:
-			print("[SpellManager] cast_spell RPC: remote cast received, idx=%d" % spell_idx)
 			_on_spell_cast_remote(spell_idx, spell_data)
 
 ## Called locally by the player to start a cast request.
 func request_cast(spell_idx: int) -> void:
-	print("[SpellManager] request_cast(%d), spells.size=%d" % [spell_idx, spells.size()])
 	if spell_idx < 0 or spell_idx >= spells.size():
-		print("[SpellManager] Blocked: invalid index")
 		return
 
 	# Block if global cooldown is active
 	if _gcd_active:
-		print("[SpellManager] Blocked: GCD active")
 		return
 
 	var spell: Spell = spells[spell_idx]
 	if spell == null:
-		print("[SpellManager] Blocked: spell is null at index %d" % spell_idx)
 		return
 
 	# Check charges
 	if spell.charges <= 0:
-		print("[SpellManager] Blocked: no charges left (charges=%d)" % spell.charges)
 		return
 
-	print("[SpellManager] Casting %s, charges=%d" % [spell.name, spell.charges])
 	# Decrement charges locally for immediate feedback
 	if spell.max_charges > 1:
 		spell.charges -= 1
@@ -95,23 +87,18 @@ func request_cast(spell_idx: int) -> void:
 	cast_spell.rpc(spell_idx, network_data)
 
 func _execute_spell(spell_idx: int, _spell_data: Dictionary) -> void:
-	print("[SpellManager] _execute_spell: idx=%d, spells.size=%d" % [spell_idx, spells.size()])
 	if spell_idx < 0 or spell_idx >= spells.size():
-		print("[SpellManager] _execute_spell: blocked — invalid index")
 		return
 
 	# Enforce server-side GCD (skip when sender is local — client GCD already enforced)
 	var _sender: int = multiplayer.get_remote_sender_id()
 	if _gcd_active and _sender != multiplayer.get_unique_id():
-		print("[SpellManager] _execute_spell: blocked — GCD active")
 		return
 
 	var spell: Spell = spells[spell_idx]
 	if spell == null:
-		print("[SpellManager] _execute_spell: blocked — spell is null")
 		return
 
-	print("[SpellManager] _execute_spell: executing %s (class=%s)" % [spell.name, spell.get_class()])
 	# Increment spell_index BEFORE spawning so server projectile name matches sync RPC index
 	var proj_index: int = get_next_spell_index()
 	# Execute the spell's effects (server-authoritative)

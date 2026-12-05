@@ -9,11 +9,7 @@
 [ext_resource type="Script" uid="uid://d3jdu5ejaf1io" path="res://elevator.gd" id="8_0dlt5"]
 [ext_resource type="PackedScene" uid="uid://deukppkq0x40j" path="res://assets/scenes/ship_large_2.tscn" id="13_prpo3"]
 [ext_resource type="Script" uid="uid://wu27uunehs12" path="res://ship_follow.gd" id="13_s4wdj"]
-[ext_resource type="PackedScene" uid="uid://ck4vyygcpqi3b" path="res://NPCS/QuestGiver/quest_giver.tscn" id="15_0n2kh"]
-[ext_resource type="Script" uid="uid://c3ylxefaknv7d" path="res://questManager/search_quest.gd" id="16_4amj3"]
 [ext_resource type="Script" uid="uid://b1i33i6pbxpc7" path="res://collect_coin_achievement.gd" id="16_c87p0"]
-[ext_resource type="Script" uid="uid://dnpv86y01vapv" path="res://questManager/target_dummy_quest.gd" id="17_apl3q"]
-[ext_resource type="Resource" uid="uid://j22w3y71oya0" path="res://questManager/PirateCoinQuest.tres" id="18_pmxdd"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_hl4yo"]
 radius = 40.0
@@ -278,21 +274,6 @@ script = ExtResource("13_s4wdj")
 
 [node name="Ship" parent="ShipPath/ShipFollow" unique_id=360492030 instance=ExtResource("13_prpo3")]
 
-[node name="Manbroom Fourpwood" parent="." unique_id=1837671284 instance=ExtResource("15_0n2kh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 8, 26)
-
-[node name="Quest" type="Node" parent="Manbroom Fourpwood" unique_id=593751345]
-script = ExtResource("16_4amj3")
-quest_information = ExtResource("18_pmxdd")
-
-[node name="Manbrush Twowood" parent="." unique_id=1799651490 instance=ExtResource("15_0n2kh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 8, 26)
-
-[node name="Quest" type="Node" parent="Manbrush Twowood" unique_id=1882682312]
-script = ExtResource("17_apl3q")
-
 [node name="CollectCoinAchievement" type="Node3D" parent="." unique_id=700662233]
 script = ExtResource("16_c87p0")
 
-[editable path="Manbroom Fourpwood"]
-[editable path="Manbrush Twowood"]

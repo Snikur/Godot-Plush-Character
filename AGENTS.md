@@ -26,7 +26,8 @@ This is a Godot 4.6 multiplayer action RPG game with state machine-based charact
 
 ### Naming Conventions
 - **Scripts**: `snake_case.gd` (e.g., `player.gd`, `spell_manager.gd`)
-- **Classes/Variables**: `camelCase` (e.g., `jumpHeight`, `spellIndex`)
+- **Classes**: `PascalCase` (e.g., `Player`, `SpellManager`, `CombatComponent`)
+- **Variables**: `snake_case` (e.g., `jump_height`, `spell_index`)
 - **Constants**: `UPPER_SNAKE_CASE` (e.g., `MOVE_SPEED`, `JUMP_VELOCITY`)
 - **Signals**: `snake_case` (e.g., `body_entered`, `quest_completed`)
 - **Functions**: `snake_case` (e.g., `_ready`, `cast_spell`, `send_transition_to`)
