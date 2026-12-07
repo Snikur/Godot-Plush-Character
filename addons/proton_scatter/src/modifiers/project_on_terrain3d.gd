@@ -70,7 +70,7 @@ func _process_transforms(transforms, domain, _seed) -> void:
 	var gt_inverse := gt.affine_inverse()
 	for i in transforms.list.size():
 		var location: Vector3 = (gt * transforms.list[i]).origin
-		var height: float = _terrain.data.get_height(location)
+		var height: float = _terrain.data.get_surface_height(location)
 		var normal: Vector3 = _terrain.data.get_normal(location)
 		
 		if align_with_collision_normal and not is_nan(normal.x):

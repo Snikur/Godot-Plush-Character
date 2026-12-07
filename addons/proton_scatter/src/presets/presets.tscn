@@ -1,11 +1,10 @@
-[gd_scene format=3 uid="uid://bcsosdvstytoq"]
+[gd_scene load_steps=4 format=3 uid="uid://bcsosdvstytoq"]
 
-[ext_resource type="Script" uid="uid://4kieqls4f545" path="res://addons/proton_scatter/src/presets/presets.gd" id="1_ualle"]
+[ext_resource type="Script" path="res://addons/proton_scatter/src/presets/presets.gd" id="1_ualle"]
 [ext_resource type="Texture2D" uid="uid://cun73k8jdmr4e" path="res://addons/proton_scatter/icons/add.svg" id="2_j26xt"]
 [ext_resource type="PackedScene" uid="uid://bosqtuvhckh3g" path="res://addons/proton_scatter/src/presets/preset_entry.tscn" id="2_orram"]
 
-[node name="Presets" type="PopupPanel" unique_id=674437355]
-oversampling_override = 1.0
+[node name="Presets" type="PopupPanel"]
 title = "Manage presets"
 initial_position = 2
 size = Vector2i(490, 200)
@@ -15,7 +14,7 @@ extend_to_title = true
 min_size = Vector2i(400, 150)
 script = ExtResource("1_ualle")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1840577794]
+[node name="MarginContainer" type="MarginContainer" parent="."]
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 486.0
@@ -25,25 +24,25 @@ theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1510719657]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=1213964896]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="PresetsRoot" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=713796620]
+[node name="PresetsRoot" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 alignment = 1
 
-[node name="PresetEntry" parent="MarginContainer/VBoxContainer/ScrollContainer/PresetsRoot" unique_id=665491892 instance=ExtResource("2_orram")]
+[node name="PresetEntry" parent="MarginContainer/VBoxContainer/ScrollContainer/PresetsRoot" instance=ExtResource("2_orram")]
 layout_mode = 2
 
-[node name="NewPresetButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=772321616]
+[node name="NewPresetButton" type="Button" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -51,36 +50,36 @@ size_flags_horizontal = 4
 text = "Create new preset"
 icon = ExtResource("2_j26xt")
 
-[node name="NewPresetDialog" type="ConfirmationDialog" parent="." unique_id=60351970]
+[node name="NewPresetDialog" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true
 title = "Create new preset"
 
-[node name="MarginContainer" type="MarginContainer" parent="NewPresetDialog" unique_id=1807260023]
+[node name="MarginContainer" type="MarginContainer" parent="NewPresetDialog"]
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 192.0
 offset_bottom = 51.0
 
-[node name="NewPresetName" type="LineEdit" parent="NewPresetDialog/MarginContainer" unique_id=1290679701]
+[node name="NewPresetName" type="LineEdit" parent="NewPresetDialog/MarginContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
 placeholder_text = "New preset name"
 
-[node name="DeleteDialog" type="ConfirmationDialog" parent="." unique_id=378905172]
+[node name="DeleteDialog" type="ConfirmationDialog" parent="."]
 unique_name_in_owner = true
 title = "Delete preset"
 size = Vector2i(250, 184)
 ok_button_text = "Delete"
 dialog_autowrap = true
 
-[node name="MarginContainer" type="MarginContainer" parent="DeleteDialog" unique_id=1284243296]
+[node name="MarginContainer" type="MarginContainer" parent="DeleteDialog"]
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 242.0
 offset_bottom = 395.0
 
-[node name="DeleteLabel" type="Label" parent="DeleteDialog/MarginContainer" unique_id=368256996]
+[node name="DeleteLabel" type="Label" parent="DeleteDialog/MarginContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2

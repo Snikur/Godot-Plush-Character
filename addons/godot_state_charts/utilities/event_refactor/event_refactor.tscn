@@ -1,18 +1,17 @@
-[gd_scene format=3 uid="uid://cvlabg8e2qbk3"]
+[gd_scene load_steps=2 format=3 uid="uid://cvlabg8e2qbk3"]
 
-[ext_resource type="Script" uid="uid://djdceht11ildj" path="res://addons/godot_state_charts/utilities/event_refactor/event_refactor.gd" id="1_hh1x6"]
+[ext_resource type="Script" path="res://addons/godot_state_charts/utilities/event_refactor/event_refactor.gd" id="1_hh1x6"]
 
-[node name="event_refactor" type="ConfirmationDialog" unique_id=365468478]
-oversampling_override = 1.0
+[node name="event_refactor" type="ConfirmationDialog"]
+initial_position = 2
 title = "Rename Event"
-initial_position = 1
 size = Vector2i(586, 562)
 visible = true
 ok_button_text = "Rename"
 dialog_autowrap = true
 script = ExtResource("1_hh1x6")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1816412233]
+[node name="MarginContainer" type="MarginContainer" parent="."]
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 578.0
@@ -22,33 +21,39 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=288149278]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=8158580]
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Event"
 
-[node name="EventList" type="ItemList" parent="MarginContainer/VBoxContainer" unique_id=334797609]
+[node name="EventList" type="ItemList" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(560, 330)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=180495717]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1402001374]
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 text = "New name"
 
-[node name="EventNameEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=839254606]
+[node name="EventNameEdit" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 caret_blink = true
 caret_blink_interval = 0.5
+
+[node name="WarningLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+text = "Warning... "
 
 [connection signal="canceled" from="." to="." method="_close"]
 [connection signal="confirmed" from="." to="." method="_on_confirmed"]

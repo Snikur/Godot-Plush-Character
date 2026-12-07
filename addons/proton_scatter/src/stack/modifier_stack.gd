@@ -1,4 +1,5 @@
 @tool
+class_name ProtonScatterModifierStack
 extends Resource
 
 
@@ -7,13 +8,13 @@ signal value_changed
 signal transforms_ready
 
 
-const ProtonScatter := preload("../scatter.gd")
 const TransformList := preload("../common/transform_list.gd")
 
 
 @export var stack: Array[ScatterBaseModifier] = []
 
 var just_created := false
+var parent: ProtonScatter
 
 
 func start_update(scatter_node: ProtonScatter, domain):
@@ -72,6 +73,10 @@ func get_copy():
 
 func get_index(modifier: ScatterBaseModifier) -> int:
 	return stack.find(modifier)
+
+
+func notify_value_changed() -> void:
+	value_changed.emit()
 
 
 func is_using_edge_data() -> bool:

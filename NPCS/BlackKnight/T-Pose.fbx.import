@@ -2099,7 +2099,6 @@ _subresources={
 "nodes": {
 "PATH:Skeleton3D": {
 "rest_pose/external_animation_library": null,
-"retarget/bone_map": Resource("uid://b1olt0r5ogiu2", "res://addons/mixamo_animation_retargeter/mixamo_bone_map.tres"),
 "retarget/bone_renamer/unique_node/skeleton_name": "Skeleton",
 "retarget/remove_tracks/unmapped_bones": true
 }
