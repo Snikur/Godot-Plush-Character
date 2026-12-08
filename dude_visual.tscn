@@ -136,16 +136,16 @@ node_connections = [&"output", 0, &"FishingOneShot", &"FishingOneShot", 0, &"Sta
 [node name="Dude" unique_id=1618760641 instance=ExtResource("1_w0oxy")]
 script = ExtResource("2_jp4a7")
 
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Skeleton3D" index="2" unique_id=1400492101]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature/Skeleton3D" index="2" unique_id="1400492101"]
 transform = Transform3D(0.5656642, 0.05359572, -0.82289225, -0.08579236, -0.9886459, -0.1233663, -0.82016087, 0.1403816, -0.5546435, 0.35332632, 1.0797148, 0.21637656)
 bone_name = "mixamorig_LeftHand"
 bone_idx = 10
 
-[node name="LeftAnchorPoint" type="Node3D" parent="Skeleton3D/BoneAttachment3D" index="0" unique_id=163052185]
+[node name="LeftAnchorPoint" type="Node3D" parent="Armature/Skeleton3D/BoneAttachment3D" index="0" unique_id="163052185"]
 transform = Transform3D(0.753643, -0.651842, -0.0844044, 0.653507, 0.756856, -0.00994763, 0.0703662, -0.0476621, 0.996382, 0.0112305, 0.0214128, -0.0202143)
 visible = false
 
-[node name="Mesh" type="MeshInstance3D" parent="Skeleton3D/BoneAttachment3D/LeftAnchorPoint" index="0" unique_id=108140983]
+[node name="Mesh" type="MeshInstance3D" parent="Armature/Skeleton3D/BoneAttachment3D/LeftAnchorPoint" index="0" unique_id="108140983"]
 transform = Transform3D(1, 0, -4.65661e-10, 7.45058e-09, 1, -9.31323e-10, -4.65661e-10, 0, 1, -1.19209e-07, 1, 0)
 mesh = SubResource("CapsuleMesh_hoero")
 skeleton = NodePath("../../..")

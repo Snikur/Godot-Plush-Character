@@ -2,12 +2,35 @@ extends Node3D
 
 @onready var animation_tree: AnimationTree = %AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get(&"parameters/StateMachine/playback")
-@onready var left_hand: Node3D = $Skeleton3D/BoneAttachment3D/LeftAnchorPoint
-@onready var left_mesh: MeshInstance3D = $Skeleton3D/BoneAttachment3D/LeftAnchorPoint/Mesh
+var left_hand: Node3D
+var left_mesh: MeshInstance3D
 
 signal fishing
 
 var squash_and_stretch: float = 1.0: set = _set_squash_and_stretch
+
+func _ready() -> void:
+	_unwrap_skeleton()
+	left_hand = get_node_or_null("Skeleton3D/BoneAttachment3D/LeftAnchorPoint")
+	left_mesh = get_node_or_null("Skeleton3D/BoneAttachment3D/LeftAnchorPoint/Mesh")
+
+## Godot's FBX importer wraps the Blender re-export's skeleton in an extra
+## "Armature" Node3D (Dude/Armature/Skeleton3D); the original Mixamo FBX did not.
+## Animation track paths ("Skeleton3D:bone") and the hand-anchor instance edits
+## target "Skeleton3D" directly, so unwrap at startup: reparent Skeleton3D to the
+## scene root and free the empty wrapper. Every node is identity-scaled (FBX
+## scales are baked at import), so this is transform-safe.
+func _unwrap_skeleton() -> void:
+	var arm := get_node_or_null("Armature")
+	if arm == null:
+		return
+	var sk := arm.get_node_or_null("Skeleton3D")
+	if sk == null:
+		return
+	arm.remove_child(sk)
+	add_child(sk)
+	if arm.get_child_count() == 0:
+		arm.free()
 
 func set_state(state_name: String) -> void:
 	state_machine.travel(state_name)
