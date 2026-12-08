@@ -1,0 +1,13 @@
+{
+	"$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
+	"mcpServers": {
+		"godot-forge": {
+			"type": "stdio",
+			"command": "npx",
+			"args": ["-y", "godot-forge"],
+			"env": {
+				"GODOT_PATH": "C:/Users/Snikur-PC/Godot/Godot.exe"
+			}
+		}
+	}
+}
