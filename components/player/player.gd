@@ -54,8 +54,12 @@ func _ready() -> void:
 	if multiplayer.is_server():
 		combat.died.connect(func() -> void:
 			teleport_to.rpc_id(id, data[&"position"])
-			combat.request_change.rpc(combat.max_health)
+			# Direct call: this runs on the server; .rpc() would not loop back.
+			combat.request_change(combat.health.max_health)
+			Buffs.clear_buffs(self)
 		)
+
+	spell_manager.owner_id = id
 
 	if multiplayer.get_unique_id() == id:
 		camera.current = true
@@ -72,7 +76,11 @@ func _ready() -> void:
 		$Climbing.queue_free()
 		$Water.queue_free()
 		$Knockback.queue_free()
-		$VisualRoot/Dude/AutoAttack.enabled = false
+		# Keep AutoAttack enabled on the server so remote puppets still detect
+		# spell targets (swing damage is owner-gated in attack_component.gd).
+		# Client peers disable it entirely.
+		if not multiplayer.is_server():
+			$VisualRoot/Dude/AutoAttack.enabled = false
 		$VisualRoot/Dude/AutoAttack/SpellManager/UI.queue_free()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -98,7 +106,8 @@ func teleport_to(destination: Vector3) -> void:
 @rpc("any_peer", "reliable", "call_local")
 func send_transition_to(state: AnimationState) -> void:
 	movement_dust.emitting = false
-	skin.left_hand.visible = false
+	if skin.left_hand:
+		skin.left_hand.visible = false
 	current_state = state
 	match current_state:
 		AnimationState.IDLE:
@@ -114,7 +123,8 @@ func send_transition_to(state: AnimationState) -> void:
 		AnimationState.JUMP:
 			skin.set_state(&"jump")
 		AnimationState.FISH:
-			skin.left_hand.visible = true
+			if skin.left_hand:
+				skin.left_hand.visible = true
 			skin.fish()
 		_:
 			skin.set_state(&"idle")

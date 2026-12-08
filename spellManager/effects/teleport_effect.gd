@@ -20,13 +20,17 @@ func apply(params: Dictionary) -> void:
 		target_pos = caster.global_position + direction * distance
 
 	if use_raycast_safety and target_pos != null:
-		var shape_cast: ShapeCast3D = ShapeCast3D.new()
-		caster.skin.add_child(shape_cast)
-		shape_cast.add_collision_exception_with(caster)
+		var shape_cast := ShapeCast3D.new()
+		# Configure shape + sweep BEFORE entering the tree (null-shape rationale
+		# as in BlinkSpell.cast).
 		shape_cast.shape = SphereShape3D.new()
 		shape_cast.collide_with_areas = true
 		shape_cast.position = Vector3(0.0, 1.0, 0.0)
 		shape_cast.target_position = (target_pos - caster.global_position)
+		caster.skin.add_child(shape_cast)
+		# ShapeCast3D is NOT a CollisionObject3D — exclude the caster with
+		# add_exception(); add_collision_exception_with() does not exist on it.
+		shape_cast.add_exception(caster)
 		shape_cast.force_shapecast_update()
 
 		if shape_cast.is_colliding():

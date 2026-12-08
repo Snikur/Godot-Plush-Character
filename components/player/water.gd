@@ -15,14 +15,19 @@ func _ready() -> void:
 	state.state_physics_processing.connect(state_physics_process)
 
 func can_enter() -> bool:
-	var shape_cast: ShapeCast3D = ShapeCast3D.new()
-	self.add_child(shape_cast)
-	shape_cast.add_collision_exception_with(parent)
+	var shape_cast := ShapeCast3D.new()
+	# Configure shape + sweep BEFORE entering the tree: ShapeCast3D auto-casts
+	# every physics frame once in-tree, so a node left with a null shape (e.g. if
+	# an earlier line errored) would spam "Null reference to shape" each frame.
 	shape_cast.shape = SphereShape3D.new()
 	shape_cast.collide_with_areas = false
 	shape_cast.collide_with_bodies = true
 	shape_cast.position = Vector3(0.0, 0.0, 0.0)
 	shape_cast.target_position = Vector3(0.0, -2.0, 0.0)
+	self.add_child(shape_cast)
+	# ShapeCast3D is NOT a CollisionObject3D — exclude the player with
+	# add_exception(); add_collision_exception_with() does not exist on it.
+	shape_cast.add_exception(parent)
 	shape_cast.force_shapecast_update()
 	if shape_cast.is_colliding():
 		for i in shape_cast.get_collision_count():

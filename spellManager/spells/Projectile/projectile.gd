@@ -74,8 +74,10 @@ func _on_body_entered(body: Node3D) -> void:
 	if body is Enemy and not hit_bodies.has(body):
 		hit_bodies.append(body)
 		var damage_dealt: float = data.damage if data else 10.0
-		var sender_id: int = multiplayer.get_unique_id()
-		body.combat.request_change.rpc(-int(damage_dealt), sender_id)
+		# Direct call: projectile collisions only process on the server (client
+		# copies have physics disabled). The server queues the change and
+		# replicates health via change_health.rpc.
+		body.combat.request_change(-int(damage_dealt))
 		hit_count += 1
 
 		# Spawn hit VFX
@@ -145,8 +147,7 @@ func _apply_aoe_damage() -> void:
 		var collider: Node3D = result.collider as Node3D
 		if collider is Enemy and not hit_bodies.has(collider):
 			hit_bodies.append(collider)
-			var sender_id: int = multiplayer.get_unique_id()
-			collider.combat.request_change.rpc(-int(data.damage), sender_id)
+			collider.combat.request_change(-int(data.damage))
 
 ## Walk up to find the SpellManager ancestor.
 func _find_spell_manager() -> SpellManager:

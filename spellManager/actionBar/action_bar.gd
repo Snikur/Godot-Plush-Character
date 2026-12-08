@@ -1,6 +1,5 @@
 extends HBoxContainer
 
-@export var default_spells: Array[Spell]
 @onready var spellbook_grid: GridContainer = %SpellGridContainer
 
 var slots: Array[SpellTextureButton]
@@ -19,26 +18,19 @@ func init() -> void:
 		slots[i].change_key = str(i + 1)
 		slots[i].slot_index = i
 
-	# Populate default spells
-	for i in default_spells.size():
-		if i < slots.size():
-			slots[i].spell = default_spells[i]
-			spellbook_grid.add_spell(default_spells[i])
-
-	# Register spells with the SpellManager parent
+	# Fill slots + spellbook from the SpellManager's registered spells (the
+	# source of truth). Registration lives in SpellManager._ready/add_spell —
+	# this node is UI-only and is freed on remote puppets, so it never registers.
 	var _owner: SpellManager = get_parent().get_parent()
 	if _owner is SpellManager:
-		for spell in default_spells:
-			_owner.spells.append(spell)
+		for i in slots.size():
+			if i < _owner.spells.size():
+				slots[i].spell = _owner.spells[i]
+				spellbook_grid.add_spell(_owner.spells[i])
 
 func add_spell(new_spell: Spell) -> void:
 	for slot in slots:
 		if slot.spell == null:
 			slot.spell = new_spell
 			spellbook_grid.add_spell(new_spell)
-
-			# Register with SpellManager
-			var _owner: SpellManager = get_parent().get_parent()
-			if _owner is SpellManager:
-				_owner.spells.append(new_spell)
 			break

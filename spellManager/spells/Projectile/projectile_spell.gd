@@ -8,17 +8,20 @@ extends Spell
 
 func cast(owner: SpellManager, index: int) -> void:
 	if spell_scene == null:
-		print("[ProjectileSpell] Blocked: spell_scene is null")
+		push_warning("[ProjectileSpell] spell_scene is null")
 		return
 
 	var projectile: Projectile = spell_scene.instantiate()
+	# Name BEFORE add_child: Projectile._ready() self-registers with the
+	# SpellManager using int(name) as the sync index.
+	projectile.name = str(index)
 	owner.add_child(projectile)
 	projectile.top_level = true
 
 	# Configure projectile with its data
 	var data: ProjectileData = projectile_data
 	if data == null:
-		print("[ProjectileSpell] Warning: projectile_data is null, using defaults")
+		push_warning("[ProjectileSpell] projectile_data is null, using defaults")
 		data = ProjectileData.new()
 		data.speed = 25.0
 		data.damage = 15.0
@@ -36,8 +39,4 @@ func cast(owner: SpellManager, index: int) -> void:
 		projectile.set_velocity_from_direction(forward)
 		# Also set initial rotation to face forward
 		projectile.global_rotation.y = owner.source.skin.global_rotation.y
-
-	projectile.name = str(index)
-	# Register with SpellManager so sync RPCs can find this projectile
-	owner.register_projectile(index, projectile)
-	print("[ProjectileSpell] Projectile %d spawned at %s, velocity=%s" % [index, str(projectile.global_position), str(projectile.velocity)])
+	# Registration happens in Projectile._ready() — the name is already the sync index.

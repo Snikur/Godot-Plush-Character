@@ -19,9 +19,21 @@ extends Resource
 @export var spell_scene: PackedScene = null
 @export var vfx_scene: PackedScene = null
 
-## Runtime state (not serialized)
-var charges: int = 0
-var is_activated: bool = false
+## Runtime state (not serialized).
+## `charges` lazy-initializes to the spell's full charge pool on first read.
+## An _init()-based init is unreliable: subclasses that define their own _init()
+## (Blink, Sprint, TimeTravel) do not chain to SpellResource._init(), and .tres
+## property application happens after _init() — so a stored initial value would
+## be wrong (Frostbolt) or missing (charges stuck at 0, blocking the cast).
+## The server keeps authoritative pools in SpellManager._spell_charges; this is
+## the client/UI mirror.
+var _charges: int = -1
+var charges: int:
+	get:
+		if _charges < 0:
+			_charges = max_charges if not is_activate_spell else 1
+		return _charges
+	set(value):
+		_charges = value
 
-func _init() -> void:
-	charges = max_charges if not is_activate_spell else 1
+var is_activated: bool = false

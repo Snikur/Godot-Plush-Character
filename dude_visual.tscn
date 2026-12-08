@@ -136,51 +136,19 @@ node_connections = [&"output", 0, &"FishingOneShot", &"FishingOneShot", 0, &"Sta
 [node name="Dude" unique_id=1618760641 instance=ExtResource("1_w0oxy")]
 script = ExtResource("2_jp4a7")
 
-[node name="Skeleton" parent="." index="0" unique_id=1275956092]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
-bones/0/position = Vector3(0.0020741746, 0.98576695, 0.0039810925)
-bones/0/rotation = Quaternion(-0.014619728, -0.00081641634, -0.011141408, 0.9998307)
-bones/1/rotation = Quaternion(0.00941669, -0.00052648736, -0.0010965535, 0.999955)
-bones/2/rotation = Quaternion(0.010822276, -0.020661246, 0.00030440537, 0.99972796)
-bones/3/rotation = Quaternion(0.010764774, -0.020641591, 0.0007775641, 0.99972874)
-bones/4/rotation = Quaternion(-0.021164963, 0.006995203, -0.011599532, 0.9996842)
-bones/5/rotation = Quaternion(0.049316417, -0.015346117, 0.0330594, 0.99811804)
-bones/7/rotation = Quaternion(0.5326974, 0.4684343, 0.46765125, -0.52735674)
-bones/8/rotation = Quaternion(0.16622736, 0.80029726, -0.5598116, -0.13602878)
-bones/9/rotation = Quaternion(0.18420884, -0.6867055, 0.16802895, 0.68283886)
-bones/10/rotation = Quaternion(-0.04358313, 0.7383719, -0.18745588, 0.6463496)
-bones/11/rotation = Quaternion(0.20380485, 0.026263535, -0.080136426, 0.97537273)
-bones/12/rotation = Quaternion(0.27740207, 0.057206985, -0.024656232, 0.9587323)
-bones/13/rotation = Quaternion(0.0902574, 0.021330839, -0.03588251, 0.9950433)
-bones/15/rotation = Quaternion(0.4666415, -0.5237393, -0.5014607, -0.50643873)
-bones/16/rotation = Quaternion(-0.19437802, 0.7821093, -0.5810248, 0.113721095)
-bones/17/rotation = Quaternion(0.17261203, 0.6894585, -0.15636645, 0.68585837)
-bones/18/rotation = Quaternion(-0.107305296, -0.68097395, 0.11770248, 0.71477705)
-bones/19/rotation = Quaternion(0.098555304, -0.01770185, 0.115084305, 0.98829615)
-bones/20/rotation = Quaternion(0.33659023, -0.07180452, 0.04618567, 0.93777287)
-bones/21/rotation = Quaternion(0.010928034, -0.0024759767, 0.003692865, 0.9999304)
-bones/23/rotation = Quaternion(0.03596501, 0.051054962, 0.99797267, 0.012272243)
-bones/24/rotation = Quaternion(-0.021529915, 0.9669785, -0.2381989, 0.08803646)
-bones/25/rotation = Quaternion(0.007309746, 0.56994194, -0.82141113, 0.019914737)
-bones/26/rotation = Quaternion(1.3350828e-08, 0.99999255, 0.0038824389, -1.042115e-08)
-bones/28/rotation = Quaternion(-0.122987814, 0.04628206, 0.991262, 0.011471855)
-bones/29/rotation = Quaternion(0.01990327, 0.9841434, -0.17096505, -0.042858098)
-bones/30/rotation = Quaternion(0.0055847727, 0.62867653, -0.77615845, -0.048090402)
-bones/31/rotation = Quaternion(5.0553233e-08, 1, 2.7281729e-05, 3.7107213e-08)
-
-[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Skeleton" index="2" unique_id=1400492101]
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Skeleton3D" index="2" unique_id=1400492101]
 transform = Transform3D(0.5656642, 0.05359572, -0.82289225, -0.08579236, -0.9886459, -0.1233663, -0.82016087, 0.1403816, -0.5546435, 0.35332632, 1.0797148, 0.21637656)
-bone_name = "LeftHand"
+bone_name = "mixamorig_LeftHand"
 bone_idx = 10
 
-[node name="LeftAnchorPoint" type="Node3D" parent="Skeleton/BoneAttachment3D" index="0" unique_id=163052185]
+[node name="LeftAnchorPoint" type="Node3D" parent="Skeleton3D/BoneAttachment3D" index="0" unique_id=163052185]
 transform = Transform3D(0.753643, -0.651842, -0.0844044, 0.653507, 0.756856, -0.00994763, 0.0703662, -0.0476621, 0.996382, 0.0112305, 0.0214128, -0.0202143)
 visible = false
 
-[node name="Mesh" type="MeshInstance3D" parent="Skeleton/BoneAttachment3D/LeftAnchorPoint" index="0" unique_id=108140983]
+[node name="Mesh" type="MeshInstance3D" parent="Skeleton3D/BoneAttachment3D/LeftAnchorPoint" index="0" unique_id=108140983]
 transform = Transform3D(1, 0, -4.65661e-10, 7.45058e-09, 1, -9.31323e-10, -4.65661e-10, 0, 1, -1.19209e-07, 1, 0)
 mesh = SubResource("CapsuleMesh_hoero")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
 [node name="AnimationPlayer" parent="." index="1" unique_id=87067611]
 libraries/ = SubResource("AnimationLibrary_goe7d")

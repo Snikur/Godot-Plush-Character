@@ -9,6 +9,9 @@ extends CharacterBody3D
 
 var target: Player
 
+## Multiplied into movement speed; modified by speed buffs/debuffs (Buffs registry).
+var speed_modifier: float = 1.0
+
 func _ready() -> void:
 	await MM.connected
 	if multiplayer.is_server():
@@ -40,23 +43,25 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if target and not combat.health.evading:
-		velocity = (target.global_position - self.global_position).normalized()
+		velocity = (target.global_position - self.global_position).normalized() * speed_modifier
 		if target.global_position.distance_to(global_position) < 2.0:
 			if swing_timer.is_paused():
 				swing_timer.set_paused(false)
 			if swing_timer.time_left == 0:
-				target.combat.request_change.rpc(-45)
+				# Direct call: enemy physics runs on the server only; the server
+				# queues the change and replicates health via change_health.rpc.
+				target.combat.request_change(-45)
 				swing_timer.start()
 		else:
 			swing_timer.set_paused(true)
 	elif combat.health.evading:
-		velocity = (spawn_position - self.global_position).normalized()
+		velocity = (spawn_position - self.global_position).normalized() * speed_modifier
 		if spawn_position.distance_to(global_position) < 1.0:
 			combat.health.evading = false
-			combat.request_change.rpc(combat.health.max_health)
+			combat.request_change(combat.health.max_health)
 	else:
 		rotate_y(delta * 0.5)
-		velocity = global_basis.z * 2.0
+		velocity = global_basis.z * 2.0 * speed_modifier
 
 	velocity.y = -9.1
 	rotation.y = atan2(velocity.x, velocity.z)

@@ -22,6 +22,7 @@ Achievements="*res://achievement/achievements.tscn"
 Global="*res://global.gd"
 QuestManager="*res://questManager/quest_manager.tscn"
 Tooltip="*res://tooltip.tscn"
+Buffs="*res://components/combat/buff_registry.gd"
 
 [dotnet]
 

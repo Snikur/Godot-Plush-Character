@@ -9,8 +9,13 @@ extends SpellResource
 @export_group("Effects")
 @export var effects: Array[SpellEffect]
 
+## If true, this spell's cast() runs on the caster's owner peer rather than the
+## server — use for effects that mutate owner-simulated player state (teleports,
+## movement). Projectile spells always execute on the server regardless.
+@export var run_on_owner: bool = false
+
 ## Override in subclasses or use the effects array.
-## Called on the server; effects are applied server-authoritatively.
+## Server-executed by default; run_on_owner spells execute here on the owner peer.
 func cast(owner: SpellManager, index: int) -> void:
 	if effects.is_empty():
 		return

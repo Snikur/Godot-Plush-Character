@@ -43,11 +43,29 @@ func change_health(value: int) -> void:
 	health.sync_health(value)
 	update_label()
 
+## Damage magnitude sanity cap — reject absurd single requests.
+const MAX_REQUEST_DELTA: int = 500
+
 @rpc("any_peer", "reliable", "call_local")
 func request_change(value: int) -> void:
+	# Damage is only processed server-side (slow_tick -> _handle_changes).
+	if not multiplayer.is_server():
+		return
 	var sender_id: int = multiplayer.get_remote_sender_id()
+	# Only accept changes from a known player peer (or the server itself, 0).
+	if sender_id != 0 and not _is_player_peer(sender_id):
+		return
+	if abs(value) > MAX_REQUEST_DELTA:
+		push_warning("request_change rejected: magnitude %d exceeds cap" % value)
+		return
 	health.request_change(value, sender_id)
 	prints(get_parent().name, "changes for id", sender_id, health.changes_received.get(sender_id, []))
+
+func _is_player_peer(id: int) -> bool:
+	for player in MM.list_of_players:
+		if player.id == id:
+			return true
+	return false
 
 @rpc("authority", "reliable", "call_local")
 func die() -> void:

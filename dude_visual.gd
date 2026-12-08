@@ -2,8 +2,8 @@ extends Node3D
 
 @onready var animation_tree: AnimationTree = %AnimationTree
 @onready var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get(&"parameters/StateMachine/playback")
-@onready var left_hand: Node3D = $Skeleton/BoneAttachment3D/LeftAnchorPoint
-@onready var left_mesh: MeshInstance3D = $Skeleton/BoneAttachment3D/LeftAnchorPoint/Mesh
+@onready var left_hand: Node3D = $Skeleton3D/BoneAttachment3D/LeftAnchorPoint
+@onready var left_mesh: MeshInstance3D = $Skeleton3D/BoneAttachment3D/LeftAnchorPoint/Mesh
 
 signal fishing
 

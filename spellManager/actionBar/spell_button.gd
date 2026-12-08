@@ -82,7 +82,7 @@ func _on_pressed() -> void:
 
 	if spell.is_activate_spell and not spell.is_activated:
 		print("[SpellButton] Activating toggle spell")
-		_activate_spell()
+		_activate_spell(_owner)
 	else:
 		print("[SpellButton] Requesting cast for slot %d" % slot_index)
 		_cast_spell()
@@ -103,9 +103,11 @@ func _on_pressed() -> void:
 
 		set_process(true)
 
-func _activate_spell() -> void:
-	spell.is_activated = true
-	texture_normal = spell.activated_texture
+func _activate_spell(owner: SpellManager) -> void:
+	# Let the spell record activation state (e.g. TimeTravel marks its position)
+	spell.activate(owner)
+	if spell.activated_texture:
+		texture_normal = spell.activated_texture
 
 func _cast_spell() -> void:
 	spell.is_activated = false

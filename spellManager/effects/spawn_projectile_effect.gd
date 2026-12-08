@@ -19,6 +19,9 @@ func apply(params: Dictionary) -> void:
 		return
 
 	var projectile: Projectile = projectile_scene.instantiate()
+	# Name BEFORE add_child: Projectile._ready() self-registers with the
+	# SpellManager using int(name) as the sync index.
+	projectile.name = str(index)
 	owner.add_child(projectile)
 	projectile.top_level = true
 
@@ -36,7 +39,6 @@ func apply(params: Dictionary) -> void:
 	projectile.global_rotation.y = caster.global_rotation.y
 	projectile.global_position = caster.global_position
 	projectile.set_velocity_from_direction(direction)
-	projectile.name = str(index)
 
 func get_network_data() -> Dictionary:
 	var data: Dictionary = super.get_network_data()

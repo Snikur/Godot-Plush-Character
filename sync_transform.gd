@@ -23,7 +23,7 @@ func _tick() -> void:
 	if manager:
 		var proj: Projectile = parent as Projectile
 		var index: int = int(proj.name) if proj else -1
-		manager.sync_projectile_state_rpc(index, parent.global_position)
+		manager.sync_projectile_state_rpc.rpc(index, parent.global_position)
 	ticks += 1
 	tick.emit(ticks)
 

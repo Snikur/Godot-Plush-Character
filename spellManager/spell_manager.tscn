@@ -12,6 +12,7 @@
 
 [node name="SpellManager" type="Node3D" unique_id=1918511855]
 script = ExtResource("1_mdmv7")
+default_spells = Array[ExtResource("6_dqsc1")]([ExtResource("4_aevgh"), ExtResource("5_s78px")])
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=559946513]
 
@@ -109,7 +110,6 @@ offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("3_8r1a2")
-default_spells = Array[ExtResource("6_dqsc1")]([ExtResource("4_aevgh"), ExtResource("5_s78px")])
 
 [node name="SpellButton" parent="UI/ActionBar" unique_id=73866474 instance=ExtResource("4_ny401")]
 layout_mode = 2
