@@ -39,6 +39,15 @@ var gcd: float = 1.0:
 var _gcd_timer: Timer = null
 var _gcd_active: bool = false
 
+## GCD lifecycle signals for the action bar UI. GCD is per-player state that
+## starts on the caster's own peer: request_cast() starts it locally for
+## responsiveness, the server starts it in _execute_spell(), and the cast
+## broadcast re-enters _start_gcd() on the caster's peer after network
+## latency — the idle->active guard absorbs the re-entry. Each player's
+## action bar connects to these signals to reflect their own global cooldown.
+signal gcd_started(duration: float)
+signal gcd_ended()
+
 ## Server-authoritative per-spell validation state, keyed by spell index.
 ## Multi-charge counts are seeded from the pristine `max_charges` — never from
 ## the mutable `spell.charges`, which request_cast and the action bar mutate
@@ -79,6 +88,7 @@ func _ready() -> void:
 
 func _on_gcd_timer_timeout() -> void:
 	_gcd_active = false
+	gcd_ended.emit()
 
 func is_gcd_active() -> bool:
 	return _gcd_active
@@ -467,8 +477,8 @@ func _process(delta: float) -> void:
 	if _channel_active and float(ch["elapsed"]) >= float(ch["duration"]):
 		_end_channel()
 
-## Server: one pulse — damage every Enemy in radius (direct calls: enemies and
-## their combat are server-side; health replicates via change_health.rpc),
+## Server: one pulse — damage every Enemy or Player in radius (direct calls:
+## combat components are server-side; health replicates via change_health.rpc),
 ## flash the local dome, and broadcast so peers flash theirs.
 func _fire_channel_pulse() -> void:
 	if source == null:
@@ -477,9 +487,13 @@ func _fire_channel_pulse() -> void:
 	var radius: float = float(_channel["radius"])
 	var damage: int = int(_channel["damage"])
 	var pulse_index: int = int(_channel["pulses_fired"])
-	var hits: Array[Node3D] = _query_enemies_in_radius(radius, source)
-	for enemy in hits:
-		enemy.combat.request_change(-damage)
+	var hits: Array[Node3D] = _query_targets_in_radius(radius, source)
+	for target in hits:
+		# Entities at 0 health are already resolving death (respawn/heal);
+		# pulsing them would re-trigger the died handler.
+		if target.combat.health.health <= 0:
+			continue
+		target.combat.request_change(-damage)
 	print("[Channel] pulse %d owner=%d hits=%d" % [pulse_index, owner_id, hits.size()])
 	var dome: DomeVfx = _client_domes.get(owner_id)
 	if dome != null and is_instance_valid(dome):
@@ -542,10 +556,10 @@ func _spawn_local_dome(spell: Spell, caster_id: int, channel: Dictionary) -> voi
 		_client_domes.erase(caster_id)
 	)
 
-## Server: all Enemy bodies within radius of the caster (ShapeCast3D sphere
-## overlap — the codebase's established sweep pattern; walls block the query,
-## the caster is excluded via add_exception).
-func _query_enemies_in_radius(radius: float, exclude: Node) -> Array[Node3D]:
+## Server: all Enemy or Player bodies within radius of the caster (ShapeCast3D
+## sphere overlap — the codebase's established sweep pattern; walls block the
+## query, the caster is excluded via add_exception).
+func _query_targets_in_radius(radius: float, exclude: Node) -> Array[Node3D]:
 	var sphere := SphereShape3D.new()
 	sphere.radius = radius
 	var shape_cast := ShapeCast3D.new()
@@ -563,7 +577,7 @@ func _query_enemies_in_radius(radius: float, exclude: Node) -> Array[Node3D]:
 	var hits: Array[Node3D] = []
 	for i in shape_cast.get_collision_count():
 		var collider: Node = shape_cast.get_collider(i)
-		if collider is Enemy:
+		if collider is Enemy or collider is Player:
 			hits.append(collider)
 	shape_cast.queue_free()
 	return hits
@@ -594,9 +608,19 @@ func request_projectile_delete(index: int) -> void:
 
 ## Start the global cooldown timer.
 func _start_gcd() -> void:
+	# Only (re)start on the idle->active transition: the cast broadcast loops
+	# back to the caster's own peer after network latency, and restarting the
+	# timer there would extend the real GCD past the duration already emitted
+	# to the UI — the bar would read "ready" while presses are still blocked.
+	# Dropping the re-entry is safe at every call site: request_cast() is
+	# pre-gated by _gcd_active, the server rejects active-GCD senders in
+	# _on_cast_request(), and the host's second call is a same-stack no-op.
+	if _gcd_active:
+		return
 	_gcd_active = true
 	if _gcd_timer:
 		_gcd_timer.start()
+	gcd_started.emit(_gcd_timer.wait_time if _gcd_timer else gcd)
 
 ## RPC: Server broadcasts projectile position to all peers.
 ## Defined here (SpellManager) so the node path is stable across all peers.

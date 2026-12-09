@@ -2,6 +2,6 @@
 
 [ext_resource type="Script" path="res://tests/mp_matrix.gd" id="1_mxc"]
 
-[node name="MatrixClient" type="Node"]
+[node name="MatrixHost" type="Node"]
 script = ExtResource("1_mxc")
 role = "client"

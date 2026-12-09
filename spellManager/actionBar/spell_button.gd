@@ -29,10 +29,16 @@ var slot_index: int = 0:
 		slot_index = value
 
 var _spell_manager: SpellManager = null
+## GCD sweep state: a one-shot tween drives the Cooldown bar while the global
+## cooldown is up. _gcd_showing tracks it so hide_gcd() never zeroes a spell's
+## own (longer) cooldown sweep.
+var _gcd_tween: Tween = null
+var _gcd_showing: bool = false
 
 func _ready() -> void:
 	change_key = "1"
 	_find_spell_manager_deferred.call_deferred()
+	timer.one_shot = true
 	timer.timeout.connect(_on_timer_timeout)
 	self.pressed.connect(_on_pressed)
 	set_process(false)
@@ -147,3 +153,36 @@ func set_charges_display(value: int) -> void:
 	if spell != null and spell.max_charges > 1:
 		charges.text = str(value)
 		show_charges(true)
+
+## Show the global-cooldown sweep on this button. Skipped while the button
+## runs its own spell cooldown: that sweep is >= the GCD by construction
+## (effective cooldown = max(spell.cooldown, gcd)) and already owns the bar.
+func show_gcd(duration: float) -> void:
+	# Only castable slots react; empty placeholder slots stay inert.
+	if spell == null:
+		return
+	if timer.time_left > 0.0:
+		return
+	if _gcd_tween != null and _gcd_tween.is_valid():
+		_gcd_tween.kill()
+	_gcd_showing = true
+	cooldown.max_value = duration
+	cooldown.value = duration
+	_gcd_tween = create_tween()
+	_gcd_tween.tween_method(_set_gcd_value, duration, 0.0, duration)
+
+func _set_gcd_value(value: float) -> void:
+	cooldown.value = value
+
+## Clear the GCD sweep. Only resets the bar when this button was the one
+## showing the GCD and isn't running its own spell cooldown.
+func hide_gcd() -> void:
+	if not _gcd_showing:
+		return
+	_gcd_showing = false
+	if _gcd_tween != null and _gcd_tween.is_valid():
+		_gcd_tween.kill()
+	_gcd_tween = null
+	if timer.time_left <= 0.0:
+		cooldown.value = 0.0
+		time.text = ""

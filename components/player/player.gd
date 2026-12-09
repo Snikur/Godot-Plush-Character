@@ -107,6 +107,18 @@ func _ready() -> void:
 		if not multiplayer.is_server():
 			$VisualRoot/Dude/AutoAttack.enabled = false
 		$VisualRoot/Dude/AutoAttack/SpellManager/UI.queue_free()
+		# Puppets must not render owner HUDs: the HealthBar/ManaBar/XP/Level
+		# panel, the buff UI, and the bag panel are anchored to the SAME screen
+		# position for every player instance — on puppets they stack as
+		# overlapping bars and occlude the local player's real-time updates (a
+		# decreasing bar hidden behind an unchanged one reads as "no health bar
+		# update"). World-space HP stays visible via the overhead Status Label3D
+		# on every peer. visible=false (not queue_free): update_label() keeps
+		# writing values into the hidden bars, so no null deref on replicated
+		# health.
+		$CombatComponent/CanvasLayer.visible = false
+		$Buffs/CanvasLayer.visible = false
+		$Inventory/CanvasLayer.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"character"):

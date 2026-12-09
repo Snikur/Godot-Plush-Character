@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1")
 name = "Arcane Dome"
-description = "Channel arcane energy into a pulsing dome: 3 pulses over 2 seconds, damaging every enemy within 5m (10 per pulse). Haste shortens the channel; +channel-ticks gear adds pulses."
+description = "Channel arcane energy into a pulsing dome: 3 pulses over 2 seconds, damaging every enemy or player within 5m (10 per pulse). Haste shortens the channel; +channel-ticks gear adds pulses."
 texture = ExtResource("3")
 cooldown = 8.0
 channel_duration = 2.0

@@ -43,7 +43,13 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if target and not combat.health.evading:
-		velocity = (target.global_position - self.global_position).normalized() * speed_modifier
+		var to_target: Vector3 = target.global_position - global_position
+		# Containment: a corrupted (NaN/inf) position — degenerate collision or
+		# bad network sync — makes this direction non-finite. Godot 4.7's
+		# normalized() warns on non-finite input (falling back to zero), so the
+		# explicit guard keeps that fallback intentional; the length check also
+		# covers exact overlap, where normalized() returns zero without warning.
+		velocity = (to_target.normalized() if to_target.is_finite() and to_target.length_squared() > 0.0 else Vector3.ZERO) * speed_modifier
 		if target.global_position.distance_to(global_position) < 2.0:
 			if swing_timer.is_paused():
 				swing_timer.set_paused(false)
@@ -55,7 +61,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			swing_timer.set_paused(true)
 	elif combat.health.evading:
-		velocity = (spawn_position - self.global_position).normalized() * speed_modifier
+		var to_spawn: Vector3 = spawn_position - global_position
+		velocity = (to_spawn.normalized() if to_spawn.is_finite() and to_spawn.length_squared() > 0.0 else Vector3.ZERO) * speed_modifier
 		if spawn_position.distance_to(global_position) < 1.0:
 			combat.health.evading = false
 			combat.request_change(combat.health.max_health)

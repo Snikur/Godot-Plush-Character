@@ -8,6 +8,10 @@ var movement_input: Vector2 = Vector2.ZERO
 var auto_run_input: Vector2 = Vector2.ZERO
 var is_running: bool = true
 var is_autorunning: bool = false
+## One-shot guard so the NaN velocity containment in state_physics_process()
+## warns once per player instead of spamming every physics frame while the
+## corruption persists.
+var _nan_containment_warned: bool = false
 
 @onready var parent: Player = get_parent()
 @onready var coyote_timer: Timer = $CoyoteJump
@@ -79,6 +83,18 @@ func state_physics_process(delta: float) -> void:
 	var previous_y_vel: float = parent.velocity.y
 
 	parent.velocity = parent.velocity.limit_length(parent.fall_gravity)
+	# Containment: a NaN velocity — from a NaN speed_modifier, camera yaw, or
+	# movement input upstream — would corrupt global_position through
+	# move_and_slide and cascade into every normalize() that reads it (e.g. the
+	# enemy chase direction). Drop it instead of integrating it, and sanitize
+	# the captured landing sample so _on_hit_floor() never integrates NaN into
+	# the impact audio.
+	if not parent.velocity.is_finite():
+		if not _nan_containment_warned:
+			_nan_containment_warned = true
+			push_warning("GroundState: contained non-finite velocity — check speed_modifier, camera yaw, or movement input sources")
+		parent.velocity = Vector3.ZERO
+		previous_y_vel = 0.0
 	parent.move_and_slide()
 
 	if not parent.is_on_floor() and was_on_floor and not Input.is_action_just_pressed(&"jump"):
