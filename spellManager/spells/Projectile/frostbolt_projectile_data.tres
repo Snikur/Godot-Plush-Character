@@ -1,8 +1,10 @@
 [gd_resource type="Resource" format=3 uid="uid://ck5uac2x2dan7" script_class="ProjectileData"]
 
+[ext_resource type="Script" uid="uid://bx7aelriswc1p" path="res://spellManager/spells/Projectile/projectile_data.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://ctpp6yk5ab1aq" path="res://spellManager/spells/Projectile/vfx_frostbolt.tscn" id="1"]
 
 [resource]
+script = ExtResource("2")
 speed = 20.0
 arc_gravity = 5.0
 damage = 10.0

@@ -1,8 +1,10 @@
 [gd_resource type="Resource" format=3 uid="uid://d0l5lw4tp56xx" script_class="ProjectileData"]
 
+[ext_resource type="Script" uid="uid://bx7aelriswc1p" path="res://spellManager/spells/Projectile/projectile_data.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://kyxrqnijedci" path="res://spellManager/spells/Projectile/vfx_fireball.tscn" id="1"]
 
 [resource]
+script = ExtResource("2")
 speed = 25.0
 arc_gravity = 9.8
 damage = 15.0

@@ -78,22 +78,26 @@ func _on_slow_tick() -> void:
 	if not multiplayer.is_server():
 		return
 	var step: float = MM.slow_tick_timer.wait_time
+	# Rebuild with only live targets. A player that left leaves a freed node key
+	# behind; re-assigning such a reference to a typed var is a hard error
+	# ("assign invalid previously freed instance"), so freed keys are dropped by
+	# not copying them rather than erased/typed. Expired buffs are collected and
+	# processed afterwards against the rebuilt registry.
+	var live := {}
 	var expired: Array = []
 	for target in _server_buffs.keys():
 		if not is_instance_valid(target):
-			expired.append([target, null])
 			continue
 		for inst in _server_buffs[target]:
 			inst.remaining -= step
 			if inst.remaining <= 0.0:
 				expired.append([target, inst])
+		live[target] = _server_buffs[target]
+	_server_buffs = live
 	for entry in expired:
-		var target: Node = entry[0]
+		var target: Node = entry[0]  # always live — freed keys were skipped above
 		var inst: BuffInstance = entry[1]
-		if inst == null:
-			_server_buffs.erase(target)
-		else:
-			_expire(target, inst)
+		_expire(target, inst)
 
 func _expire(target: Node, inst: BuffInstance) -> void:
 	if not is_instance_valid(target):

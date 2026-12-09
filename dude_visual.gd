@@ -9,6 +9,17 @@ signal fishing
 
 var squash_and_stretch: float = 1.0: set = _set_squash_and_stretch
 
+func _enter_tree() -> void:
+	# The FBX importer wraps the skeleton in an extra "Armature" node, which
+	# breaks the "Skeleton3D:bone" animation track paths. _unwrap_skeleton()
+	# reparents Skeleton3D to the scene root. It must run before the active
+	# AnimationTree / AnimationPlayer resolve those tracks in their _ready — and
+	# those are CHILDREN of this node, so their bottom-up _ready fires BEFORE this
+	# node's _ready (where the unwrap used to live). _enter_tree for the whole
+	# subtree completes before any _ready, so unwrapping here puts Skeleton3D at
+	# the root in time. _unwrap_skeleton is idempotent; the _ready call is kept.
+	_unwrap_skeleton()
+
 func _ready() -> void:
 	_unwrap_skeleton()
 	left_hand = get_node_or_null("Skeleton3D/BoneAttachment3D/LeftAnchorPoint")

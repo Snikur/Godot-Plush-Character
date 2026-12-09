@@ -111,8 +111,10 @@ func _spawn_hit_vfx(at_position: Vector3) -> void:
 	# Simple impact particles using the existing VFX as a burst
 	if data and data.vfx_scene:
 		var impact_vfx: Node3D = data.vfx_scene.instantiate()
-		impact_vfx.global_position = at_position
+		# add_child BEFORE global_position: the global-transform setter requires
+		# tree membership, else the engine rejects it and the VFX lands at origin.
 		get_parent().add_child(impact_vfx)
+		impact_vfx.global_position = at_position
 		# Auto-remove after 1 second
 		var timer: Timer = Timer.new()
 		timer.wait_time = 1.0
