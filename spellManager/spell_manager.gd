@@ -105,26 +105,27 @@ func _find_world_spell_by_pickup(pickup_name: String) -> Spell:
 
 ## Called locally by the player to request a cast. Runs optimistic client-side
 ## checks for responsiveness, then asks the server to validate + execute.
-func request_cast(spell_idx: int) -> void:
+## Returns true when a cast was actually requested (passed the local gates) so
+## the caller can start its cooldown UI; false when locally blocked (GCD/charges).
+func request_cast(spell_idx: int) -> bool:
 	if spell_idx < 0 or spell_idx >= spells.size():
-		return
+		return false
 
 	# Block if global cooldown is active
 	if _gcd_active:
-		return
+		return false
 
 	var spell: Spell = spells[spell_idx]
 	if spell == null:
-		return
+		return false
 
-	# Check charges (optimistic; the server validates authoritatively)
+	# Charge gate reads the server-synced mirror (spell.charges). The server is
+	# the sole authority: it validates in _validate_cast, consumes in
+	# _consume_cast and pushes the authoritative count back via _sync_charges.
+	# Never mutate the mirror here — independent local mutation desynced it from
+	# _spell_charges (client showed full charges while the server had zero).
 	if spell.charges <= 0:
-		return
-
-	# Decrement charges locally for immediate feedback (UI only — the server
-	# tracks charge state independently in _spell_charges).
-	if spell.max_charges > 1:
-		spell.charges -= 1
+		return false
 
 	# Start local GCD immediately for responsiveness
 	_start_gcd()
@@ -136,6 +137,7 @@ func request_cast(spell_idx: int) -> void:
 		_on_cast_request(0, spell_idx, network_data)
 	else:
 		request_cast_rpc.rpc_id(1, spell_idx, network_data)
+	return true
 
 ## Client -> server cast request entry point. Server-only.
 @rpc("any_peer", "reliable")
@@ -216,6 +218,8 @@ func _consume_cast(spell_idx: int) -> void:
 		_spell_charges[spell_idx] = spell.max_charges
 	var charges: int = _spell_charges[spell_idx] - 1
 	_spell_charges[spell_idx] = charges
+	# Push the authoritative count to the owner so their UI mirror stays exact.
+	_sync_charges(spell_idx)
 	if charges <= 0 and not _charge_regen_timers.has(spell_idx):
 		var regen: Timer = Timer.new()
 		regen.one_shot = true
@@ -233,6 +237,8 @@ func _on_charge_regen(spell_idx: int) -> void:
 	var spell: Spell = spells[spell_idx]
 	var charges: int = _spell_charges.get(spell_idx, 0) + 1
 	_spell_charges[spell_idx] = charges
+	# Push the regenerated count to the owner so their UI mirror stays exact.
+	_sync_charges(spell_idx)
 	if charges < spell.max_charges:
 		var regen: Timer = _charge_regen_timers.get(spell_idx)
 		if regen:
@@ -240,6 +246,39 @@ func _on_charge_regen(spell_idx: int) -> void:
 			regen.start()
 	else:
 		_charge_regen_timers.erase(spell_idx)
+
+## Push the authoritative charge count for a multi-charge spell to its owner.
+## The owner's spell.charges is a UI mirror; only the server (which owns
+## _spell_charges) may drive it, so every consume/regen syncs the real count.
+## The host's own casts apply locally; remote owners receive an RPC.
+func _sync_charges(spell_idx: int) -> void:
+	if spell_idx < 0 or spell_idx >= spells.size():
+		return
+	var spell: Spell = spells[spell_idx]
+	if spell == null or spell.max_charges <= 1:
+		return
+	var charges: int = _spell_charges.get(spell_idx, spell.max_charges)
+	if owner_id == multiplayer.get_unique_id():
+		# This peer is the owner (host's own manager): apply mirror + UI directly.
+		_apply_charges(spell_idx, charges)
+	elif owner_id > 0:
+		# Owner is a remote peer: push the authoritative count to them.
+		sync_charges_rpc.rpc_id(owner_id, spell_idx, charges)
+
+## Apply a server-authoritative charge count to the local mirror + action bar.
+func _apply_charges(spell_idx: int, charges: int) -> void:
+	if spell_idx < 0 or spell_idx >= spells.size():
+		return
+	var spell: Spell = spells[spell_idx]
+	if spell != null:
+		spell.charges = charges
+	if is_instance_valid(action_bar):
+		action_bar.update_charge_display(spell_idx, charges)
+
+## Owner-side handler: the server pushed an authoritative charge count.
+@rpc("authority", "reliable", "call_remote")
+func sync_charges_rpc(spell_idx: int, charges: int) -> void:
+	_apply_charges(spell_idx, charges)
 
 ## Owner-executed spells run their cast() on the caster's peer. Projectile
 ## spells always execute on the server (they need server-side physics/collision).

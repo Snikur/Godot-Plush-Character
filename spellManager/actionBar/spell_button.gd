@@ -86,22 +86,20 @@ func _on_pressed() -> void:
 	else:
 		print("[SpellButton] Requesting cast for slot %d" % slot_index)
 		_cast_spell()
-		_owner.request_cast(slot_index)
-
-		# Use the longer of spell cooldown or GCD
-		var effective_cooldown: float = spell.cooldown
-		if _spell_manager:
-			effective_cooldown = maxf(effective_cooldown, _spell_manager.gcd)
-		timer.wait_time = effective_cooldown
-		cooldown.max_value = effective_cooldown
-		cooldown.value = effective_cooldown
-		timer.start()
-		disabled = true
-
-		if spell.charges <= 0:
+		# Only start the cooldown UI when a cast was actually requested. A
+		# locally-blocked cast (GCD active or zero charges) must not spin the
+		# cooldown timer — that made blocked presses look like a stuck cooldown.
+		if _owner.request_cast(slot_index):
+			# Use the longer of spell cooldown or GCD
+			var effective_cooldown: float = spell.cooldown
+			if _spell_manager:
+				effective_cooldown = maxf(effective_cooldown, _spell_manager.gcd)
+			timer.wait_time = effective_cooldown
+			cooldown.max_value = effective_cooldown
+			cooldown.value = effective_cooldown
+			timer.start()
 			disabled = true
-
-		set_process(true)
+			set_process(true)
 
 func _activate_spell(owner: SpellManager) -> void:
 	# Let the spell record activation state (e.g. TimeTravel marks its position)
@@ -136,13 +134,16 @@ func _on_timer_timeout() -> void:
 	cooldown.value = 0
 	set_process(false)
 
-	if spell and spell.max_charges > 1:
-		if spell.charges < spell.max_charges:
-			spell.charges += 1
-			charges.text = str(spell.charges)
-			if spell.charges < spell.max_charges:
-				timer.start()
-				set_process(true)
+	# Charge regen is server-authoritative: SpellManager pushes the real count
+	# via sync_charges_rpc -> action_bar.update_charge_display. No local regen —
+	# regenerating here independently desynced spell.charges from the server.
 
 func show_charges(value: bool) -> void:
 	charges.visible = value
+
+## Refresh the charge counter from the server-synced spell.charges mirror.
+## Called by the action bar when SpellManager pushes an authoritative count.
+func set_charges_display(value: int) -> void:
+	if spell != null and spell.max_charges > 1:
+		charges.text = str(value)
+		show_charges(true)

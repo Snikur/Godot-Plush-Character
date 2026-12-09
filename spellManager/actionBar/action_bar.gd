@@ -34,3 +34,10 @@ func add_spell(new_spell: Spell) -> void:
 			slot.spell = new_spell
 			spellbook_grid.add_spell(new_spell)
 			break
+
+## Update a slot's charge counter. SpellManager calls this when the server
+## pushes an authoritative charge count (consume/regen) for a spell.
+func update_charge_display(spell_idx: int, charges: int) -> void:
+	if spell_idx < 0 or spell_idx >= slots.size():
+		return
+	slots[spell_idx].set_charges_display(charges)
