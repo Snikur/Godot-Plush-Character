@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://dc4an3d0m3sp7"]
+
+[ext_resource type="Script" uid="uid://bhodmo7x5uua3" path="res://spellManager/spell.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://dx7k2m9q4v1t6" path="res://spellManager/spells/ArcaneDome/dome_vfx.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://dh3key88dgijt" path="res://icon.svg" id="3"]
+
+[resource]
+script = ExtResource("1")
+name = "Arcane Dome"
+description = "Channel arcane energy into a pulsing dome: 3 pulses over 2 seconds, damaging every enemy within 5m (10 per pulse). Haste shortens the channel; +channel-ticks gear adds pulses."
+texture = ExtResource("3")
+cooldown = 8.0
+channel_duration = 2.0
+pulse_count = 3
+pulse_damage = 10
+pulse_radius = 5.0
+vfx_scene = ExtResource("2")

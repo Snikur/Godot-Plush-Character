@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="Spell" format=3 uid="uid://dt3st4a5t3h4s"]
+
+[ext_resource type="Script" uid="uid://bhodmo7x5uua3" path="res://spellManager/spell.gd" id="1"]
+[ext_resource type="Script" uid="uid://cp0xnru5u8t08" path="res://spellManager/effects/apply_buff_effect.gd" id="2"]
+[ext_resource type="Script" uid="uid://bnbcnt8oh30ue" path="res://spellManager/effects/spell_effect.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://dh3key88dgijt" path="res://icon.svg" id="4"]
+
+[sub_resource type="Resource" id="Resource_haste_buff"]
+script = ExtResource("2")
+effect_target = 0
+buff_type = &"cast_speed"
+amount = 1.0
+duration = 5.0
+is_debuff = false
+
+[resource]
+script = ExtResource("1")
+name = "Test Haste"
+description = "TEST: +100% cast speed for 5 seconds — halves channel durations. Cast before Arcane Dome to verify haste-scaled pulses."
+texture = ExtResource("4")
+cooldown = 6.0
+effects = Array[ExtResource("3")]([SubResource("Resource_haste_buff")])

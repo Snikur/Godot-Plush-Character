@@ -6,3 +6,9 @@
 *.tmp
 *.TMP
 ~*
+
+# Test artifacts (multiplayer matrix screenshots)
+shots/
+
+# Agent scratch (plan files)
+.kilo/

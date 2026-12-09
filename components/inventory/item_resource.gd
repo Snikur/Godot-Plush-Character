@@ -18,3 +18,11 @@ enum Rarity {
 @export var max_stack: int = 5
 @export var sell_price: int = 10507
 @export var actions: Array[ItemOnUse]
+
+@export_group("Equipment")
+## Non-empty = this item can be equipped into the named slot (see Equipment).
+## Empty = bag-only consumable/material.
+@export var equipment_slot: StringName = &""
+## Buff applied while the item is equipped (server-authoritative via Buffs).
+## Null for consumables — those grant buffs through their on-use actions.
+@export var on_equip_buff: ItemBuffBonus = null

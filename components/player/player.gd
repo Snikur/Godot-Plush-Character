@@ -12,6 +12,8 @@ enum AnimationState {
 
 const JumpParticlesScene = preload("./vfx/jump_particles.tscn")
 const LandParticlesScene = preload("./vfx/land_particles.tscn")
+const ArcaneGlovesItem = preload("res://components/inventory/items/arcane_gloves.tres")
+const ArcaneChannelingPotion = preload("res://components/inventory/items/potion_arcane_channeling.tres")
 
 var id: int = -1
 var tween: Tween
@@ -47,6 +49,12 @@ var current_state: AnimationState = AnimationState.IDLE
 @onready var inventory: Inventory = $Inventory
 @onready var camera: Camera3D = $OrbitView/Camera3D
 
+## Rudimentary equipment (slot -> item + server-authoritative buffs) and the
+## owner-peer character UI. Created programmatically in _ready() so the scene
+## stays untouched; Equipment exists on every peer (it hosts the RPC surface).
+var equipment: Equipment
+var character_panel: CharacterPanel
+
 func _ready() -> void:
 	if data.has(&"position"):
 		global_position = data[&"position"]
@@ -56,14 +64,31 @@ func _ready() -> void:
 			teleport_to.rpc_id(id, data[&"position"])
 			# Direct call: this runs on the server; .rpc() would not loop back.
 			combat.request_change(combat.health.max_health)
+			# Stop any active channel, then rebuild buff state: clear wipes
+			# everything (including gear passives), reapply restores equipment.
+			spell_manager.cancel_channel()
 			Buffs.clear_buffs(self)
+			if equipment:
+				equipment.reapply_buffs()
 		)
 
 	spell_manager.owner_id = id
 
+	# Equipment component: its RPC surface must exist at the same node path on
+	# all peers, so it is created unconditionally before the owner-only branch.
+	equipment = Equipment.new()
+	equipment.name = "Equipment"
+	add_child(equipment)
+
 	if multiplayer.get_unique_id() == id:
 		camera.current = true
 		MM.tick.connect(send_state)
+
+		# Owner-peer character UI + starting kit for the channeling tests.
+		character_panel = CharacterPanel.new(equipment)
+		add_child(character_panel)
+		inventory.add_item(ArcaneGlovesItem, 1)
+		inventory.add_item(ArcaneChannelingPotion, 1)
 		camera.fov = Global.get_fov()
 		Global.fov_changed.connect(func(new_fov: int) -> void:
 			camera.fov = new_fov
@@ -84,6 +109,9 @@ func _ready() -> void:
 		$VisualRoot/Dude/AutoAttack/SpellManager/UI.queue_free()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"character"):
+		if character_panel:
+			character_panel.toggle()
 	if event.is_action_released(&"fish"):
 		transition_to(AnimationState.FISH)
 		state_chart.send_event(&"to_fishing")

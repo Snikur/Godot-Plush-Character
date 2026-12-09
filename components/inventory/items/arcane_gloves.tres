@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://2uuanvr2lmdlj"]
+
+[ext_resource type="Script" path="res://components/inventory/item_resource.gd" id="1_item"]
+[ext_resource type="Script" path="res://components/inventory/item_buff_bonus.gd" id="2_bonus"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="3_icon"]
+
+[sub_resource type="Resource" id="Resource_gloves_buff"]
+script = ExtResource("2_bonus")
+buff_type = &"channel_ticks"
+amount = 2.0
+duration = -1.0
+is_debuff = false
+source = &"gear_arcane_gloves"
+
+[resource]
+script = ExtResource("1_item")
+icon = ExtResource("3_icon")
+rarity = 3
+item_name = "Arcane Gloves"
+item_level = 10
+description = "Equipped: channeling spells pulse 2 additional times. Right-click to equip."
+cooldown = 0
+max_stack = 1
+sell_price = 0
+equipment_slot = &"gloves"
+on_equip_buff = SubResource("Resource_gloves_buff")

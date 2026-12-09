@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://tqbkbnfien9d7"]
+
+[ext_resource type="Script" path="res://components/inventory/item_resource.gd" id="1_item"]
+[ext_resource type="Script" path="res://components/inventory/items_on_use/item_on_use_base.gd" id="2_base"]
+[ext_resource type="Script" path="res://components/inventory/items_on_use/item_on_use_apply_buff.gd" id="3_action"]
+[ext_resource type="Script" path="res://components/inventory/item_buff_bonus.gd" id="4_bonus"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="5_icon"]
+
+[sub_resource type="Resource" id="Resource_potion_buff"]
+script = ExtResource("4_bonus")
+buff_type = &"channel_ticks"
+amount = 2.0
+duration = 10.0
+is_debuff = false
+source = &"potion_arcane_channeling"
+combine_mode = 0
+
+[sub_resource type="Resource" id="Resource_potion_action"]
+script = ExtResource("3_action")
+buff = SubResource("Resource_potion_buff")
+
+[resource]
+script = ExtResource("1_item")
+icon = ExtResource("5_icon")
+rarity = 1
+item_name = "Potion of Arcane Channeling"
+item_level = 5
+description = "Use: channeling spells pulse 2 additional times for 10 seconds. Drinking again refreshes the duration."
+cooldown = 120
+max_stack = 5
+sell_price = 50
+actions = Array[ExtResource("2_base")]([SubResource("Resource_potion_action")])
+equipment_slot = &""
+on_equip_buff = null

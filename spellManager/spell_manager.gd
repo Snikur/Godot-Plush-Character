@@ -48,6 +48,22 @@ var _spell_charges: Dictionary = {}
 var _cooldown_timers: Dictionary = {}
 var _charge_regen_timers: Dictionary = {}
 
+## Server fires this when a channel pulse lands (0-based index); peers fire it
+## when a channel_pulse broadcast arrives. Hooks for VFX/audio and the
+## automated in-game test matrix.
+signal channel_pulse_fired(caster_id: int, pulse_index: int)
+
+# --- Channeling runtime (server-authoritative) ---
+## Active channel state for THIS manager's owner. One channel per caster: the
+## dome's cooldown normally prevents overlap; the _channel_active gate in
+## _on_cast_request makes it explicit.
+var _channel_active: bool = false
+var _channel: Dictionary = {}
+## Dome visuals keyed by caster id. On the server every caster's dome lives
+## here (the host renders all of them); on peers it holds the casters they
+## receive broadcasts for.
+var _client_domes: Dictionary = {}
+
 func _ready() -> void:
 	_gcd_timer = Timer.new()
 	_gcd_timer.name = "GCDTimer"
@@ -160,6 +176,13 @@ func _on_cast_request(sender_id: int, spell_idx: int, spell_data: Dictionary) ->
 		return
 
 	if not _validate_cast(spell_idx):
+		return
+
+	# One channel per caster: a channel spell cannot start while this
+	# SpellManager's channel is still running. Other (instant) spells remain
+	# castable mid-channel — the dome keeps pulsing; it is an aura, not a
+	# lockout.
+	if _channel_active and spells[spell_idx].is_channel_spell():
 		return
 
 	# Owner-executed casts run on the owner peer: without a live source nobody
@@ -297,8 +320,12 @@ func _execute_spell(spell_idx: int, spell_data: Dictionary) -> void:
 	# Increment spell_index BEFORE spawning so projectile names match sync RPC indices
 	var proj_index: int = get_next_spell_index()
 
-	# Execute server-side effects (damage, projectiles, buff application)
-	if not _is_owner_executed(spell):
+	# Execute server-side effects (damage, projectiles, buff application).
+	# Channel spells start their server-authoritative pulse runtime instead —
+	# there is no instant effect to apply at cast time.
+	if spell.is_channel_spell():
+		_start_channel(spell)
+	elif not _is_owner_executed(spell):
 		spell.cast(self, proj_index)
 
 	# Start server-side GCD
@@ -311,6 +338,17 @@ func _execute_spell(spell_idx: int, spell_data: Dictionary) -> void:
 	network_data["caster_id"] = source.id if source else -1
 	network_data["spell_index"] = proj_index
 	network_data["direction"] = source.skin.global_basis.z if source else Vector3.FORWARD
+	# Channel metadata piggybacks on the cast broadcast: peers render the dome
+	# and time its pulses from the server's effective values — clients never
+	# recompute (no drift, no trust). Sent only for channel spells.
+	if _channel_active:
+		network_data["channel"] = {
+			"duration": _channel.get("duration", 0.0),
+			"pulses": _channel.get("pulses", 0),
+			"interval": _channel.get("interval", 0.0),
+			"radius": _channel.get("radius", 0.0),
+			"damage": _channel.get("damage", 0),
+		}
 	for peer_id in multiplayer.get_peers():
 		cast_spell.rpc_id(peer_id, spell_idx, network_data)
 
@@ -333,7 +371,12 @@ func _on_spell_cast_remote(spell_idx: int, spell_data: Dictionary) -> void:
 
 	var caster_id: int = spell_data.get("caster_id", -1)
 
-	if _is_owner_executed(spell) and caster_id == multiplayer.get_unique_id():
+	if spell_data.has("channel"):
+		# Channel spell: spawn the dome visual under the caster's SpellManager
+		# (the broadcast lands on the caster's puppet manager on every peer, so
+		# parenting to this manager makes the dome follow the caster).
+		_spawn_local_dome(spell, caster_id, spell_data["channel"])
+	elif _is_owner_executed(spell) and caster_id == multiplayer.get_unique_id():
 		# This peer owns the caster: execute the spell locally (teleports, etc.)
 		spell.cast(self, spell_data.get("spell_index", spell_idx))
 	elif spell is ProjectileSpell:
@@ -372,6 +415,158 @@ func _spawn_projectile_visual(spell: ProjectileSpell, spell_idx: int, spell_data
 		projectile.global_rotation.y = spell_data["origin_rotation"]
 	var direction: Vector3 = spell_data.get("direction", Vector3.FORWARD)
 	projectile.set_velocity_from_direction(direction)
+
+## ---------------------------------------------------------------- channeling
+
+## Server: begin a channel. All parameters snapshot NOW — pulse count includes
+## the channel_ticks buff total, duration is divided by the cast_speed (haste)
+## total; buffs applied mid-channel take effect on the next cast. Pulse 0 is
+## NOT fired here: the first _process frame fires it, after the cast broadcast
+## has left, so peers have the dome before its first pulse.
+func _start_channel(spell: Spell) -> void:
+	if source == null:
+		return
+	var tick_bonus: float = Buffs.get_buff_stat(source, &"channel_ticks")
+	var haste: float = Buffs.get_buff_stat(source, &"cast_speed")
+	var snap: Dictionary = Spell.channel_snapshot(int(spell.pulse_count), spell.channel_duration, tick_bonus, haste)
+	var pulses: int = int(snap["pulses"])
+	var duration: float = float(snap["duration"])
+	var interval: float = float(snap["interval"])
+	_channel_active = true
+	_channel = {
+		"spell": spell,
+		"duration": duration,
+		"pulses": pulses,
+		"interval": interval,
+		"radius": spell.pulse_radius,
+		"damage": spell.pulse_damage,
+		"elapsed": 0.0,
+		"next_pulse_at": 0.0,
+		"pulses_fired": 0,
+	}
+	_spawn_local_dome(spell, owner_id, _channel)
+	print("[Channel] start owner=%d spell=%s duration=%.3f pulses=%d interval=%.3f radius=%.1f damage=%d" % [owner_id, spell.name, duration, pulses, interval, spell.pulse_radius, spell.pulse_damage])
+
+## Server: channel tick. Fires every due pulse (elapsed 0, interval,
+## 2×interval, …) and ends the channel once the effective duration has
+## elapsed. The _channel_active guard comes first in every condition: a pulse
+## can end the channel (freed caster), which clears _channel mid-loop.
+func _process(delta: float) -> void:
+	if not _channel_active or not multiplayer.is_server():
+		return
+	_channel["elapsed"] = float(_channel["elapsed"]) + delta
+	var ch: Dictionary = _channel
+	while _channel_active and int(ch["pulses_fired"]) < int(ch["pulses"]) and float(ch["elapsed"]) >= float(ch["next_pulse_at"]):
+		_fire_channel_pulse()
+		# A pulse can end the channel (freed caster), which clears _channel;
+		# stop before touching the now-empty dict.
+		if not _channel_active:
+			break
+		ch["pulses_fired"] = int(ch["pulses_fired"]) + 1
+		ch["next_pulse_at"] = float(ch["next_pulse_at"]) + float(ch["interval"])
+	if _channel_active and float(ch["elapsed"]) >= float(ch["duration"]):
+		_end_channel()
+
+## Server: one pulse — damage every Enemy in radius (direct calls: enemies and
+## their combat are server-side; health replicates via change_health.rpc),
+## flash the local dome, and broadcast so peers flash theirs.
+func _fire_channel_pulse() -> void:
+	if source == null:
+		_end_channel()
+		return
+	var radius: float = float(_channel["radius"])
+	var damage: int = int(_channel["damage"])
+	var pulse_index: int = int(_channel["pulses_fired"])
+	var hits: Array[Node3D] = _query_enemies_in_radius(radius, source)
+	for enemy in hits:
+		enemy.combat.request_change(-damage)
+	print("[Channel] pulse %d owner=%d hits=%d" % [pulse_index, owner_id, hits.size()])
+	var dome: DomeVfx = _client_domes.get(owner_id)
+	if dome != null and is_instance_valid(dome):
+		dome.pulse()
+	channel_pulse.rpc(owner_id, pulse_index)
+	channel_pulse_fired.emit(owner_id, pulse_index)
+
+## Peer: the server fired a channel pulse — flash that caster's dome.
+@rpc("authority", "reliable", "call_remote")
+func channel_pulse(caster_id: int, pulse_index: int) -> void:
+	var dome: DomeVfx = _client_domes.get(caster_id)
+	if dome != null and is_instance_valid(dome):
+		dome.pulse()
+	channel_pulse_fired.emit(caster_id, pulse_index)
+
+## Server: finish (or cancel) the active channel: clear state, free the dome.
+## Peers free their domes on local timers from the broadcast duration, so no
+## end broadcast is needed.
+func _end_channel() -> void:
+	_channel_active = false
+	_channel.clear()
+	var dome: DomeVfx = _client_domes.get(owner_id)
+	if dome != null and is_instance_valid(dome):
+		dome.queue_free()
+	_client_domes.erase(owner_id)
+	print("[Channel] end owner=%d" % owner_id)
+
+## Server: cancel this caster's active channel (death cleanup).
+func cancel_channel() -> void:
+	if multiplayer.is_server() and _channel_active:
+		_end_channel()
+
+## Spawn this peer's dome visual for a caster, keyed by caster id. Parenting to
+## this SpellManager makes the dome follow the caster automatically — on the
+## server that covers every caster (the host renders all domes), on peers the
+## broadcast lands on the caster's puppet manager. Freed by a local timer from
+## the broadcast duration (the server does not broadcast channel end).
+func _spawn_local_dome(spell: Spell, caster_id: int, channel: Dictionary) -> void:
+	if spell.vfx_scene == null:
+		return
+	# Drop any stale dome from a previous channel by this caster.
+	var stale: DomeVfx = _client_domes.get(caster_id)
+	if stale != null and is_instance_valid(stale):
+		stale.queue_free()
+	var dome: DomeVfx = spell.vfx_scene.instantiate() as DomeVfx
+	if dome == null:
+		return
+	dome.name = "ChannelDome"
+	add_child(dome)
+	dome.setup(float(channel.get("radius", 5.0)))
+	_client_domes[caster_id] = dome
+	var lifetime: float = float(channel.get("duration", 0.0)) + 0.5
+	get_tree().create_timer(lifetime).timeout.connect(func() -> void:
+		# Look the dome up via the registry instead of capturing the node:
+		# _end_channel() may have already freed it, and a freed capture logs an
+		# error when this timer fires ("Lambda capture ... was freed").
+		var current: DomeVfx = _client_domes.get(caster_id)
+		if current != null and is_instance_valid(current):
+			current.queue_free()
+		_client_domes.erase(caster_id)
+	)
+
+## Server: all Enemy bodies within radius of the caster (ShapeCast3D sphere
+## overlap — the codebase's established sweep pattern; walls block the query,
+## the caster is excluded via add_exception).
+func _query_enemies_in_radius(radius: float, exclude: Node) -> Array[Node3D]:
+	var sphere := SphereShape3D.new()
+	sphere.radius = radius
+	var shape_cast := ShapeCast3D.new()
+	# Configure shape + sweep BEFORE entering the tree (null-shape rationale as
+	# in BlinkSpell.cast). Equal position/target_position = zero-length sweep =
+	# static sphere overlap centered slightly above the caster (ground clearance).
+	shape_cast.shape = sphere
+	shape_cast.position = Vector3(0.0, 1.0, 0.0)
+	shape_cast.target_position = Vector3(0.0, 1.0, 0.0)
+	# ShapeCast3D is NOT a CollisionObject3D — exclude the caster with
+	# add_exception(); add_collision_exception_with() does not exist on it.
+	add_child(shape_cast)
+	shape_cast.add_exception(exclude)
+	shape_cast.force_shapecast_update()
+	var hits: Array[Node3D] = []
+	for i in shape_cast.get_collision_count():
+		var collider: Node = shape_cast.get_collider(i)
+		if collider is Enemy:
+			hits.append(collider)
+	shape_cast.queue_free()
+	return hits
 
 ## Get the next unique spell index for tracking projectiles.
 func get_next_spell_index() -> int:

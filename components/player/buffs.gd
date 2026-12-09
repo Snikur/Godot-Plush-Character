@@ -1,6 +1,6 @@
 extends Node3D
 
-## Buff/debuff UI. Renders the local player's active buffs (Buffs/Slot, Slot2)
+## Buff/debuff UI. Renders the local player's active buffs (Buffs/Slot..Slot3)
 ## and debuffs (Debuffs/Slot..Slot4) from the Buffs registry mirror.
 ## Duration bars decay smoothly per frame; the registry emits buffs_changed on
 ## apply/refresh/expiry. Slot/label/bar references are cached once in _ready —
@@ -15,6 +15,18 @@ var _buff_labels: Array[Label] = []
 var _debuff_labels: Array[Label] = []
 var _buff_bars: Array[TextureProgressBar] = []
 var _debuff_bars: Array[TextureProgressBar] = []
+
+## Friendly display names. Query-based types get per-type names; sources can
+## override so the same effect from gear vs. a consumable reads differently.
+const DISPLAY_NAMES: Dictionary = {
+	&"speed": "Speed",
+	&"cast_speed": "Haste",
+	&"channel_ticks": "Arcane Channeling",
+}
+const SOURCE_DISPLAY_NAMES: Dictionary = {
+	&"gear_arcane_gloves": "Arcane Gloves",
+	&"potion_arcane_channeling": "Arcane Channeling",
+}
 
 func _ready() -> void:
 	Buffs.buffs_changed.connect(_on_buffs_changed)
@@ -34,6 +46,7 @@ func _cache_rows() -> void:
 	_buff_slots = [
 		$CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot,
 		$CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot2,
+		$CanvasLayer/PanelContainer/MarginContainer/Stack/Buffs/Slot3,
 	]
 	_debuff_slots = [
 		$CanvasLayer/PanelContainer/MarginContainer/Stack/Debuffs/Slot,
@@ -83,20 +96,30 @@ func _render_row(slots: Array, labels: Array, bars: Array, insts: Array) -> void
 		slot.visible = true
 		if i < bars.size() and bars[i] != null:
 			var bar: TextureProgressBar = bars[i]
-			var frac: float = clampf(1.0 - _elapsed(inst) / maxf(inst.duration, 0.001), 0.0, 1.0)
+			# Permanent buffs (duration <= 0) render a full bar.
+			var frac: float = 1.0 if inst.duration <= 0.0 else clampf(1.0 - _elapsed(inst) / maxf(inst.duration, 0.001), 0.0, 1.0)
 			bar.value = frac * 100.0
 		if i < labels.size():
 			var stacks_text: String = " x%d" % inst.stacks if inst.stacks > 1 else ""
-			labels[i].text = "%s%s" % [str(inst.buff_type).capitalize(), stacks_text]
+			labels[i].text = "%s%s" % [_display_name(inst), stacks_text]
 
 func _elapsed(inst: BuffInstance) -> float:
 	return float(Time.get_ticks_msec() - inst.started_at_ms) / 1000.0
+
+## Friendly buff name: source-specific names win (gear vs. consumable read
+## differently), then per-type names, then the raw type capitalized.
+func _display_name(inst: BuffInstance) -> String:
+	if inst.source != &"" and SOURCE_DISPLAY_NAMES.has(inst.source):
+		return str(SOURCE_DISPLAY_NAMES[inst.source])
+	if DISPLAY_NAMES.has(inst.buff_type):
+		return str(DISPLAY_NAMES[inst.buff_type])
+	return str(inst.buff_type).capitalize()
 
 func _process(_delta: float) -> void:
 	# Smooth bar decay between registry events; stop once everything expired
 	var any_active: bool = false
 	for inst in _buffs:
-		if Time.get_ticks_msec() - inst.started_at_ms < int(inst.duration * 1000.0):
+		if inst.duration <= 0.0 or Time.get_ticks_msec() - inst.started_at_ms < int(inst.duration * 1000.0):
 			any_active = true
 			break
 	_render()
